@@ -1,6 +1,11 @@
 # Reading guide
 
-These are sources and comparisons for the three records, not a list of works citing this archive. [BibTeX](references.bib) uses the preprint year for arXiv records. The [GMM paper](separated_gmm_lean/paper/separated_spherical_gmm_strict_arithmetic_en.tex) also has its own bibliography.
+These are sources and comparisons, not a list of works citing this archive. [BibTeX](references.bib) uses the preprint year for arXiv records. The [GMM paper](separated_gmm_lean/paper/separated_spherical_gmm_strict_arithmetic_en.tex) also has its own bibliography.
+
+## Erdős problems
+
+- [#132](https://www.erdosproblems.com/132): see the [paper and reading notes](erdos/132) for the two geometric comparisons and two arithmetic bounds. [Mehta's manuscript](https://doi.org/10.5281/zenodo.24765427) and a [subsequent quantitative claim](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/erdos-132-rare-distances) address general point sets.
+- [#647](https://www.erdosproblems.com/647): the [earlier GPU computation](https://github.com/veljjanoski/erdos647) ends at the excluded lower endpoint of [our interval](erdos/647).
 
 ## Learning separated spherical Gaussian mixtures
 

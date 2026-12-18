@@ -1,6 +1,15 @@
 # Proof Atlas | Lean sources and research notes
 
-Three manuscript records and a collection of finite sieve lemmas. The two Lean projects use **different toolchains**. Run each set of commands from the indicated directory.
+## Erdős problems
+
+| Problem | Material | Result and scope |
+| --- | --- | --- |
+| [#132 · Distinct distances](erdos/132) | [PDF](erdos/132/erdos132_proof.pdf) · [LaTeX](erdos/132/erdos132_proof.tex) | AI-assisted working paper: at least $m-12$ distinct distances for sufficiently large sets of $m$ points on a circle plus a point off the circle and away from its center. [Related general results](erdos/132#context-as-of-18-december-2026). |
+| [#647 · Divisor counts](erdos/647) | [Python](erdos/647/erdos647_interval.py) · [Run output](erdos/647/run.txt) | No solution in $(10^{22},10^{22}+10^{17}]$. The complete interval was rerun on 18 December 2026. |
+
+## Lean projects
+
+The two Lean projects use **different toolchains**. Run each set of commands from the indicated directory.
 
 | Topic | Manuscript / statement | What the archived verification covers |
 | --- | --- | --- |

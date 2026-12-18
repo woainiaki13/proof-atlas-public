@@ -1,0 +1,4 @@
+wheel: 4412 classes mod 77636318760
+5682907269 integers after wheel; 341625 after sieving
+0 remain after divisor tests with primes up to 29
+Searched (10000000000000000000000, 10000100000000000000000].

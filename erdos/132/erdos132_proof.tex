@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dist}{\mathcal D}
+
+\title{Distinct distances on a circle with one additional point}
+\author{AI-assisted working manuscript}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(m\) distinct points lie on a circle and add a point which lies neither
+on the circle nor at its centre. The enlarged set determines at least
+\(m-C\) distinct distances for an absolute, explicit \(C\), and at least
+\(m-12\) for all sufficiently large \(m\). An odd regular \(m\)-gon and a
+point on a symmetry axis show that the coefficient of \(m\) is sharp.
+As an application, the number of distances of multiplicity at most \(n\)
+in an \(n\)-point planar set tends to infinity whenever some circle
+contains \(m\) of the points and \(m-n/2\) tends to infinity. This proves
+a restricted case of the second question in Erd\H{o}s problem 132.
+\end{abstract}
+
+\section{Statement}
+For a finite planar set \(P\), let \(\dist(P)\) denote its set of positive
+interpoint distances. Multiplicities always count unordered pairs.
+Write
+\[
+ C=\bigl\lceil\exp(3\cdot24^{12})\bigr\rceil+60.
+\]
+\begin{theorem}\label{thm:main}
+Let \(A\) consist of \(m\ge 1\) distinct points on a circle with centre
+\(o\). Let \(u\) be a point off the circle with \(u\ne o\).
+Then \(\lvert\dist(A\cup\{u\})\rvert\ge m-C\).
+If \(m>4C\), then \(\lvert\dist(A\cup\{u\})\rvert\ge m-12\).
+\end{theorem}
+The centre exception is necessary: a regular \(m\)-gon and its centre
+have at most \(\lfloor m/2\rfloor+1\) distances.
+For sharpness in the leading term, take an odd regular \(m\)-gon
+(\(m\ge3\)) and a point off its circle on a reflection axis, different
+from its centre. The vertices have \((m-1)/2\) chord lengths. Reflection
+pairs all vertices except one, giving at most \((m+1)/2\) distances from
+the additional point. The union therefore has at most \(m\) distances.
+
+Momihara and Shinohara showed that circle sets with sufficiently few
+distinct chord lengths embed in regular polygons, and related this
+phenomenon to Kneser's addition theorem. Here the additional point
+contributes a second set of distances; the proof bounds its
+intersection with the chord lengths \cite{ms}. For the multiplicity
+question, Clemen, Dumitrescu and Liu proved that a set of \(n\ge5\)
+points in convex position has a distance other than the diameter with
+multiplicity at most \(n\). Corollary~\ref{cor:rare} below counts such
+distances under a different geometric hypothesis \cite{cdl}.
+
+\section{Small difference sets and rank}
+\begin{lemma}\label{lem:rank}
+Let \(B\) be a nonempty finite set of size \(m\) in an abelian group,
+let \(G=\langle B-B\rangle\), and put \(s=|B-B|\).
+If \(G\) has free rank at least two, then \(s\ge2m\).
+If \(G\) has positive free rank, then \(s\ge3m/2\).
+\end{lemma}
+\begin{proof}
+Translate \(B\) into \(G\). This group is finitely generated. Its
+quotient by its torsion subgroup is \(\Z^d\), where \(d\) is its free
+rank. Write \(F\) for the image of \(B\), \(m_x\) for the size of the
+fibre over \(x\in F\), and \(F_j=\{x\in F:m_x\ge j\}\).
+For \(v\in F_j-F\), choose \(x\in F_j,y\in F\) with \(v=x-y\).
+Subtracting one fixed element over \(y\) from all elements over \(x\)
+gives at least \(j\) distinct differences above \(v\). Counting each
+fibre of \(B-B\) one level at a time gives
+\[
+ s\ \ge\sum_{j:\,F_j\ne\varnothing}|F_j-F|.
+\]
+The lexicographic order on \(\Z^d\) is translation-invariant. In any
+ordered abelian group, two nonempty finite sets \(U,V\) satisfy
+\(|U-V|\ge|U|+|V|-1\): order \(U\) and \(-V\) increasingly and follow
+first a row and then a column in the array of their sums. Consequently,
+if \(F_j\subsetneq F\), its summand is at least \(2|F_j|\).
+
+If \(F_j=F\), then \(|F-F|\ge2|F|-1\). Equality implies that \(F\)
+is an arithmetic progression when \(|F|\ge2\). Indeed, translate its
+minimum to zero. The \(|F|-1\) nonzero elements of the translated
+set are then all the positive differences, since positive and negative
+differences are paired. If \(b\) is its least positive element, then
+every element \(x>b\) also has \(x-b\) in the set. Repeated subtraction
+ends at zero by finiteness, so all elements are multiples of \(b\) and
+all intermediate multiples occur. Since \(F-F\) generates \(\Z^d\),
+equality is impossible for \(d\ge2\). Thus in that case every summand
+is at least \(2|F_j|\). If \(d\ge1\), then \(|F|\ge2\), and the bound
+\(2|F|-1\ge3|F|/2\) suffices whenever \(F_j=F\). Summing and using
+\(\sum_j|F_j|=m\) proves both assertions.
+\end{proof}
+
+\section{The equation for a shared distance}
+Apply a similarity so that the given circle is the complex unit circle,
+and rotate so that \(1\in A\). Write \(G=\langle A/A\rangle\)
+in multiplicative notation, \(Q=A/A=\{a/b:a,b\in A\}\), and \(s=|Q|\).
+Then \(A\subseteq G\). A chord with quotient \(y\) has squared length
+\(2-y-y^{-1}\). A vertex \(x\) has squared distance
+\(1+|u|^2-\overline u x-u x^{-1}\) from \(u\).
+Thus every length common to the chords and the distances from \(u\)
+gives a solution in \(G^2\) of
+\begin{equation}\label{eq:curve}
+ f(x,y)=\overline u x+u x^{-1}-y-y^{-1}+1-|u|^2=0.
+\end{equation}
+Different common lengths give different ordered pairs of coordinates.
+All five displayed coefficients are nonzero.
+
+\begin{lemma}\label{lem:curve}
+The curve \(f=0\) contains no translate of a one-dimensional algebraic
+subtorus of \((\C^\times)^2\). If \(G\) has free rank at most one,
+the curve has at most \(C\) points in \(G^2\).
+\end{lemma}
+\begin{proof}
+Any such translate can be parametrised by
+\((x,y)=(\alpha t^a,\beta t^b)\) with nonzero constants
+\(\alpha,\beta\) and integers \(a,b\), not both zero. If \(|a|\ne|b|\),
+the largest exponent of \(t\) in \(f\) occurs only once and its
+coefficient is nonzero. If \(|a|=|b|>0\), the coefficient of \(t^0\)
+is \(1-|u|^2\ne0\). Both cases preclude an identity in \(t\).
+
+Divide the four variable terms of \eqref{eq:curve} by \(|u|^2-1\)
+so that they sum to one. The tuples \((x,x^{-1},y,y^{-1})\) for
+\((x,y)\in G^2\) form a subgroup of \((\C^\times)^4\) of rank at most
+two, and the map into that subgroup is injective. For solutions for
+which no nonempty proper subsum of the four terms vanishes, Theorem 1.1
+of Evertse, Schlickewei and Schmidt bounds the count by
+\(\exp(3\cdot24^{12})\). Their bound in \(k\) variables and rank \(r\)
+is \(\exp((6k)^{3k}(r+1))\) and allows arbitrary complex nonzero
+coefficients \cite{ess}.
+
+In every remaining solution a pair among the original five terms
+sums to zero. Indeed, a vanishing proper subsum of the four variable
+terms has size two or three, and in the latter case its complement
+among the five terms is a vanishing pair. There are ten choices.
+Each pair defines a binomial whose ordinary polynomial after clearing
+its denominators has degree at most two. Inside the torus, each
+irreducible component of the binomial is a subtorus translate:
+its equation is \(x^i y^j=c\); dividing the exponents by their gcd and
+taking roots of \(c\) gives the components. None lies on \(f=0\).
+The cubic \(xyf\) has neither coordinate axis as a component.
+Thus, after homogenisation, each binomial and \(xyf\) have no common
+component (their homogenisations to their respective degrees introduce
+no line at infinity as a component). B\'ezout's theorem bounds their
+common affine points by six. This accounts for at most \(60\) further
+solutions.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+If \(G\) is finite, then \(\lvert\dist(A\cup\{u\})\rvert\ge m-12\).
+\end{lemma}
+\begin{proof}
+Every finite subgroup of the unit circle is the group \(\mu_h\) of
+\(h\)-th roots of unity for some \(h\). Distinct unit vectors \(x,x'\)
+have the same distance to \(u\) precisely when
+\(x'=\rho/x\), where \(\rho=u/\overline u\); this is reflection in the
+line from \(0\) to \(u\). If \(\rho\notin\mu_h\), all \(m\) distances
+from \(u\) to \(A\) are distinct.
+
+Suppose \(\rho\in\mu_h\). The Newton polygon of \(f\) has vertices
+\((\pm1,0),(0,\pm1)\) and ordinary area two. The main theorem of
+Beukers and Smyth bounds the number of pairs of roots of unity on
+\(f=0\) by \(22\) times this area unless \(f\) has a torsion-coset
+factor. Lemma~\ref{lem:curve} excludes all such factors
+\cite{bs}.
+For each common distance there are generally at least four solutions
+in \(\mu_h^2\), using the two independent involutions
+\(x\mapsto\rho/x\) and \(y\mapsto1/y\). These points need only lie
+in the full group, not in the original subsets. An \(x\)-reflection
+fixed point can occur for at most two distances, since \(x^2=\rho\)
+has at most two solutions. A \(y\)-reflection fixed point can occur
+for at most one positive distance, since only \(y=-1\) is possible.
+Each type costs at most two of the four solutions per affected
+distance. If both coordinates are fixed, the total loss is three,
+which the two allowances together cover. If \(t\) is the number of
+common distances, we obtain
+\(4t-6\le44\), hence \(t\le12\).
+
+The chords give at least \(\lfloor s/2\rfloor\) positive distances:
+discard \(1\in Q\), then identify only \(y\) and \(y^{-1}\).
+Since \(s\ge m\), this is at least \(\lfloor m/2\rfloor\).
+Each distance from \(u\) occurs at most twice among the \(m\)
+vertices, giving at least \(\lceil m/2\rceil\) such distances.
+Subtracting at most twelve for their intersection gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \(s\ge2m\), the chords alone give at least \(m\) distances.
+Otherwise Lemma~\ref{lem:rank} shows that \(G\) has free rank at most
+one. By Lemma~\ref{lem:curve}, intersections between the two distance
+sets account for at most \(C\) lengths. Their union therefore has size
+at least
+\[
+ \left\lfloor s/2\right\rfloor+\left\lceil m/2\right\rceil-C
+ \ \ge\ m-C.
+\]
+Now suppose \(m>4C\). If \(s\ge m+2C\), the preceding argument gives
+at least \(m\) distances (and the case \(s\ge2m\) is already settled).
+Otherwise \(s<m+2C<3m/2\), so Lemma~\ref{lem:rank} gives rank zero.
+The finitely generated group \(G\) is then finite, and
+Lemma~\ref{lem:finite} gives the asserted bound.
+\end{proof}
+
+\paragraph{An effective bound at smaller sizes.}
+For every \(m\) one also has
+\(\lvert\dist(A\cup\{u\})\rvert\ge m-\lceil10\sqrt m\rceil\).
+For \(m=1\) this is immediate; for \(m\ge2\) the finite-group case
+follows from Lemma~\ref{lem:finite}. Suppose \(G\) has positive rank
+and \(s<2m\). In the notation of Lemma~\ref{lem:rank}, put \(r=|F|\)
+and \(b=\min_{x\in F}m_x\). Its level count shows \(s\ge2m-b\), since
+only the \(b\) full levels can contribute a deficit of one. It also
+shows that \(|F-F|=2r-1\), since otherwise all levels contribute at
+least \(2|F_j|\). We have \(r\le m/b\) and \(s\ge3m/2\).
+If \(b<20\sqrt m\), the chord count \(\lfloor s/2\rfloor\) suffices.
+Otherwise \(A\) and \(Q\) respectively meet \(r\) and \(2r-1\)
+cosets of the finite torsion subgroup. On each pair of cosets
+substitute \(x=\alpha z,\ y=\beta w\) in \eqref{eq:curve}. This
+preserves the Newton polygon and the absence of subtorus translates;
+Beukers and Smyth bound the number of possible torsion pairs
+\((z,w)\) by \(44\). The overlap is at most
+\(44r(2r-1)<88m/400\). The two distance sets together therefore
+give more than \(3m/4-1/2+m/2-88m/400>m-1\) distances.
+When \(s\ge2m\), the chords alone suffice as before.
+
+\section{Distances of multiplicity at most the number of points}
+\begin{corollary}\label{cor:rare}
+Let \(P\) be a set of \(n\) planar points and let a circle contain
+exactly \(m\ge1\) points of \(P\). At least \(m-n/2-C\) distinct
+positive distances have multiplicity at most \(n\). For \(m>4C\)
+one may replace \(C\) by \(12\). In particular the number of such
+distances tends to infinity for any sequence with \(m-n/2\to\infty\).
+\end{corollary}
+\begin{proof}
+There can be at most \(\lfloor\binom n2/(n+1)\rfloor<n/2\) distances
+of multiplicity greater than \(n\). If \(P\) has a point off the circle
+different from its centre, apply Theorem~\ref{thm:main} and subtract
+this upper bound.
+
+In the remaining case \(P\) consists of the circle points and possibly
+its centre. For a fixed positive chord length, each vertex has at most
+two neighbours at that distance, so its unordered multiplicity among
+the circle points is at most \(m\). Adding the centre can change only
+the multiplicity of the radius. Thus at least \(\lfloor m/2\rfloor-1\)
+chord lengths have multiplicity at most \(n\), which also implies
+both stated inequalities.
+\end{proof}
+Erd\H{o}s problem 132 asks for two distances of multiplicity at most
+\(n\) for every planar set with \(n\ge5\), and whether the minimum
+number of such distances tends to infinity without a restriction on
+the positions. The unrestricted questions remain open
+\cite{erdos132}.
+
+\paragraph{Provenance.}
+This working manuscript was drafted with AI assistance. It is offered
+for independent mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{ms} K. Momihara and M. Shinohara,
+\emph{Distance sets on circles}, Amer. Math. Monthly \textbf{124}
+(2017), 241--254.
+\href{https://doi.org/10.4169/amer.math.monthly.124.3.241}{Publisher's edition}.
+\bibitem{cdl} F. C. Clemen, A. Dumitrescu and D. Liu,
+\emph{On multiplicities of interpoint distances}, Acta Math. Hungar.
+\textbf{177} (2025), 231--245.
+\href{https://doi.org/10.1007/s10474-025-01562-y}{Publisher's edition}.
+\bibitem{bs} F. Beukers and C. J. Smyth,
+\emph{Cyclotomic points on curves}, in \emph{Number Theory for the
+Millennium, I}, A K Peters, 2002, 67--85.
+\href{https://webhomes.maths.ed.ac.uk/~chris/preprints/beukers_smyth.pdf}{Author's preprint}.
+\bibitem{ess} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative
+group}, Ann. of Math. \textbf{155} (2002), 807--836.
+\href{https://arxiv.org/abs/math/0409604}{Author preprint}.
+\bibitem{erdos132} T. F. Bloom,
+\emph{Erd\H{o}s problem 132}, Erd\H{o}s Problems.
+\url{https://www.erdosproblems.com/132}.
+\end{thebibliography}
+\end{document}
