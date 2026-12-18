@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Proof Atlas — research manuscripts, Lean proofs and reproducible computations in geometry, number theory and statistical learning.">
+  <title>Proof Atlas · Research archive</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="atlas.css">
+  <script defer src="atlas.js"></script>
+</head>
+<body id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+    <symbol id="paper" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 10h6M7 13h5"/></symbol>
+    <symbol id="code" viewBox="0 0 20 20"><path d="m6 5-5 5 5 5M14 5l5 5-5 5M12 2 8 18"/></symbol>
+    <symbol id="book" viewBox="0 0 20 20"><path d="M10 5Q6 2 1 4v12q5-2 9 1 4-3 9-1V4q-5-2-9 1v12"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v4h14v-4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img src="mark.svg" width="36" height="36" alt="">Proof Atlas</a>
+      <nav>
+        <a href="#projects" data-zh="研究项目">Projects</a>
+        <a href="#references" data-zh="参考文献">References</a>
+        <a href="#reproduce" data-zh="复现指南">Reproduce</a>
+      </nav>
+      <button id="language" data-zh="English">中文</button>
+      <a class="github" href="https://github.com/woainiaki13/proof-atlas-public">GitHub <svg class="i"><use href="#external"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow"><span></span><span data-zh="开放数学研究库">Open mathematics library</span></div>
+        <h1><span data-zh="研究">Research</span> <em data-zh="档案">archive</em></h1>
+        <p data-zh="从数论、几何到统计学习，查阅研究手稿、Lean 形式化证明和可复现的计算结果。">Manuscripts, Lean proofs, and reproducible computations in number theory, geometry, and statistical learning.</p>
+        <dl>
+          <div><dt>07</dt><dd data-zh="研究项目">Projects</dd></div>
+          <div><dt>999</dt><dd data-zh="Lean 文件">Lean files</dd></div>
+          <div><dt>76</dt><dd data-zh="参考文献">References</dd></div>
+        </dl>
+      </div>
+      <figure>
+        <svg id="surface" viewBox="0 0 530 305" aria-hidden="true"></svg>
+        <figcaption><span>FIG. 01</span> &nbsp; / &nbsp; <span data-zh="高斯混合密度示意图">Gaussian mixture density</span></figcaption>
+      </figure>
+    </section>
+    <section id="projects">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Topics">
+          <button data-topic="all" data-zh="全部项目" aria-pressed="true">All projects</button>
+          <button data-topic="erdos" data-zh="Erdős 问题">Erdős problems</button>
+          <button data-topic="nt" data-zh="数论">Number theory</button>
+          <button data-topic="ml" data-zh="统计学习">Statistical learning</button>
+        </div>
+        <label class="search">
+          <svg class="i" viewBox="0 0 20 20"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+          <input id="query" type="search" placeholder="Search projects" aria-label="Search projects">
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <h2 class="sr" data-zh="研究项目">Projects</h2>
+      <div id="entries"></div>
+      <div id="empty" hidden><p data-zh="没有匹配的项目。">No matching projects.</p><button id="reset" data-zh="重置筛选">Clear filters</button></div>
+      <noscript><a href="https://github.com/woainiaki13/proof-atlas-public">Browse all projects on GitHub →</a></noscript>
+    </section>
+    <div class="resources">
+      <section id="references">
+        <h2 data-zh="参考文献">References</h2>
+        <p data-zh="按课题查阅文献、软件和上游证明。引用具体结论时，请注明对应论文和源码版本。">Browse papers, software, and upstream proofs by topic. Cite the specific manuscript and source revision you use.</p>
+        <a href="https://github.com/woainiaki13/proof-atlas-public/tree/main/bibliography"><span data-zh="分项目文献表">Browse bibliographies</span> ↗</a>
+        <a href="https://raw.githubusercontent.com/woainiaki13/proof-atlas-public/main/references.bib"><span data-zh="全部文献">All references</span> · BibTeX ↓</a>
+        <a href="https://github.com/woainiaki13/proof-atlas-public/blob/main/cite.bib"><span data-zh="引用本站成果">Cite a project</span> ↗</a>
+      </section>
+      <section id="reproduce">
+        <h2 data-zh="复现指南">Reproduce</h2>
+        <p data-zh="高斯混合项目使用 Lean 4.24.0；数论与 Erdős 辅助引理使用 4.36.0。Goldbach 归档需按各自的上游提交运行。">Use Lean 4.24.0 for Gaussian mixtures and 4.36.0 for the number theory and Erdős lemmas. Goldbach tasks use their own upstream revisions.</p>
+        <a href="https://github.com/woainiaki13/proof-atlas-public#reproduce"><span data-zh="编译与核验命令">Build instructions</span> ↗</a>
+        <a href="https://github.com/woainiaki13/proof-atlas-public/blob/main/SHA256SUMS"><span data-zh="文件校验值">Checksums</span> · SHA-256 ↗</a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Proof Atlas &nbsp; / &nbsp; v1.3.0</span><a href="#top"><span data-zh="回到顶部">Back to top</span> ↑</a></footer>
+</body>
+</html>

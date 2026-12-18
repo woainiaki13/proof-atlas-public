@@ -1,5 +1,7 @@
 # Proof Atlas | Lean sources and research notes
 
+**[Browse the research archive](https://woainiaki13.github.io/proof-atlas-public/) · [中文主页](https://woainiaki13.github.io/proof-atlas-public/?lang=zh)** &nbsp; | &nbsp; [Lean projects](#lean-projects) · [Reproduce](#reproduce) · [References](#references-and-citation)
+
 ## Erdős problems
 
 | Problem | Material | Result and scope |
