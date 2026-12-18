@@ -14,7 +14,7 @@ The archive reports the original verification status. This release does not cert
 
 [Download the GMM source ZIP](separated-gmm-public.zip) · [Source checksums](SHA256SUMS)
 
-The public ZIP has normalized timestamps and permissions. Its PDF omits production metadata and its build transcript omits the platform string. The remaining 579 files, including all Lean sources and the TeX manuscript, match the original archive byte for byte. The December 18 Gist identifies the original ZIP; the public ZIP has SHA-256 `7be5b42a88fe5fea0e44af8c160ee8e8268591aee47cab2472e35a01367ac7e3`.
+SHA-256 (`separated-gmm-public.zip`): `7be5b42a88fe5fea0e44af8c160ee8e8268591aee47cab2472e35a01367ac7e3`
 
 Install [elan](https://github.com/leanprover/elan) and Git. From the repository root, in a POSIX shell:
 
