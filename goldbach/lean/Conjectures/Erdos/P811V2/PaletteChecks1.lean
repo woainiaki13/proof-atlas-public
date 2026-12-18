@@ -1,0 +1,651 @@
+import Conjectures.Erdos.P811V2.M21
+import Conjectures.Erdos.P811V2.M62
+import Conjectures.Erdos.P811V2.M19
+open aY renaming paletteRows → zPR
+set_option maxHeartbeats 0 in
+section
+set_option maxRecDepth 64000 in
+section
+
+-- M28
+namespace aY
+def aIy:List cZ:=zPR 18 0x281bd206f481bf206f281bca06f681bc906f [0x1ed8636d6b,0x92a187d2187d214ba9a6699a,0x90a8169da6699a,0xa2681b9aa6699a,0x881ec882b788272792b7792a377ab79a3a6699a,0x7aeb77aea3ba3a6699a,0x7a2a57a2a07d7a6699a,0x7a2b7b8ba6699a]
+lemma b5x:aIy.all (evaluate 657 4 5)=true:=XJ
+def aIz:List cZ:=zPR 17 0x5037a81bf40de906fc837c81bd40dea06f [0x9f2729aba6699a,0x82ab7baba6699a,0xa22039b203aeba6699a,0x2428624274dde863676b,0x242992e76b,0xa26159be157a218ba96a699a,0x929db7da6a699a,0xb36d23ab2e699a]
+lemma b5y:aIz.all (evaluate 657 4 5)=true:=XJ
+def aIA:List cZ:=zPR 17 0x5037a81bd40df206f5037a81bd40deb06f [0x27ab2dc9648747238e4,0x79a1aba9e1a99a,0xb2604aebe1a99a,0x9ae20b29b1a99a,0xa39e478620a69b1a99a,0x73220ba9b1a99a,0xa4659b9ab1a99a,0x79a18ba9a5a99a]
+lemma b5z:aIA.all (evaluate 657 4 5)=true:=XJ
+def aIB:List cZ:=zPR 17 0x5037a81be40dea06fd037a41bf20dea06f [0x9f6cbcbaa5a99a,0x29887e9878dd087f6aeb,0x298b1eeaeb,0xb9a1db121d76a1fba999a99a,0xa7dea7da99a99a,0xa52568f2abba969a99a,0x97eda69d8da99a,0xa4e57ba92da99a]
+lemma b5A:aIB.all (evaluate 657 4 5)=true:=XJ
+def aIC:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fb06fb06f [0x29b906392791ab238e4,0x21ab42392591d3638e4,0x885e8de6a6399a,0x886a6de3a6399a,0xae28169d6a399a,0xa424aadaa4b99a,0x9d27b3ab98b99a,0x8f6adba968b99a]
+lemma b5B:aIC.all (evaluate 657 4 5)=true:=XJ
+def aID:List cZ:=zPR 17 0x9037a81bd40dea06f5037cc1bd60deb06f [0x2b3b6e78e4919b638e4,0x2d79c9c9648e43a38e4,0x2dfa6edfa62471c9e589c8e4,0x91e8d9a69ac69a,0x85a48ae69ac69a,0x922acb9a9ac69a,0x9529cada9ac69a,0x77248772467da9ac69a]
+lemma b5C:aID.all (evaluate 657 4 5)=true:=XJ
+def aIE:List cZ:=zPR 17 0x5037a81bd40dea06f5037a81bd40df206f [0x86a0974e0aaeb9ac69a,0xa9620bac6ac69a,0xb7a9bb296ac69a,0x9cadba696ac69a,0x75e5ab9a6ac69a,0xa961cb8e6ac69a,0xb45cab2e6ac69a,0x7f213bae6ac69a]
+lemma b5D:aIE.all (evaluate 657 4 5)=true:=XJ
+def aIF:List cZ:=zPR 16 0xa06fb06fb06fa06f906f906fb06fb06f [0x273b6dc8eb9e4a9c8e4,0x2b6b7dc8e49e4a9c8e4,0x235a6b6b9b,0x246a36db9b,0x9bedbba96a969a,0x27bb0a472c3a48dc8e4,0x25aad639249a48dc8e4,0x8d69ba698e969a]
+lemma b5E:aIF.all (evaluate 657 4 5)=true:=XJ
+def aIG:List cZ:=zPR 17 0x5037c81bd40df206f9037a81bd40dea06f [0xa721cba98e969a,0x922aab9a8e969a,0x9569cada8e969a,0xa71eba69eb7da8e969a,0x80a20811e3bae8e969a,0x7d21cb9a5e969a,0x95dda845daada5e969a,0x8620aaeb2e969a]
+lemma b5F:aIG.all (evaluate 657 4 5)=true:=XJ
+def aIH:List cZ:=zPR 17 0x5037a81be60dea06f9037ac1ba60deb06f [0x245a6dd6e49ac8dc8e4,0x2b6b82b6909c8e49ac8dc8e4,0x282b6e48e49ac8dc8e4,0x7a2ad7a211b9a99d69a,0x859f4ada99d69a,0x29bb7e98b7e392393d51c8e4,0xa6e359a6b2669a,0x8729cae6b2669a]
+lemma b5G:aIH.all (evaluate 657 4 5)=true:=XJ
+def aII:List cZ:=zPR 17 0x5037c81bd20de906f9037c81bd40dea06f [0xa7255b9ab2669a,0xaaa48adab2669a,0x7ae9c7ae9a7dab2669a,0x8820278e04aebb2669a,0x28d91b6d5b,0x29a8d6dd5b,0x76a5776a11b9a76669a,0x871f4ada76669a]
+lemma b5H:aII.all (evaluate 657 4 5)=true:=XJ
+def aIJ:List cZ:=zPR 17 0x5037ac1bd60dd306f5837ac1bd40dea06f [0xb6e6fae66a669a,0x82a18bae3a669a,0x2c29ee392533471c8e4,0x2b596a472493471c8e4,0x2e0ada42ad9c8e497471c8e4,0x2dba0a48e497471c8e4,0x29b915bae497471c8e4,0x93e1abacb1a69a]
+lemma b5I:aIJ.all (evaluate 657 4 5)=true:=XJ
+def aIK:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0xad247b29b1a69a,0xb2e82a69b1a69a,0x79ab0b9ab1a69a,0x93e16b8eb1a69a,0x9e1c9b2eb1a69a,0x7f612baeb1a69a,0xb1282ba9a5a69a,0xa0ac4ae699a69a]
+lemma b5J:aIK.all (evaluate 657 4 5)=true:=XJ
+def aIL:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fb06f [0x275b4a1d2556391c8e4,0xa0acb9a68da69a,0x91eb48e68da69a,0xac1e6ada8da69a,0x86a4fae38da69a,0x85a4facb8da69a,0x726788eb8da69a,0x849fdaeb8da69a]
+lemma b5K:aIL.all (evaluate 657 4 5)=true:=XJ
+def aIM:List cZ:=zPR 17 0x5837ac1be60deb06f5837ac1bd40deb06f [0x2d29d6632c52b91c8e4,0x8121fbae98e69a,0x2ce9ee1d25722b1c8e4,0x2d29ba472c919d1c8e4,0x2b0b7e392491cd1c8e4,0x2b591eb590a471cb14f1c8e4,0x2cca09c8eb954f1c8e4,0x2e0ad5c8e4954f1c8e4]
+lemma b5L:aIM.all (evaluate 657 4 5)=true:=XJ
+def aIN:List cZ:=zPR 17 0x5037a81be40df206f5037a81bd40dea06f [0xa3647a69a6369a,0x92216ba9a6369a,0xa7254b9aa6369a,0xab248adaa6369a,0x921dc919dc7daa6369a,0x8261a829d3baea6369a,0xb6e729a66a369a,0xa6ede8e66a369a]
+lemma b5M:aIN.all (evaluate 657 4 5)=true:=XJ
+def aIO:List cZ:=zPR 16 0xa06fb06fb06fa06fa06fa06fa06fa06f [0x969d7ada6a369a,0x882a5ae36a369a,0x872a5acb6a369a,0x72ad18eb6a369a,0x84dfcaeb6a369a,0x2dfad9c8e493c55c8e4,0x2db9cdc8dd93c55c8e4,0x7d216b9aa5769a]
+lemma b5N:aIO.all (evaluate 657 4 5)=true:=XJ
+def aIP:List cZ:=zPR 17 0x5837ac1bd60deb06f5837ac1bd40df206f [0xab5e8845e8adaa5769a,0x87e04aeba4b69a,0x27bb3a632c72295c8e4,0x29991dd6e491cd5c8e4,0x2e0a61c8e491cd5c8e4,0x26eb4a39258e199c8e4,0x2dfac247248e499c8e4,0x298b81c8e48e4b9c8e4]
+lemma b5O:aIP.all (evaluate 657 4 5)=true:=XJ
+def aIQ:List cZ:=zPR 17 0x5037a81bd40deb06f5837ac1be60deb06f [0x247a65bae48e4b9c8e4,0x247ad642ad63923aa49dc8e4,0x2b5b81c8e48ac9dc8e4,0x282b31c8dd8ac9dc8e4,0x2259aa392491cc648e4,0xb71d0a6a9aca9a,0x81a839aa9aca9a,0x82a1dbaa9aca9a]
+lemma b5P:aIQ.all (evaluate 657 4 5)=true:=XJ
+def aIR:List cZ:=zPR 17 0x4837a41bd40de906f5037a41bd60df206f [0x86604b3a0baea9aca9a,0x224af6392498c8e48e4,0x29a77aebbb,0xa69e8ae99a9a9a,0x1d091b5bbb,0x76a46ba69a9a9a,0x20091b7bbb,0x29a81afbbb]
+lemma b5Q:aIR.all (evaluate 657 4 5)=true:=XJ
+def aIS:List cZ:=zPR 18 0x281bca06f2c1bca06f481bc906fa81bea06f [0x812468124180a5a80a1f80a1cbaa9a9a9a,0xa6a0aa5a0aac2098620985a09aea9a9a9a,0x21881af7bb,0x80e7480a42baa6a9a9a,0x7360aaea6a9a9a,0x1d0b82391c9a48e48e4,0xb7200a6a8e9a9a,0x77a839aa8e9a9a]
+lemma b5R:aIS.all (evaluate 657 4 5)=true:=XJ
+def aIT:List cZ:=zPR 17 0x9037a81bd40dea06f5037a81bd40df206f [0x82a2180e75baa8e9a9a,0x85604aea8e9a9a,0x85e04aea5e9a9a,0x82a1ebaa99da9a,0xa0ddea6ab26a9a,0x802dc9aab26a9a,0x81215baab26a9a,0x8860a9d603aeab26a9a]
+lemma b5S:aIT.all (evaluate 657 4 5)=true:=XJ
+def aIU:List cZ:=zPR 18 0xa81bea06f241bc906f281bc906f281bc906f [0x246742ed7b,0x919daae9a66a9a,0x1dea6b5d7b,0x7a29aba6a66a9a,0x206a6b7d7b,0x246802fd7b,0x82a9a82a96826b08261882616baaa66a9a,0x91a049060496a0287e0287202aeaa66a9a]
+lemma b5T:aIU.all (evaluate 657 4 5)=true:=XJ
+def aIV:List cZ:=zPR 17 0x9037a41bd60deb06f9037a81bd20dea06f [0x81217baa766a9a,0x206863777b,0x829cdbaa6a6a9a,0x9d20390a02aea6a6a9a,0x2bd89247248747248e4,0x2e074247239347248e4,0x21f802fcfb,0x82ecd82698baaa5aa9a]
+lemma b5U:aIV.all (evaluate 657 4 5)=true:=XJ
+def aIW:List cZ:=zPR 18 0xa81bca06fa81bca06f481bca06f241bca06f [0x77604aeaa5aa9a,0x20087f7afb,0x811ddbaa99aa9a,0xb360ba6209aea99aa9a,0x74247a66baaa9a,0x869ed86acc86a4275ae075a429a6baaa9a,0x85ac8697baaa9a,0x7b61ab321a90a1ab81d6909d6a69aeaa9a]
+lemma b5V:aIW.all (evaluate 657 4 5)=true:=XJ
+def aIX:List cZ:=zPR 18 0x281bca06f2c1bca06fa81bca06f281bca06f [0x91dd09a9aeaa9a,0xb221669daeaa9a,0x77a9ba66aaea9a,0x881ef8827388298792b6792989a6aaea9a,0x87265697aaea9a,0x1deada391c91cd248e4,0xa0e06a6aa63a9a,0x742dc9aaa63a9a]
+lemma b5W:aIX.all (evaluate 657 4 5)=true:=XJ
+def aIY:List cZ:=zPR 18 0x2c1bcb06f281bca06fa81bca06f281bd206f [0x8121982ecebaaa63a9a,0x8760aaeaa63a9a,0x87a0aaeaa57a9a,0x7be209ce20a6220ad9e4a61e4a69aaba9a,0xa6dde9a9aaba9a,0x9961c69daaba9a,0x26a89647248e43a48e4,0x2b677a47238e49a48e4]
+lemma b5X:aIY.all (evaluate 657 4 5)=true:=XJ
+def aIZ:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0x7ddd6a669ace9a,0x896b69a6bace9a,0x9d1ff9a9a75e9a,0x7fe74a669b5e9a,0xb36079a9d69e9a,0x791f99a98e9e9a,0x792009a9aade9a,0x7e5e4a66b26e9a]
+lemma b5Y:aIZ.all (evaluate 657 4 5)=true:=XJ
+def aJ0:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0x81ecda66d66e9a,0x75a069a9b6ae9a,0x819d6a669eae9a,0x892e09a6b2ee9a,0x759f79a9a63e9a,0xada25a69ae3e9a,0x801e4a66aa7e9a,0xb8224a698ebe9a]
+lemma b5Z:aJ0.all (evaluate 657 4 5)=true:=XJ
+def aJ1:List cZ:=zPR 16 0xb06fa06fb06fa06fa06fb06fb06fb06f [0x20872a4733724a958e4,0x1d996a58e48e3c958e4,0x1ce82a4b958e3c958e4,0x956b59a99a939a,0x92aadba999d39a,0x20395e58f48e3ad58e4,0x866608e969d39a,0x1e9ac258e47947158e4]
+lemma b60:aJ1.all (evaluate 657 4 5)=true:=XJ
+def aJ2:List cZ:=zPR 16 0xb06fa06fa06fb06fb06fa06fa06fb06f [0x1e08124b957947158e4,0xab2df9a9a6639a,0xa7e57ba976639a,0x20bab658f475c7158e4,0x20172647339539158e4,0x886b98e975a39a,0x7ca782eb8da39a,0x29779247238739158e4]
+lemma b61:aJ2.all (evaluate 657 4 5)=true:=XJ
+def aJ3:List cZ:=zPR 17 0x5837ec1bd60dea06f5837ac1bd60dfb06f [0x1d98729e8729e77a58e48739158e4,0x2977a24ae48739158e4,0x1d581a39258739158e4,0x1f588259234f39158e4,0x7ced12eb6a339a,0x24475a47237243958e4,0x1e985a4b85a4b74258e47243958e4,0x24476a4ae47243958e4]
+lemma b62:aJ3.all (evaluate 657 4 5)=true:=XJ
+def aJ4:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fb06fb06f [0x1e580239257243958e4,0x1f686a59237227958e4,0x986d09a99b8b9a,0x801e3a699a9b9a,0x802e19a99a9b9a,0xb561ab295e9b9a,0x81a809a95e9b9a,0x7fe1aa692e9b9a]
+lemma b63:aJ4.all (evaluate 657 4 5)=true:=XJ
+def aJ5:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0x866788e999db9a,0x80e5cb9a99db9a,0xaea779a9e26b9a,0x819d3a69a66b9a,0x81ab79a9a66b9a,0x886d18e9766b9a,0x82eb1b9a766b9a,0xa42529a96a6b9a]
+lemma b64:aJ5.all (evaluate 657 4 5)=true:=XJ
+def aJ6:List cZ:=zPR 17 0xd037a81bd40dea06f5037a81bd40dea06f [0x82e16ba96a6b9a,0x82eb0b9a6a6b9a,0x8e6a89a999ab9a,0x80e1cba999ab9a,0x80e5ab9a99ab9a,0xac2db9a9b9ab9a,0x7c9fb9a98dab9a,0x8667e7567e756788e98dab9a]
+lemma b65:aJ6.all (evaluate 657 4 5)=true:=XJ
+def aJ7:List cZ:=zPR 17 0x5837ac1bd40dea06f5037e81bd40dea06f [0x96a829a96aeb9a,0x7cdfb9a96a3b9a,0x886d5796d5796d18e96a3b9a,0x9fa20b29a57b9a,0x802d99a9a57b9a,0x81e20a69a4bb9a,0x25a9ea39236b47358e4,0x2b0b5e39238e35b58e4]
+lemma b66:aJ7.all (evaluate 657 4 5)=true:=XJ
+def aJ8:List cZ:=zPR 16 0xa06fa06fb06fb06fb06fb06fb06fb06f [0x24bab259237248ce8e4,0x29e956592391b90e8e4,0x29e95e592352b90e8e4,0x24bab6592372294e8e4,0x242a6a47235648e78e4,0x29891a472391ab278e4,0xa65e5a696ac8da,0xafe21b266ac8da]
+lemma b67:aJ8.all (evaluate 657 4 5)=true:=XJ
+def aJ9:List cZ:=zPR 17 0x5037a81bd40dea06f5837c81bd40dea06f [0xa61e5a696a98da,0x74221a666a98da,0xa7de9a7de57da6a98da,0x21a912390e7248e2ae4,0xa42449a96a68da,0x77a819a66a68da,0x915d5a69b1a8da,0x9ae19b26b1a8da]
+lemma b68:aJ9.all (evaluate 657 4 5)=true:=XJ
+def aJa:List cZ:=zPR 17 0x9837c81bd40dea06f5837c81bd40dea06f [0x909d5a69a5a8da,0x77a19a66a5a8da,0x929d9929d57daa5a8da,0x220a5e390e91b922ae4,0x8e6979a999a8da,0x742da9a699a8da,0xafa219a219b2669a8da,0x247a5e9b9107927723922ae4]
+lemma b69:aJa.all (evaluate 657 4 5)=true:=XJ
+def aJb:List cZ:=zPR 17 0x5837a81bd40dea06f5837ec1bd60deb06f [0x1d6912391c724c54ae4,0x1da91258e4724c54ae4,0x2167a61692dd092e4ae4724c54ae4,0x200796472c724c54ae4,0xb45f33ae6ac2da,0xb7eaca669a92da,0x95e9fae65e92da,0x2ad82e4ae66ec8d4ae4]
+lemma b6a:aJb.all (evaluate 657 4 5)=true:=XJ
+end aY
+
+-- M28
+namespace aY
+def amd:List cZ:=zPR 21 0xd037a081bc540ded206fe50378881bc160de0a06f [0x55d36adaba9a66,0x29e8f64ae43a48e471c,0x63ec5941d9638122ac11aeca66a66,0x7a5b67a69f7a6a27aaa03311833134330d1335354a9834a98046580b99846cd846c98270ca970ca86cca8500a7464a7458a66a93212dd93390679c216cd9f5653a559375592e55536079044659e155f515a9e159da14e9d06d010741f4a63b45a3b49a3b4523d4a23c6cc87a7c8976889a7488a7088708eb6c8eb614eb53ce9618ec464874d0894b8894d8854cc85ae6a66a66,0x9c29e7a29e12ca7158fa55503071015d5345d52e339013350132d01314855d53d1569e1553415518159181591915912159021511714d1714d16075020741406821adaa66a66,0x2c6c56395133d0215d002ac4aacea66a66,0x4423b49e3c4de3c79c1350285500e9704ec6a8ec600ec4c0ec4ccea708e8614e845c84458844c089ae66a6a66,0x53cec14dd806813ada6a6a66]
+lemma baM:amd.all (evaluate 656 0 5)=true:=XJ
+def ame:List cZ:=zPR 20 0xa06f1206fd206f0a06f0a06f3206f0a06f0b06f [0x1365fe4b8c8ac72471c,0x4c9bae68e6a66,0xb10f3501804d18050584050980409aae62e6a66,0x55d31adaae6a66,0x70ce9ad7b1aa66,0x9c53733d376a9845581414d00069045d69f5d5da79d047a90479904a48885d6c4565375669f565b6559b6559b35595255905561b5555b5555b207505074fa07106ae6a5aa66,0x5593e15ac5adaa5aa66,0x7a518acea5aa66]
+lemma baN:ame.all (evaluate 656 0 5)=true:=XJ
+def amf:List cZ:=zPR 20 0x2a06f2206f1206f1306f1a06f8206f0b06f0a06f [0xa48b2aeea5aa66,0xf031a4a7491b92471c,0x296924a294636947601e682e3681aa505ad3a5ad4b9ad60dad625ac509a94e1a92bcf82b8f860cfdae699aa66,0x331ad121e703c1eada99aa66,0xa94091325a4b3172392471c,0x4b98460132ae669aa66,0x7a29f76a4a2c4fa46087ae369aa66,0x6293e4ad117a10555d03705adae6a4ea66]
+lemma baO:amf.all (evaluate 656 0 5)=true:=XJ
+def amg:List cZ:=zPR 18 0x281bca06fc81bca06f2c1bcb06f281bca06f [0x331b6adaa4ea66,0x3158badaa6ea66,0x24ba4e4ae4919d2471c,0x18b4b64b8c8e456471c,0x7909ae69a3a66,0x9bdb66812e6292e7053207d0507108ae698ba66,0x31581ada9aba66,0x5409aae68da766]
+lemma baP:amg.all (evaluate 656 0 5)=true:=XJ
+def amh:List cZ:=zPR 21 0x41037f281bc160de2206f1103782c1bc160de0a06f [0x33908ae66a3766,0xf253a4b238ac73191c,0x1b432e4b238e457191c,0xa9a714f0cca941e5701dae9a6c9a6,0x942c663d4f93c1334411ae9b299a6,0x11a79a4b15c648e391c,0x6129f611b6611c1609b529d3429d1829cab299174f1eb4f1e84dde8b99e9a79e9a71eaa98d0a98cfa78cf500cc4dccc4cccda4d143194f2a91f6048ca7a718f5288f1198f1128e91a219034de703a5863b1b33b1523a1b421100224874ed574cd574e1574c9594e956a781f6d81d5481d6d01c6c81ca9457a70577d057764557d4564dc1f4601d4481d4681a4581aae99a99a6,0x4b5574e55646556604125017550055a8856a4c567a05644c5645854a94537d0534d41b4cc1b44c1dada9a99a6]
+lemma baQ:amh.all (evaluate 656 0 5)=true:=XJ
+def ami:List cZ:=zPR 21 0xe503782c1bc540de0a06f0d037b481bc640de0a06f [0x489aae39a99a6,0xb10b1501e8461e846de90509603c9bacb9a99a6,0x679b3601b3318cc3b0fa8e90422100a1518a15122a90029900295001301aa153d3a5b33a5183a5343b1343b1373b12e3b1023a9353a1353a13322502224142148cae96a99a6,0x764563a15021412ada6a99a6,0x8ed15aeb6a99a6,0x3cec693ddb2a1023ad01344c3ae93a99a6,0xb275e4b1591e32391c,0x4ca4a4c8f34c9414bcf14518a450b14511b444af63ddc63dda635daa25d992dd9921db941539415292d526814f6354f625518f4a7564cc4551f4c50692ec6a4d27a50b0a50a8a44b23e494636c56a9396b4f06b4cf6a4f23e0933f4fa638c5624c5614c5610c661cc392c143cc1133c113c8103bc1093c4c9204c7d04c7a44b7d84a634142c4112a0112c80f2b80fae9a669a6]
+lemma baR:ami.all (evaluate 656 0 5)=true:=XJ
+def amj:List cZ:=zPR 20 0xa06f0a06f0a06f1206f8206f3206f0a06f8206f [0x5fcc5618c32c0c34c41b680db6804b9004a8f44a7684a2a44a2b84993c487d04863012624122a411adaa669a6,0x6d08ae3a669a6,0x9bd18681da2c5da2add907d0206909acba669a6,0x7984c7d44a3c04a45484a24dba24c6570c3564c3548c3340c33bcc4638c2614c2930139201334011ae96a69a6,0x7d4db618dbada6a69a6,0x2b9d8acb6a69a6,0x2c9d8aeb6a69a6,0x21121ae98e69a6]
+lemma baS:amj.all (evaluate 656 0 5)=true:=XJ
+def amk:List cZ:=zPR 20 0x1206f8206f0a06f1a06fd206f0a06f0a06f3206f [0x67534a25523cd523454f21d0221522ae92e69a6,0x3bd50ada2e69a6,0x3c950adaae69a6,0x4f8f04b8f05654f6b487a44973f093b8cb1b8ca845493444934409315c0fb8d9d6a8f06a8b16a98a6b58a6b58d6b5806b4966b18c6a58c6a5893f4963f41f3ed06ae9a5a9a6,0x7a44a6a4ce3ec1badaa5a9a6,0xa48aaaeba5a9a6,0x75c577d8566cc562a8f8b9975b9959345563195633d5654d566c9584ed554e155a801ea701e54c1dae999a9a6,0x7d9754e575ada99a9a6]
+lemma baT:amk.all (evaluate 656 0 5)=true:=XJ
+def aml:List cZ:=zPR 18 0x281bea06f281bd306f4c1bd206f281bca06f [0x459e7acb99a9a6,0x469e7aeb99a9a6,0x33d4f548ccae969a9a6,0x140679a04fa4b0e72392391c,0x1523c0cf6ce4a6672392391c,0x60522add8da9a6,0x6da71a95ea448966ac9557156ae9a4e9a6,0x3e124ae99a39a6]
+lemma baU:aml.all (evaluate 656 0 5)=true:=XJ
+def amm:List cZ:=zPR 20 0x8206fd206f1306f1306f0a06f0a06f3206f0a06f [0x4c525add6a39a6,0x4f58ab98cf6d8cf570cc3e8963ed25ae998b9a6,0x6c8ceada98b9a6,0x6d0ceada9ab9a6,0x153259834164ae491cc5c91c,0xd0409302624ae498c8dc91c,0x67d192a119a4de98f0143a10121503a15b6a155260503609035fd036ac1ca16c48f5198f5b68f69f8f29f8f29e8f1da8f1058faa08eaa08ea9c22505224fa2211fae99a96a6,0x32dab4e9ad92dad54086a26e3a269346e941569444a947ae94922954ae9149a913c4f93bcf97acfdae69a96a6]
+lemma baV:amm.all (evaluate 656 0 5)=true:=XJ
+def amn:List cZ:=zPR 18 0x281be206f2c1bca06f281bda06f681bd206f [0x449e97a114ada9a96a6,0x98d748f13f3b2c6ae96a96a6,0x29e943098104086ae66a96a6,0x61134ae93a96a6,0x6acf2ae9ba96a6,0xb012e4b233a48dc91c,0x601b65498a3ccfa4d01fada8e96a6,0xa9855aec5e96a6]
+lemma baW:amn.all (evaluate 656 0 5)=true:=XJ
+def amq:List cZ:=zPR 20 0xa06f1206f1a06f0a06f1206f8206fd206f0a06f [0x7609bae399d6a6,0x4fcb0448b08f5d9a501f6a4953ec94b8cf3b8ccf4c4944bc944b4943ac10b8e6fa4cb0a4cf3a4e4aa524aa524ba51e8a5098a564ca464ca46483f4983f4873f11fae9a666a6,0x538eb61ceca78ec338f9b9a85b9a3d2ae3c12e3c2a23c7723ca723e4a63a49a3a6d4866c88677089ae6a666a6,0x2a1d9768a7adaa666a6,0x79d09ae37666a6,0x610c3a44aa3f084ae96a66a6,0x61e8549e85ae66a66a6,0x4cd81ae62e66a6]
+lemma baX:amq.all (evaluate 656 0 5)=true:=XJ
+def amr:List cZ:=zPR 17 0x9037e81bf40dfa06f9837cc1bd40dea06f [0x6acceae9ae66a6,0x4d981ae6ae66a6,0x1409c2894fe4ae487471c91c,0x1da2c0a8a7a4ae433471c91c,0xaf0daa519f6b671ae9a5a6a6,0x4523c55531070f9ae6a5a6a6,0x4c9568e915220f8ae999a6a6,0x4eae34a2e3ae699a6a6]
+lemma baY:amr.all (evaluate 656 0 5)=true:=XJ
+def amt:List cZ:=zPR 18 0x881bcb06f281bca06f281bca06f881bd206f [0x140601007ae669a6a6,0xb1250b118f76c9b5449aae38da6a6,0x5389aacb8da6a6,0x75c9bae32da6a6,0x4c98aae9a4e6a6,0x3adb4ae9a6e6a6,0x1191564b23919d1c91c,0x4b8f333d346d88762814adaa636a6]
+lemma baZ:amt.all (evaluate 656 0 5)=true:=XJ
+def amu:List cZ:=zPR 18 0x4c1bca06f281bca06f281bca06f281be206f [0x9bea69bd3c7a90933508ae36a36a6,0x32d08acb6a36a6,0x9404baeca576a6,0x62531ae698b6a6,0x79909ae368b6a6,0x3ad50ae99ab6a6,0x62d31ae69ab6a6,0x1a0b16e667e4ae48e439c91c]
+lemma bb0:amu.all (evaluate 656 0 5)=true:=XJ
+def amv:List cZ:= [
+  aD 47 1 3 2 0x1e84651292e4ae48e199c91c,
+  aD 47 1 2 5 0x9293f5092f601058ed04a8a94ae99a93a6,
+  aD 47 1 2 1 0x29e9fae96a93a6,
+  aD 47 1 2 5 0xa7d9f709824b898a48979023cae9a663a6,
+  aD 47 1 2 1 0x4524aae9a5a3a6,
+  jV 47 1 2 1 0x9c4451ae96a9ba6,
+  jV 47 1 2 1 0xac5031ae9a5aba6,
+  aD 47 1 3 1 0x18d6aa4b237248ce91c
+]
+lemma bb1:amv.all (evaluate 656 0 5)=true:=XJ
+def amw:List cZ:=zPR 18 0x881bca06f281bcb06f281bca06f2c1bcb06f [0x1373a64b2391b90e91c,0x2494424b1cc648e2b1c,0x21922ae69a98e6,0x2a921ada99d8e6,0x29d2964b1c91e322b1c,0x3e525ae6a668e6,0x45524ada7668e6,0x448b12a118a7c1f92814ae969a8e6]
+lemma bb2:amw.all (evaluate 656 0 5)=true:=XJ
+def amx:List cZ:=zPR 18 0xc81bf206f281bca06f281be206f281be206f [0x675c36752a6092229921ada8da8e6,0x29521ada2da8e6,0x4f5434f52c4bd2544524ada6a38e6,0x44124ada68b8e6,0x4f159ae96ac5e6,0x63cc6ae9b1a5e6,0x6769fa251292912a891421d0522121ae69a92e6,0x4f64ab98a8a7ca8900a73e8983f124ae6a662e6]
+lemma bb3:amx.all (evaluate 656 0 5)=true:=XJ
+def amy:List cZ:= [
+  aD 47 1 2 1 0xa70aaae66a62e6,
+  aD 47 1 2 1 0x92115ae699a2e6,
+  aD 47 1 2 1 0x5fd22ada8da2e6,
+  aD 47 1 2 1 0x4b525ada6a32e6,
+  jV 47 1 2 1 0x9c4051ae66a9ae6,
+  aD 47 1 2 1 0xa74aaae66a6ae6,
+  jV 47 1 2 1 0xac4031ae6a5aae6,
+  aD 47 1 2 1 0x92515ae699aae6
+]
+lemma bb4:amy.all (evaluate 656 0 5)=true:=XJ
+def amA:List cZ:=zPR 18 0x481be206f281bd206f281bd206f4c1bd306f [0x289b1ae69c64b1c723921d1c,0x1804dd2e6364b1c72390cd1c,0x2c694630fb7e66a9b1a,0x7a5057da6a6b1a,0x4623c4d4857e6a5ab1a,0x764987da99ab1a,0x5d6c55610336e70310947e669ab1a,0x7103040947da69ab1a]
+lemma bb5:amA.all (evaluate 656 0 5)=true:=XJ
+def amB:List cZ:= [
+  aD 47 1 3 1 0x137611dae436b9254e4,
+  aD 47 1 3 1 0x18d4c9dae4721b654e4,
+  aD 47 1 2 2 0x3cdad930fc7da9aca5a,
+  aD 47 1 2 1 0x75e4c7da9a9a5a,
+  jV 47 1 3 1 0x701145da748e48e46e4,
+  aD 47 1 2 1 0x5398c7e66a9a5a,
+  aD 47 1 2 4 0x7718d54e4b3189812c967da6a9a5a,
+  aD 47 1 3 1 0x1d72b9da747248e46e4
+]
+lemma bb6:amB.all (evaluate 656 0 5)=true:=XJ
+def amC:List cZ:= [
+  jV 47 1 3 1 0x681149db1c3a48e46e4,
+  aD 47 1 3 1 0x14e3bddae43a48e46e4,
+  aD 47 1 2 2 0x6d8eca80887dab26a5a,
+  aD 47 1 2 1 0x79aa07daa66a5a,
+  jV 47 1 3 1 0xb040c5da7491c7246e4,
+  aD 47 1 2 1 0x63c147dd6a6a5a,
+  aD 47 1 2 1 0x6d57f7e66a6a5a,
+  aD 47 1 2 2 0x15a9f071b57e36a6a5a
+]
+lemma bb7:amC.all (evaluate 656 0 5)=true:=XJ
+def amD:List cZ:=zPR 18 0x481bca06f281bcb06f881bca06f2c1bca06f [0x52507da5e6a5a,0x101219db1c3347246e4,0x32d357e6a5aa5a,0x7ad373429e56505155027daa5aa5a,0x1e6459da7491b9246e4,0x4f01f7dd99aa5a,0x3c52d7e699aa5a,0x12a4a040f17e399aa5a]
+lemma bb8:amD.all (evaluate 656 0 5)=true:=XJ
+def amE:List cZ:= [
+  aD 47 1 2 4 0x67ee3255ac4fe85404ea7e369aa5a,
+  aD 47 1 2 1 0x4de857d739aa5a,
+  aD 47 1 2 1 0x261327da8daa5a,
+  aD 47 1 2 1 0x636e37d768ea5a,
+  jV 47 1 3 1 0xa440d1db1c919d246e4,
+  aD 47 1 3 1 0xcb6c9dae4919d246e4,
+  aD 47 1 2 1 0x415847da6a3a5a,
+  aD 47 1 2 1 0x7ea67da997a5a
+]
+lemma bb9:amE.all (evaluate 656 0 5)=true:=XJ
+def amF:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fb06f [0x953e5db1c8e19a46e4,0x70c877e96a675a,0x50cfa7e999a75a,0x36cf07e62da75a,0x44b07da2da75a,0x5d5b37e668b75a,0x75197da68b75a,0x611057da6ac99a]
+lemma bbc:amF.all (evaluate 656 0 5)=true:=XJ
+def amG:List cZ:=zPR 17 0x9037ac1bd40dea06f9037ac1bd40dea06f [0x940147da76999a,0xa81e67da9a999a,0x100079da668e48e38e4,0xa7c566d41c7ec6a999a,0x5fdb57e96a999a,0x518f7d76a999a,0x86405db233a48e38e4,0x3b1b6222a07da8e999a]
+lemma bbe:amG.all (evaluate 656 0 5)=true:=XJ
+def amH:List cZ:=zPR 18 0x2c1bcb06f2c1be206f281bcb06f281bca06f [0xa981f7daa5d99a,0x931d77daa6699a,0x9304dda6691c7238e4,0x6314e7e96a699a,0x635dc92d53260c62584b7da6a699a,0xae75dda667247238e4,0x94049db233347238e4,0xef539dae43347238e4]
+lemma bbf:amH.all (evaluate 656 0 5)=true:=XJ
+def amI:List cZ:=zPR 18 0x881bcb06f881bca06f281bca06f481bca06f [0x4c8987dab1a99a,0x9284a3c4107eca5a99a,0x4b4f17e9a5a99a,0x7d3c7d7a5a99a,0x4d4cb7e999a99a,0x4ddeba78d041559408557da99a99a,0x116799da668e39238e4,0xb8d9f6b095a153f3a9017ec69a99a]
+lemma bbg:amI.all (evaluate 656 0 5)=true:=XJ
+def amJ:List cZ:=zPR 18 0x881bd206f2c1bcb06f281bd206f2c1bca06f [0xa15377dd2da99a,0xf9255db23919d238e4,0x6b4f33f24c7daa6399a,0xb8d8d7dd68b99a,0x10306ddb238e19a38e4,0x1b232ddae48e19a38e4,0x4d15645c1a7e99ac69a,0xa16c68f90436d9e124937da9ac69a]
+lemma bbh:amJ.all (evaluate 656 0 5)=true:=XJ
+def amK:List cZ:=zPR 18 0x281be206f281bca06f281bcb06f481bca06f [0x53c967e66ac69a,0x2210403c937da6ac69a,0x1197a5da6d724a9c8e4,0x4a8877e676969a,0x295177e99a969a,0x2bd107e69a969a,0x60d192a5b38f5053a5027e96a969a,0x259147e36a969a]
+lemma bbj:amK.all (evaluate 656 0 5)=true:=XJ
+def amL:List cZ:=zPR 18 0x481bca06f281bca06f281be206f481bcb06f [0x17f4cddb233a48dc8e4,0x30d8a03caf7e68e969a,0x9c6e325e954f975400547da8e969a,0x465757ce5e969a,0x4b0fa7e6a5d69a,0x36cb07cb99d69a,0x44f07cb69d69a,0x628c32bc0f7e9b2669a]
+lemma bbk:amL.all (evaluate 656 0 5)=true:=XJ
+def amM:List cZ:=zPR 18 0x2c1bca06f881bca06f281bca06f281be206f [0xb8e71a54975d53e151007dab2669a,0x440af7e9a6669a,0x45ca57e6a6669a,0x5d5197cb76669a,0x450967ec6a669a,0x465836cca94163d408e97e66a669a,0x21d2a7e95e669a,0x1335fddb1c33471c8e4]
+lemma bbl:amM.all (evaluate 656 0 5)=true:=XJ
+def amN:List cZ:=zPR 18 0x881bca06f281bca06f881bcb06f481bca06f [0x331027e6b1a69a,0x3f097069007dab1a69a,0xb0765da6d95391c8e4,0x4c0b044cf0a4c986a8967e9a5a69a,0x408a77e3a5a69a,0x75b37cb75a69a,0x29d027ec99a69a,0x2c1303c11326293259aa7e699a69a]
+lemma bbm:amN.all (evaluate 656 0 5)=true:=XJ
+def amO:List cZ:=zPR 17 0x5037a81bd60df206f5037a81be40df206f [0x3ec95215017ec69a69a,0x254fb404857e369a69a,0xa78897d739a69a,0x408cc7e98da69a,0x25cfc4001a7da8da69a,0x1d92c1da6d8ab91c8e4,0x6cc1d7ce5da69a,0x2269e7dd2da69a]
+lemma bbn:amO.all (evaluate 656 0 5)=true:=XJ
+end aY
+
+-- M30
+namespace aY
+def amP:List cZ:=zPR 18 0x481bca06f881bd206f2c1bca06f2c1bcb06f [0xf053ddb2a36b91c8e4,0x14f3c1db1536b91c8e4,0x92cfd7d768e69a,0x12d625db23919d1c8e4,0x55934069177e6a6369a,0xb1a854123e678db24c497daa6369a,0x2594f7e96a369a,0x4108824c0f7da6a369a]
+lemma bbo:amP.all (evaluate 656 0 5)=true:=XJ
+def amQ:List cZ:=zPR 16 0xb06fb06fb06fa06fa06fa06fa06fb06f [0x1e9465da6d72455c8e4,0x2c0db7cea5769a,0x3e92c7e999769a,0x3c0117ce69769a,0x3f64b7dd68b69a,0x1b3331db2a721b5c8e4,0xcc6cddb15721b5c8e4,0x1894b5db1c8e199c8e4]
+lemma bbp:amQ.all (evaluate 656 0 5)=true:=XJ
+def amR:List cZ:=zPR 16 0xb06fb06fb06fb06fa06fa06fa06fa06f [0x92ee37da5e939a,0x634fd7da5da39a,0xa7a857daa5739a,0x4dc897da69739a,0x84411db238e48ce8e4,0xa5a71db237248ce8e4,0xf825ddb2391c70e8e4,0x110921db2391b90e8e4]
+lemma bbq:amR.all (evaluate 656 0 5)=true:=XJ
+def amS:List cZ:=zPR 18 0x2c1bcb06f481be206f481bca06f481bca06f [0x415e97da6a98da,0xa50b13ed8c7e96a68da,0x261d97daa5a8da,0x8f118215357e999a8da,0xb157540d589c0db250c47e969a8da,0x40c1c250107da69a8da,0x1844dddae436b922ae4,0x132635dae4721b62ae4]
+lemma bbr:amS.all (evaluate 656 0 5)=true:=XJ
+def amT:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0x21dc37e66a95da,0x3e9437e6a5a5da,0x3c0db7e939a5da,0x2c0117da39a5da,0x6cd757e968e5da,0x4641d7da68e5da,0xa169e7da99d2da,0x225377da69d2da]
+lemma bbs:amT.all (evaluate 656 0 5)=true:=XJ
+def amU:List cZ:=zPR 16 0xb06fb06fb06fb06fb06fb06fa06fa06f [0xb8e4b7da7662da,0x3f58d7da75a2da,0x24b451dae4724a8dae4,0x29e29ddae495390dae4,0xa7a79dae48ab90dae4,0x11492ddae472454dae4,0x973e1db1c8e48ccce4,0x104211db1c91c70cce4]
+lemma bbt:amU.all (evaluate 656 0 5)=true:=XJ
+def amV:List cZ:= [
+  aD 47 1 3 1 0x29c295db1c72470cce4,
+  aD 47 1 3 1 0x248441db1c8e390cce4,
+  jV 47 1 3 1 0xa460d248e491cab4324,
+  jV 47 1 3 1 0x68914a48e49548f4324,
+  aD 47 1 3 1 0x8446a4923726865524,
+  aD 47 1 2 1 0x4b294a9a5e9b2a,
+  aD 47 1 3 1 0xf82ca4923d0b925524,
+  aD 47 1 2 1 0x4aa3ca9aa57b2a
+]
+lemma bbu:amV.all (evaluate 656 0 5)=true:=XJ
+def amW:List cZ:= [
+  jV 47 1 3 1 0x711146492a726864724,
+  aD 47 1 2 1 0x50dada976aca6a,
+  aD 47 1 1 2 0x13db8cdbb13dbb7,
+  aD 47 1 1 8 0x2c492dd793cc3680c3674c2624be520487980e24bbbb7,
+  aD 47 1 2 1 0x3198aa8e9a9a6a,
+  aD 47 1 1 7 0x2c46354e6384aa244a9bc4892040730c25ffd7b7,
+  aD 47 1 1 2 0x1d79214e627b7b7,
+  aD 47 1 2 2 0xb11a031986a8e6a9a6a
+]
+lemma bbv:amW.all (evaluate 656 0 5)=true:=XJ
+def amX:List cZ:= [
+  jV 47 1 2 1 0x9a4452aa63a9a6a,
+  aD 47 1 2 2 0xb128912df5a9a3a9a6a,
+  aD 47 1 1 2 0x19da15759bfdd77,
+  aD 47 1 1 7 0x26fa79e6a9556501564f5554cc5375c193ffbd77,
+  aD 47 1 2 1 0x56534a8ea66a6a,
+  aD 47 1 1 7 0x1b3675c25fd408f13d8f1168e94e3a0ff20fd777,
+  aD 47 1 2 1 0x4623daa62e6a6a,
+  jV 47 1 3 1 0xb140c6492ad0b924724
+]
+lemma bbw:amX.all (evaluate 656 0 5)=true:=XJ
+def amY:List cZ:= [
+  aD 47 1 2 1 0x70ceca97b1aa6a,
+  aD 47 1 1 7 0x26f4dccb4ec56b9856b1053a704172d554b7dcf7,
+  aD 47 1 1 2 0x1e6a70cb4cfbcf7,
+  aD 47 1 2 2 0x9bd4056539a8ea5aa6a,
+  aD 47 1 1 7 0xf04f5424b5a0a519da50aea44cb6a4923dfdaf7,
+  aD 47 1 1 2 0x557684b7a3b6f7,
+  jV 47 1 2 1 0xa95034aa6a4ea6a,
+  aD 47 1 2 2 0x9bee6155f6a9aa4ea6a
+]
+lemma bbx:amY.all (evaluate 656 0 5)=true:=XJ
+def amZ:List cZ:=zPR 16 0xa01fa06fa06fa01ea01ea01ea01ea06f [0x2c693aa698ba6a,0x25919a9eaade6a,0x408b0a9eb6ae6a,0x3c140a9e9eae6a,0x6cda0a9eaa7e6a,0x30d8faa68da76a,0x5593caa66a376a,0x26137aaa7b9b6a]
+lemma bby:amZ.all (evaluate 656 0 5)=true:=XJ
+def an0:List cZ:=zPR 17 0x8837ac1bd60dea0105008a80814022a010 [0xa269eaaa6f6b6a,0x25136a9e6eab6a,0x4158daaae5eb6a,0xb9a4baaad9bb6a,0x40d8ba9ea9bb6a,0x18b04a48e48ac731924,0x13606e48e48e4571924,0x2856766f5d7ebaf]
+lemma bbz:an0.all (evaluate 656 0 5)=true:=XJ
+def an1:List cZ:=zPR 19 0x140df041bc88378b06f140dee41bc5037b906f [0x29e9bea5799405593d55933555d714cff067bbaf,0x4d159a8b9a99aa,0x19d6cd7f70a3c5023c4f63a458e8538833ffe7af,0x8f518aa93a99aa,0x24904e4915726323924,0x2e34f6c436fed6f,0x24bb124f75da030d9d30d89309482f9e61209203bbd6f,0x628c6a8ba669aa]
+lemma bbA:an1.all (evaluate 656 0 5)=true:=XJ
+def an2:List cZ:=zPR 18 0xe41bcb06fe41bd206f281bd206f441bf906f [0x18db118e53a8912a6f12a48121cc1017f30be76f,0x24875d8953bb76f,0x682c4618c6a8b6a69aa,0x9284baa92e69aa,0xa26c47d44ba9a2e69aa,0x13d3c12d50a9468294676912b9a932cf724becef,0x29d07a4915c63923924,0x1379bd3b32ee615ac415a9c14dcb1052d557eaef]
+lemma bbB:an2.all (evaluate 656 0 5)=true:=XJ
+def an3:List cZ:=zPR 17 0x9037a81bd40dea06f5037c41be40df106f [0x29c7993332fbaef,0x5026f4e559a8b99a9aa,0x1da155e812fb6ef,0x3b1c3a9d8da9aa,0xa4cb1aa9a4e9aa,0x6b543a9d6a39aa,0xa7c55aa998b9aa,0xb9a6f7d855a9a98b9aa]
+lemma bbC:an3.all (evaluate 656 0 5)=true:=XJ
+def an4:List cZ:=zPR 18 0xc41bf906f2c1bcb06f2803ca00f2803ca00f [0x681b3a9baaddaa,0x500f0a9bb6adaa,0x2c102a9b9eadaa,0x46496a9baa7daa,0xf93ca49a191ca9c924,0x866d249a19548dc924,0x19d464a54a4ecb98ecb10e86c8bf51e3a443eb9f,0xb04f52b442896b66f6b4ef6a4a5a47db9f]
+lemma bbD:an4.all (evaluate 656 0 5)=true:=XJ
+def an5:List cZ:= [
+  aD 47 1 1 2 0x17f6c8a545be79f,
+  aD 47 1 1 2 0xe9548c6603b79f,
+  aD 47 1 2 2 0x675408f527aa93a96aa,
+  aD 47 1 2 1 0xa9856aac5e96aa,
+  jV 47 1 2 1 0x994474aa399d6aa,
+  aD 47 1 1 6 0x13d2c1104adada25ad9bda93be91297ed5f,
+  aD 47 1 1 7 0x11967529296e63b2c43b1b23a1472fd108ebdd5f,
+  jV 47 1 2 1 0xaa5072aa37666aa
+]
+lemma bbE:an5.all (evaluate 656 0 5)=true:=XJ
+def an6:List cZ:=zPR 17 0x8837c41be20df106f9037ac1be20df106f [0x1b25fd16297d75f,0x1523a58031bb75f,0x1b421a498c8ac71c924,0x5019d49e3daa62e66aa,0x12d3bd102bbecdf,0x1aa33d594bbbcdf,0xef4b4ae443dadf,0xcf6a92e567badf]
+lemma bbF:an6.all (evaluate 656 0 5)=true:=XJ
+def an7:List cZ:=zPR 17 0x500fa807e40dea06f5837c81be20df106f [0x2932a23d44be6df,0xa8a4d128f7d6df,0x4f5a0a4d28aa9a4e6aa,0xf23e6498c8e455c924,0x9404aaaca576aa,0x6813d4a293aa698b6aa,0x408f0aad7b9aaa,0x2c140aa77b9aaa]
+lemma bbG:an7.all (evaluate 656 0 5)=true:=XJ
+def an8:List cZ:=zPR 16 0xa011a021a020a010a00fa010a010a012 [0x24d1aa9b7adaaa,0x500b0aad6f6aaa,0x3c102aa76f6aaa,0x4dcf0a9e7aaaaa,0x464b0a9e7aaaaa,0x4664aa9e7aaaaa,0x4dd8aa9e7aaaaa,0x92919a9b6eaaaa]
+lemma bbH:an8.all (evaluate 656 0 5)=true:=XJ
+def an9:List cZ:=zPR 17 0x900fa803d4024a02050102807d403ca012 [0x62937a9b6eaaaa,0x3c137a9b6eaaaa,0x2c119a9b6eaaaa,0x259b3aade5eaaa,0x465a0aa7e5eaaa,0x400b2a9bb5eaaa,0x635b3a9ea9eaaa,0x2c29f25103a9ea9eaaa]
+lemma bbI:an9.all (evaluate 656 0 5)=true:=XJ
+def ana:List cZ:=zPR 17 0x900d2804a4020a0115008a80864052a021 [0x63534a9ea9eaaa,0x3c1b33bdb2a9ea9eaaa,0x46893a9e6e7aaa,0x68119aadd9baaa,0x6cc96aa7d9baaa,0xa7cb040c94a9ba9baaa,0x4d18da9ba9baaa,0x6ccf06c8efa9ba9baaa]
+lemma bbJ:ana.all (evaluate 656 0 5)=true:=XJ
+def anc:List cZ:=zPR 17 0x5010a808640dea06f9037a81bd4042a01e [0x6cd8da9ba9baaa,0x2c900a9e9dbaaa,0x3a5b6aa99a93aa,0x676e63a587aa96a93aa,0x6a8f3aa9a663aa,0x4f6896a93aaa9a5a3aa,0x4164bab9aad7aa,0x2629eab9b6a7aa]
+lemma bbK:anc.all (evaluate 656 0 5)=true:=XJ
+def ane:List cZ:=zPR 17 0x900fc80794022a021901328082403ca010 [0x92e9eaaa7aa7aa,0x3c1b624d04aaa7aa7aa,0x92d18aaa7aa7aa,0x2c29e2ba9caaa7aa7aa,0x4de89ab99ea7aa,0x404f2aad6ea7aa,0x6ccf340097aaaa9e7aa,0xa78b140495aaaa9e7aa]
+lemma bbL:ane.all (evaluate 656 0 5)=true:=XJ
+def anf:List cZ:=zPR 17 0x5837a81bd403ca010500f2808640532026 [0x4664b45a48aaaa9e7aa,0x4dd8d4cd89aaaa9e7aa,0x636e6ab9aa77aa,0x92504aaa6e77aa,0x255b4aada9b7aa,0xa7497aaa9db7aa,0x8f12aa9a99d8ea,0x11a212491c726322b24]
+lemma bbM:anf.all (evaluate 656 0 5)=true:=XJ
+def anh:List cZ:=zPR 16 0xa020a020a010a01fa06fa06fb06fa06f [0xa512ca9a7668ea,0xb23e2491cc63922b24,0x4f156aa96ac5ea,0x63cc3aa9b1a5ea,0xa7a89aaa7b99ea,0x4dc98aaa6f69ea,0x4d894a9b7aa9ea,0x92ee6aaae5e9ea]
+lemma bbN:anh.all (evaluate 656 0 5)=true:=XJ
+def ani:List cZ:=zPR 17 0x5007a804a40df206f5037a81bd4022a01f [0x62d03a9ba9e9ea,0x63505aaad9b9ea,0x3cdaaaa69a92ea,0x6d8e9aa6a662ea,0xb999d61ce9aa66a62ea,0xa253d4e9aaaa699a2ea,0xb998dab6aad6ea,0x41249aaa7ad6ea]
+lemma bbO:ani.all (evaluate 656 0 5)=true:=XJ
+def anj:List cZ:=zPR 17 0x5007a807e402ea0119007a80494040a012 [0xa2537ab6b6a6ea,0x3c901aa77aa6ea,0xa7898ab69ea6ea,0x6d8f041093aaa6ea6ea,0x4624baaa6ea6ea,0xa78b0a70aeaaa6ea6ea,0xa7a4baaa6ea6ea,0x25e9daaab5e6ea]
+lemma bbP:anj.all (evaluate 656 0 5)=true:=XJ
+def ank:List cZ:=zPR 17 0x90084803e4035201790084803d4024a01f [0x6d095aa7a9e6ea,0x92d05ab6aa76ea,0x3cdb325d00aaaa9b6ea,0x2c69e25501aaaa9b6ea,0x92d1992116aaaa9b6ea,0x6353762533aaaa9b6ea,0x2b900458937aaaaaa9e,0x3bd014cc947aaaaaa9e]
+lemma bbQ:ank.all (evaluate 656 0 5)=true:=XJ
+def anl:List cZ:=zPR 17 0x50082803e40432020900fc807a40252011 [0x6c895625037aaaaaa9e,0xa7097921047aaaaaa9e,0x6ccb13c1187aaaaaa9e,0xa78f32c1347aaaaaa9e,0x92db64658a7aaaaaa9e,0x6369f4de4a7aaaaaa9e,0x2ba9d79b6eaa9e,0x3bdb479b6eaa9e]
+lemma bbR:anl.all (evaluate 656 0 5)=true:=XJ
+def anm:List cZ:=zPR 17 0x90084803d4024a0115009280414022a00f [0x45a4979ba9ba9e,0x6c8f279ba9ba9e,0x4cd8b7aa6ea6de,0xa70b27aa6ea6de,0x625367aaa9b6de,0x9211a7aaa9b6de,0x2c5b3460f06eaaaaa9b,0x3ce9e4d0b06eaaaaa9b]
+lemma bbS:anm.all (evaluate 656 0 5)=true:=XJ
+def ano:List cZ:=zPR 17 0x500fa807a40432020900fc807a40252011 [0x6da4b629196eaaaaa9b,0xa7d8d929376eaaaaa9b,0x400ae24d166eaaaaa9b,0x404ef251336eaaaaa9b,0x255b240d896eaaaaa9b,0x25e9c412486eaaaaa9b,0xa74ae6de7aaa9b,0x6d0ef6de7aaa9b]
+lemma bbT:ano.all (evaluate 656 0 5)=true:=XJ
+def anp:List cZ:=zPR 16 0xa021a020a021a01fa020a01e [0x925166dea9ea9b,0x3c9b26dea9ea9b,0x62d336ea7aa79b,0x2ca9c6ea7aa79b,0x4d9896eaa9e79b,0x46a486eaa9e79b]
+lemma bbU:anp.all (evaluate 656 0 5)=true:=XJ
+end aY
+
+-- M31
+namespace aY
+def aJc:List cZ:=zPR 17 0x5837ec1bd60deb06f5037ac1bd60deb06f [0x20478259aa6b48d4ae4,0x2b07a64ae46b48d4ae4,0x21a7da4b1c722cd4ae4,0xad655a66a662da,0x1e4a5e391c98b914ae4,0x1e8a5e58e498b914ae4,0x21c7661ca79dea7a4ae498b914ae4,0x206756472c98b914ae4]
+lemma b6b:aJc.all (evaluate 657 4 5)=true:=XJ
+def aJd:List cZ:=zPR 16 0xa06fb06fa06fb06fa06fb06fb06fa06f [0x9e1f23aeb1a2da,0x2207d64b1c59b914ae4,0x1c9806391e8ab914ae4,0xae621b265da2da,0x1ca822391e724554ae4,0xab64aae6a572da,0x25780e4ae691b754ae4,0x98219b266972da]
+lemma b6c:aJd.all (evaluate 657 4 5)=true:=XJ
+def aJe:List cZ:=zPR 17 0x5037a81bd40dea06f5037e81bd60deb06f [0x20a73a59aa91b594ae4,0x25a7664ae491b594ae4,0xb5621b55e5b45e5b266acada,0x7edf3a666acada,0x9debaa66ca9ada,0xade06a669a9ada,0x74e069a69a9ada,0x94a90a666a9ada]
+lemma b6d:aJe.all (evaluate 657 4 5)=true:=XJ
+def aJf:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fa06f [0x85a0bae66a9ada,0xac20bada6a9ada,0xb4621b265e9ada,0xac60bada5e9ada,0xb6600a6699dada,0x8827e8e699dada,0xb4261a66a72ada,0xb8600a66a66ada]
+lemma b6e:aJf.all (evaluate 657 4 5)=true:=XJ
+def aJg:List cZ:=zPR 17 0x5037a81bd40dfa06f5037a81bd40dea06f [0x78e009a6a66ada,0xa0206a66766ada,0x86ad58e6766ada,0x869ff9a63a6ada,0x9fa199f9d59e1d5b26b1aada,0x7edf2a66b1aada,0xaa239a66a5aada,0x87203ae6a5aada]
+lemma b6f:aJg.all (evaluate 657 4 5)=true:=XJ
+def aJh:List cZ:=zPR 16 0xb06fb06fa06fa06fa06fa06fa06fa06f [0x96a03adaa5aada,0xb6eb0a66adaada,0x882079a698eada,0x9e219b26a57ada,0x97203adaa57ada,0xa0a5aa666abada,0x2d7ac2471c91bcb4ae4,0x27a96a471c7948f4ae4]
+lemma b6g:aJh.all (evaluate 657 4 5)=true:=XJ
+def aJi:List cZ:=zPR 16 0xb06fb06fb06fb06fb06fb06fb06fb06f [0x1d9972591c8e3e4dae4,0x29e881dae4723e4dae4,0x1ed882471c3a3e4dae4,0x2b17a64b2367c8cdae4,0x1e9ac6591c7cc70dae4,0x24b869dae47cb90dae4,0x21a92ddae467b90dae4,0x1ef86a471c7c9d0dae4]
+lemma b6h:aJi.all (evaluate 657 4 5)=true:=XJ
+def aJj:List cZ:=zPR 16 0xa06fa06fa06fa06fb06fb06fb06fb06f [0x21a7be392367998dae4,0x25c7664b2391b3cdae4,0x220a79dae47233cdae4,0x2207b639233333cdae4,0xb45efb296ac7da,0x9e1edb29b1a7da,0x7b6788e68da7da,0x7bed18e66a37da]
+lemma b6i:aJj.all (evaluate 657 4 5)=true:=XJ
+def aJk:List cZ:=zPR 18 0x881bcb06f2c1bcb06f2c1bcb06f2c1bd306f [0x2e488687866551c723921ce4,0x2ac92e4b1c72470cce4,0x255a7a4b1c8e390cce4,0x257a7a4b1c56390cce4,0x2ad92e4b1c722b0cce4,0x29a90a391c52c724ee4,0x246a62391c8e2964ee4,0x7664d7663f73a4f73a40a9a6b8d6a]
+lemma b6j:aJk.all (evaluate 657 4 5)=true:=XJ
+def aJl:List cZ:=zPR 19 0x920de641bc90378a06f160de881bd1037a206f [0x935d98fdd993dce901cea9a6b2d6a,0x7a6a37a6a1782a5782a2a9ae1ad6a,0xa8de9a85e9a95e0a89e0a9ac9ad6a,0x2e099e47239a58a4724,0x76adfa9aca9a6a,0xa59e8a81deaac9a9a6a,0x247ace20ace2097edbb7,0x26692a42a524ca424aa35e8ace4aacddb909d991dd392bdbb7]
+lemma b6k:aJl.all (evaluate 657 4 5)=true:=XJ
+def aJm:List cZ:=zPR 19 0x220de241bc5837ba06f240de281bc9037d106f [0x28192a6492a147d61592a1492a14921d9a1de8a35dea520d733bbb7,0x9920a8520aaba9a9a6a,0xa8de878e9a9a6a,0xa95e1a95de6ce9a9a6a,0xa060a82ab382a5f80e6e80e6880e457f262aae9a9a6a,0x2027914d2c8e48e4724,0x1d5a1ed7b7,0x219929db91fd7b7]
+lemma b6l:aJm.all (evaluate 657 4 5)=true:=XJ
+def aJn:List cZ:=zPR 19 0xa20df241bcc8379206f140de281bcd0379906f [0x1d7929d7909cd92bb7b7,0x80e4780e4280e37aae6a9a6a,0xa7a37aa63a9a6a,0x7a2b5a9aa72a6a,0x905da931d0aaca66a6a,0x29bb761ab761aae2dd77,0x2c9a7e988f2a08e69f8d5dab769fb75eaa61e9a6de3a7fdd77,0x2daa7ec7a7e1b7da1da7e1ba7e1ba71e9b91da8d5d08f20f72fbd77]
+lemma b6m:aJn.all (evaluate 657 4 5)=true:=XJ
+def aJo:List cZ:=zPR 19 0x120df041bc50378b06f740de481bc50379206f [0xb1e0486e04abaa66a6a,0x935da78ea66a6a,0x93dd193dd06cea66a6a,0xb6a04812dd812b882ec282ebe82e997f6bbaaea66a6a,0x2097594d2c91c724724,0xa19d9a9d6a6a6a,0x2b68f2978f2968f2678f2a08d69e8d69c8d61a8f3d777,0x2d998fb777]
+lemma b6n:aJo.all (evaluate 657 4 5)=true:=XJ
+def aJp:List cZ:=zPR 19 0x140de241be08378a06f340de641bc88378906f [0x1e5b92dcf7,0x221a7deaa6fdcf7,0x1e6a7de6a61dda7fbcf7,0x82e9b82e9882e8eaaea5aa6a,0xb9de9a9d99aa6a,0x2e0a5244a5241a52caa524ca364ba3648a3620a53daf7,0x280af3baf7,0x92e8eaa6a4ea6a]
+lemma b6o:aJp.all (evaluate 657 4 5)=true:=XJ
+def aJq:List cZ:=zPR 17 0x50002804a4000a000500e280014034b06f [0x2b6b2a4723b14d24724,0x92ab6aaaab9e6a,0xa0adcdb9ab6e6a,0xa7ee0aaae6ae6a,0xb6e83db9daae6a,0x92e9992298e79ab6b6a,0xb5e67b6d6f6b6a,0x96e9eaaa6f6b6a]
+lemma b6p:aJq.all (evaluate 657 4 5)=true:=XJ
+def aJr:List cZ:=zPR 20 0x1906f0a06f0a0000a0120a0240a023c200012000 [0xa7a45a7242e79daab6a,0x9ead09f6c29debb9eab8b7e9f9329f9229bb5e77b4e6eb4262b5e5fad64aa824aa7247b5eb3b327da724aa5e4aa5a4a9eadd9ced39229f9129f9069faadaaab6a,0x9eabbaadaaab6a,0xb5e62aadaaab6a,0x9eacab6dd9bb6a,0xabe4baaad9bb6a,0xad5e8a9a9b89aa,0x2dda6edd86ab886b6baf]
+lemma b6q:aJr.all (evaluate 657 4 5)=true:=XJ
+def aJs:List cZ:=zPR 19 0x160dee81bc50379206f240de481be8837c906f [0x29fb263ca6239a8235a7edd76adda7e987aa9b7a69f78febaf,0x29fb6a9fb1df686e9f8769f86e9c86ee47a63576a3c741cb83fbbaf,0x812c78121baba9a99aa,0x76a417424caa39a99aa,0x7464f7424f78b9a99aa,0x76a4d6cb9a99aa,0x812dab7604ae204b0a0bafa0ba660baedfdaab9a99aa,0x1d682569258e48e3924]
+lemma b6r:aJs.all (evaluate 657 4 5)=true:=XJ
+def aJt:List cZ:=zPR 19 0xa20df241bcc8378a06f160de281bc4837c106f [0x23cada3ca5e3ca5a3c99e35a8235a7a35a723c86be7af,0x263b67b7af,0x76686a976a99aa,0x267b82391c935523924,0xb7ddaa9ae269aa,0x2b391eb38825f8836d6f,0x24a99a9490a909328d92ab37a2b392a4276e477664a74fed6f,0x24aa064a991f58524a8564a85248852877668d7a294779cc837bd6f]
+lemma b6s:aJt.all (evaluate 657 4 5)=true:=XJ
+def aJu:List cZ:=zPR 18 0x441bc906f2c1bfa06f281bd206f481bd206f [0x82a6482a14abaa669aa,0x7a29677aa0aa3a669aa,0x786a577aa578ba669aa,0x7a2a36cba669aa,0x82a81ace0a97e0a9ba039a20391603989fcaaba669aa,0x1e4809692591c723924,0x287757676f,0x24a8664776fe76f]
+lemma b6t:aJu.all (evaluate 657 4 5)=true:=XJ
+def aJv:List cZ:=zPR 19 0x220de241bc50378906f820de281bcd0379906f [0x24a75e4275e4a737b76f,0x91e0390a038de03aab6a69aa,0x8de9eaa92e69aa,0x294b82949129490694b2a8d9328d92e8d92294883ecef,0x2bca03bcef,0x7a6e7a97a5a9aa,0x2e47976aef,0x29f8869b7abeaef]
+lemma b6u:aJv.all (evaluate 657 4 5)=true:=XJ
+def aJw:List cZ:=zPR 17 0x5015a80014052a0005837a81bf40df906f [0x29f79a9879a9f777baef,0xa6e0ba620ba3a0baab99a9aa,0xa3a4baa998b9aa,0x2caada391caa49a3924,0xb7282e76ab9daa,0xada4aaaaab6daa,0xa0edbe76e6adaa,0xb829faaadaadaa]
+lemma b6v:aJw.all (evaluate 657 4 5)=true:=XJ
+def aJx:List cZ:=zPR 18 0xa81bd106f841bc906f841bc906f281bd206f [0x75a4c74248aa69ac6aa,0x76a59a9a9ac6aa,0x28e8876b9f,0x2dd771e8a023ca6dcb84feb9f,0x2198dedb9f,0x1ebaced976a47a5212733db9f,0x1e8ab25576bbb9f,0x82a8082a6282a9082a0f7f21aaae9a96aa]
+lemma b6w:aJx.all (evaluate 657 4 5)=true:=XJ
+def aJy:List cZ:=zPR 18 0x281bc906f241bd106f241bd306fa81bd306f [0x1fc75a0a7294d2c8e48dc924,0xb6604aee048e60483604881fdaab9a96aa,0x1e47f5c981169258e48dc924,0x23575b679f,0x2357723c75be79f,0x21276bd79f,0x20d76bb79f,0x7f267aae6a96aa]
+lemma b6x:aJy.all (evaluate 657 4 5)=true:=XJ
+def aJz:List cZ:=zPR 17 0x5037a81be40deb06e5837cc1bd60deb06f [0x1c481249957248dc924,0x29e95a48e43a48dc924,0x24586a4575a47239a48dc924,0x242995c8e49a48dc924,0x247a6dc9249a48dc924,0xa81e4a71deaa98e96aa,0xab9e8a9a8e96aa,0x9569fa9a2e96aa]
+lemma b6y:aJz.all (evaluate 657 4 5)=true:=XJ
+def aJA:List cZ:=zPR 18 0xa81bd106f841bc906f841bc906f281bd206f [0x792a077a9caa6b266aa,0x7a2aea9ab266aa,0x2378676d5f,0x2b37addab669491dcc84bed5f,0x221a3add5f,0x1dcb76807a29b8f21372fdd5f,0x2ac7a1da957bd5f,0x812d9812bb812398120d7f620aaea666aa]
+lemma b6z:aJA.all (evaluate 657 4 5)=true:=XJ
+def aJB:List cZ:=zPR 18 0x241bd106f241bc906f2c1bd306fa81bd306f [0x1fd792047254d2c91c71c924,0xa020a98a0aa420a83e0a869fcaaba666aa,0x1d67f1ca829692591c71c924,0x20471249aa72471c924,0x1da84be75f,0x1d68d6d75f,0x1dc8d5d68f3d75f,0x1da837b75f]
+lemma b6A:aJB.all (evaluate 657 4 5)=true:=XJ
+def aJC:List cZ:=zPR 17 0x8837a41bd60dcb06f9837ac1bd40dea06f [0x99dfcaab6a66aa,0xa7e55a9a3a66aa,0x256a7a48e433471c924,0x21a915d6916391c93471c924,0x265909c8e493471c924,0x29b91dc92493471c924,0x28d7936cdf,0x28d7ae94793ecdf]
+lemma b6B:aJC.all (evaluate 657 4 5)=true:=XJ
+def aJD:List cZ:=zPR 17 0x8837a41bd20deb06f5837a81bd20de906f [0x2137a3dcdf,0x20f7a3bcdf,0x7f6caaaea5a6aa,0x1c682a499591b91c924,0x20a71a49aa8e391c924,0x1e884feadf,0x1e4a36dadf,0x1eba35e4a53dadf]
+lemma b6C:aJD.all (evaluate 657 4 5)=true:=XJ
+def aJE:List cZ:=zPR 17 0x5037a81bd40dea06f8837c41bd40de906f [0x1e883fbadf,0xb29fdaab99a6aa,0x2c8a0265b67efdf,0x280b22d9997dfdf,0xb821aa69baa6aa,0x91dd19a9baa6aa,0x881d19a6baa6aa,0x74620a69aea6aa]
+lemma b6D:aJE.all (evaluate 657 4 5)=true:=XJ
+def aJF:List cZ:=zPR 17 0x9837ac1bd40dea06f5037a81bd40dea06f [0x74647a66aea6aa,0x86ae09a6aea6aa,0x92aaca9a98e6aa,0xada20a69aae6aa,0xa6de19a9aae6aa,0x869e19a6aae6aa,0x24baae48e4919d1c924,0x29988299792472391cd1c924]
+lemma b6E:aJF.all (evaluate 657 4 5)=true:=XJ
+def aJG:List cZ:=zPR 17 0x5837a81bd40dea06f5037a81be40deb06f [0x298b21c8e491cd1c924,0x931d6921d0aa9a636aa,0x965daa9aa636aa,0xab24aa9aa4b6aa,0x7861aa69aab6aa,0x7869ba66aab6aa,0x882b69a6aab6aa,0x2ab92e48e48e199c924]
+lemma b6F:aJG.all (evaluate 657 4 5)=true:=XJ
+def aJH:List cZ:=zPR 18 0x241bca06f281be106f281bca06f2c1bd306f [0x220a65e4a66391c8e499c924,0x2c8a61c8e48e499c924,0x80df0ab99a9aaa,0x7c20bab69a9aaa,0x21e82e0385de182e03747fbbf,0x7ce0b7aa9a9aaa,0x80df26ea9a9aaa,0x203887f7bf]
+lemma b6G:aJH.all (evaluate 657 4 5)=true:=XJ
+def aJI:List cZ:=zPR 18 0x281be106f281bca06f28000a00028000a06f [0x80ded6ea6a9aaa,0xa8247aad7b9aaa,0xb727ab6a7b9aaa,0x92a9aaa77b9aaa,0x82df0ab9a66aaa,0x7c203ab6a66aaa,0x20b87a1780e0b785d180ffd7f,0x7ca037aaa66aaa]
+lemma b6H:aJI.all (evaluate 657 4 5)=true:=XJ
+def aJJ:List cZ:=zPR 16 0xa06f906fa000a000a000a06f906fa06f [0x82df36eaa66aaa,0x22180ff77f,0x7b6037aa6a6aaa,0xa6a4aaad6f6aaa,0x9eadc9ea6f6aaa,0x91ea0aa76f6aaa,0x20b867fcff,0x82def6eaa5aaaa]
+lemma b6I:aJJ.all (evaluate 657 4 5)=true:=XJ
+def aJK:List cZ:=zPR 18 0x481be106f441bd206f441be106f281bc906f [0x21982ffaff,0x7be0b7aa99aaaa,0x265882c8869de869d08836fff,0x29bb2247996efff,0xa62db90a8269daaaaaa,0x2c8a6e6591f5fff,0x2209961ab221a77a20742dfff,0xb6e98a0a42697aaaaaa]
+lemma b6J:aJK.all (evaluate 657 4 5)=true:=XJ
+def aJL:List cZ:=zPR 17 0x5037e81bd4000a0005000280014000a000 [0x9329baade5eaaa,0xa0ed7b6ae5eaaa,0xa7e46aa7e5eaaa,0x91a9faadd9baaa,0xb5e839ead9baaa,0xa6e4caa7d9baaa,0xb5e1ab5e16b6e00e35aa9eaa,0xb2200a69aa9eaa]
+lemma b6K:aJL.all (evaluate 657 4 5)=true:=XJ
+def aJM:List cZ:=zPR 17 0xd037e81bd40dfa06f5037e81bf40dfa06f [0x821f3b5dd6b5dd0a66aa9eaa,0x86ad785ad7802dbcb5aa6eaa,0x7ce0875ad7742d79a9aa6eaa,0x802c89a6aa6eaa,0x9ea209ea1ca0a06e35a6aeaa,0x99606a69a6aeaa,0x805f29e9e49e9dea66a6aeaa,0x8827a8727a81a82cb59aaeaa]
+lemma b6L:aJM.all (evaluate 657 4 5)=true:=XJ
+def aJN:List cZ:=zPR 18 0x2808e200028000a000281bca06f281bda06f [0x7ca017927a77a7a9a99aaeaa,0x81a659a69aaeaa,0xa8aaca9a6a93aa,0x90255a9aa5a3aa,0xa7a5ae79aad7aa,0x92eb0e79b6a7aa,0xb2283b2277996dc996d0aaaaaa7aa,0x99ed0aaaaaa7aa]
+lemma b6M:aJN.all (evaluate 657 4 5)=true:=XJ
+end aY
+
+-- M31
+namespace aY
+def aXr:List cZ:=zPR 17 0x5037a81bd40df206f5837ac1bd60deb06f [0x26496a472a8e686471c,0x2c8acfc9c491da6471c,0x279b294b2c8e4c6471c,0x279b814b2c724c6471c,0x8967d896779ae9b8a66,0xa8a90ae6a6ca66,0x9e6c86bd9aca66,0x992e069a6aca66]
+lemma bdf:aXr.all (evaluate 657 4 5)=true:=XJ
+def aXs:List cZ:=zPR 17 0x9837c81bd40df206fd837cc1bd40deb06f [0x265b77c9c4b4c8e471c,0x90239ae6b29a66,0x2b579296792471cc648e471c,0x2977aeaf7a29e7924b1cc648e471c,0xa71e8ab9e6adaca9a66,0xad6d7e3aca9a66,0xba60baae0bafaca9a66,0x20a71e0371ec9e98e48e471c]
+lemma bdg:aXs.all (evaluate 657 4 5)=true:=XJ
+def aXt:List cZ:=zPR 20 0xd206f1206f1206f6106f0a06f1306f3a06f4206f [0x7b221adedbadec8a9220a8e20b2e21a91e473a20a6c9a9a66,0xa99eba95eba91eba99e8a91e8a99e4a99deaec9a9a66,0x2b587272871c8f28e48e471c,0x86645cb29a9a66,0x281b3281af6dfa4245a4241a42dfa36819a2817b5e1a4281b75ce91dcd91f5bb5,0x7664276637ea69a9a66,0x90ab48726b8e69a9a66,0x9563d96a93956939729496e9495e9492e94ba694b9e94aca94ab694aae94a8a94a86949529192e9092a8ea8a8da05e8851e87aeb478694866708664b8564b73a4aae69a9a66]
+lemma bdh:aXt.all (evaluate 657 4 5)=true:=XJ
+def aXu:List cZ:=zPR 19 0x240de281bf10378a06f640de2c1be10378a06f [0x73a875da9a9a66,0x87a947a28e85e3d766459febc855e8879cc845ccada9a9a66,0x1d58ddace48e48e471c,0x9ca0ab6dfd871fd7b60a7b20a7b20bafa9a9a66,0x77ab42ce9a9a66,0x9e66d9e668a06db9e6889e6879e67c7fe47a06d9b6eacb5e909e5e47f9e4a6e9a9a66,0x82a8eeae9a9a66,0x7b67e7b67d8ee9a9a66]
+lemma bdi:aXu.all (evaluate 657 4 5)=true:=XJ
+def aXv:List cZ:=zPR 18 0x441bcb06f281bcb06f4c1be306fc81bda06f [0x9e6477fe88b5df92ee9a9a66,0x82a6080e6d80e6ba8e0a845fd829e0aee9a9a66,0x2027c6027b60a7960a7854f2c8e48e471c,0x21c982159a14a9e8e48e471c,0x20377ac9e97248e471c,0x73620a6c6a9a66,0x1ff88247aa7248e471c,0x264a1e6491f57b5]
+lemma bdj:aXv.all (evaluate 657 4 5)=true:=XJ
+def aXw:List cZ:=zPR 17 0x5837cc1bd40dfa06f5037a81be40dfa06f [0x865e88624875e47ae66a9a66,0x856708563dada6a9a66,0x8560aafa6a9a66,0xb4ac96ae6a9a66,0x7fe7e7fe7c7fe6d2ee6a9a66,0x80e87aee6a9a66,0x203792037854f2c7248e471c,0x2d39b14b2c1e48e471c]
+lemma bdk:aXw.all (evaluate 657 4 5)=true:=XJ
+def aXx:List cZ:=zPR 17 0x9037a81be40dfb06f9837a81bd40dea06f [0x9e6b86bd8e9a66,0x992dd69a8e9a66,0xa06c86972e9a66,0x2df75a4175a471c91e32471c,0x2447725b76a4b75a4b1c91e32471c,0x921da965d7adaa72a66,0xb7e7ae3aa72a66,0xa2e0395a03afaa72a66]
+lemma bdm:aXx.all (evaluate 657 4 5)=true:=XJ
+def aXy:List cZ:=zPR 19 0x260dee81be10379306f140de481bc58378b06f [0x2c7ac2472ad0c72471c,0x2d699d4b2c98c72471c,0x892d3892d09aee26a66,0xb5a656bdb26a66,0x20471e0b71ec9e991c72471c,0x7b219b8682b866593a1a9361a9ca19939d67821aa6ca66a66,0x941dc93ddc939dc941da939da941d6941d0aeca66a66,0x2df85acb859c8f291c72471c]
+lemma bdn:aXy.all (evaluate 657 4 5)=true:=XJ
+def aXz:List cZ:=zPR 20 0xb06f4206f0a06fd206f1206f1206f6106f0a06f [0x88699cb2a66a66,0x2da9ceda9aab58e6998e6968e6b58d6daafada7bdd18e6daacde0a6ddda6f5d75,0x7a6987a68eea6a66a66,0xa62de85abf8e6a66a66,0xab293ac23dab23dac63cabe3cab63ca7a3ca2e3ca1a3c9623c95e3c95a3c9023c8fe3caaa3aa7a39a7e3790235b69da86dda772de7463c886c58869e8769e7829fae6a66a66,0x782e45daa66a66,0x85e3c76a3787a937a699b6263875da85dcb845cbadaa66a66,0x1e5a39ace491c72471c]
+lemma bdo:aXz.all (evaluate 657 4 5)=true:=XJ
+def aXA:List cZ:=zPR 19 0x460dec81bcd0379206f140df881bc5037b206f [0xb2e04a09fc859fc7be047b2047b203afaa66a66,0x742de2cea66a66,0xb5ac3b5abeb6a82b5ae5b5ae4b5ad481e9bb6a80a0a559ea39b59d6815d6a6ea66a66,0x81237eaea66a66,0x7bed57bed38eea66a66,0xb5a9b81ee59e9f72eea66a66,0x812b982ec382ebf93604845fc811ceaeea66a66,0x2097c6097be04756047454f2c91c72471c]
+lemma bdp:aXA.all (evaluate 657 4 5)=true:=XJ
+def aXB:List cZ:=zPR 19 0x440de881bf10378b06f160de281bd10379306f [0x216ae61daf94a9e91c72471c,0x9ce199961993a197be19a6c6a6a66,0x901d9aec6a6a66,0x27a86647aa72472471c,0x286855c8f272472471c,0x85a3c7723976a3c76a39ad63cac23cab23ca7e3ca723ca7239885d9a01cbae66a6a66,0xa0a3c9963ca09cb859cbada6a6a66,0xa01fc85dfc83dfc74203afa6a6a66]
+lemma bdq:aXB.all (evaluate 657 4 5)=true:=XJ
+def aXC:List cZ:=zPR 18 0x2c1bcb06f281bca06f281bca06f281bea06f [0x94e19a0a159e9ff9cdff995ffa6e6a6a66,0xb5ac06ae6a6a66,0x825d3aee6a6a66,0x9e6d3a6e8e6a66,0xad6dda662e6a66,0xabe3dae62e6a66,0x2b6b764f1c52c72471c,0x2d6ad94b2c98b92471c]
+lemma bdr:aXC.all (evaluate 657 4 5)=true:=XJ
+def aXD:List cZ:=zPR 17 0x5037c81bf40df106f5837a81bd60dea06f [0xb1eb669ab1aa66,0x20b742c9e991b92471c,0x7761aa6ca5aa66,0x20786a47aa91b92471c,0x2c7b92c7a6f5cf5,0x885da87e9c79a9bae6a5aa66,0x876c587693adaa5aa66,0x87604afaa5aa66]
+lemma bds:aXD.all (evaluate 657 4 5)=true:=XJ
+def aXE:List cZ:=zPR 18 0x2c1bcb06f281be206f4c1bca06f681bca06f [0x9ee666aea5aa66,0x81ed581ed481ec32eea5aa66,0x82ee4aeea5aa66,0x20b75a0b7454f2c91b92471c,0xb3221b2221a92217b621a6c99aa66,0xa89e9aec99aa66,0x2d788647aa8e392471c,0x2e7875c8f28e392471c]
+lemma bdt:aXE.all (evaluate 657 4 5)=true:=XJ
+def aXF:List cZ:=zPR 19 0x240de481bc50378a06f540de881bd1037e206f [0x872947ae907a2947a290b7e9496a949569492a949229492290865e9b65ccae699aa66,0xb6e94b2294b6dcc871ccada99aa66,0xb65fd879fd835fd77a0bafa99aa66,0xaa621b6e1db5e07b3207b2207a6e99aa66,0x9e66c6ae99aa66,0x809e3aee99aa66,0x851e686dd7ae669aa66,0x855e9875d9ada69aa66]
+lemma bdu:aXF.all (evaluate 657 4 5)=true:=XJ
+def aXG:List cZ:=zPR 16 0xb06fa06fb06fb06fa06fb06fa06fb06f [0x2db97e4ce492392471c,0xaae3dada39aa66,0x2d29b14b2c3a392471c,0x96694ada8daa66,0x276ae94b2c87392471c,0x282ae24ce472492471c,0x95a93ada68ea66,0x27bb014b2c721d2471c]
+lemma bdv:aXG.all (evaluate 657 4 5)=true:=XJ
+def aXH:List cZ:=zPR 16 0xa06fa06fa06fa06fa06fa06fa06fb06f [0x27db014b2c918f2471c,0xb5a5f6bda63a66,0xb1eb369aa63a66,0xb5a7da6e9a3a66,0xaba3cada6a3a66,0xb6a65697a4ba66,0xb7eb3a6698ba66,0x96e93ae698ba66]
+lemma bdx:aXH.all (evaluate 657 4 5)=true:=XJ
+def aXI:List cZ:=zPR 17 0x5837a81bd60df306f9037cc1bd60deb06f [0x2e0ace4f1c8e296471c,0x2cf9854b2c7243a471c,0x2a18863f866473172391d71c,0x77a2174219a6c69a766,0x2c88766585558ba72391d71c,0x20385ac99c8e58aa91c,0x7664fae39b8ca6,0x20b872c99cb1472a91c]
+lemma bdy:aXI.all (evaluate 657 4 5)=true:=XJ
+def aXJ:List cZ:=zPR 17 0x5037c81bd40df206f5037a81bd60dea06f [0x7a6a5ae3e26ca6,0x2b5b6dc8eb8e5a6391c,0x99220a699b89a6,0xa71e4ae99b89a6,0xade25a061ca6b9b89a6,0xb7a04aeb9b89a6,0xb16dab12daeb5ca99a6,0x896838ebca99a6]
+lemma bdz:aXJ.all (evaluate 657 4 5)=true:=XJ
+def aXK:List cZ:=zPR 17 0x5037a81be40dea06f5037ac1bd40df206f [0x9c2819be81eb5a729a6,0x892dc8eba729a6,0x2dfa09c8ebb4c72391c,0xb1e1aa69e269a6,0x921d6ae9e269a6,0xb8624b6a16a6be269a6,0xad20aaebe269a6,0x9e6cde3a8e69a6]
+lemma bdB:aXK.all (evaluate 657 4 5)=true:=XJ
+def aXL:List cZ:=zPR 16 0xa06fa06fa06fa06fb06fb06fa06fb06f [0x279b01c96487472391c,0xb5a74e3a9a39a6,0x2d69b1c9648e43a391c,0x1deace471c8e685c91c,0x8dddcae99b86a6,0xae21669d9b86a6,0x87280a9a9b86a6,0x7ee1aa6e9b86a6]
+lemma bdC:aXL.all (evaluate 657 4 5)=true:=XJ
+def aXM:List cZ:=zPR 17 0x5837a81bd60dea06f5037a81be40dea06f [0x95604aeb9b86a6,0x86a487724cae6cac6a6,0xad620a699ac6a6,0x95a9fada9ac6a6,0xa06d76b79ac6a6,0x203882c9e9724a9c91c,0xade1ca6c6ac6a6,0x281969cc6d724a9c91c]
+lemma bdD:aXM.all (evaluate 657 4 5)=true:=XJ
+def aXN:List cZ:=zPR 17 0x5037a41bf40dfa06f8837a81bd40df106f [0x1e184dde84f6b9d,0xb220f69d9a96a6,0xb5e0f6bd9a96a6,0x2c8a41dea435b9d,0x792b491e8e881c68e69a96a6,0x92ab495e3da8a8eae69a96a6,0x2c8a35bb9d,0x7a2b4ada9a96a6]
+lemma bdE:aXN.all (evaluate 657 4 5)=true:=XJ
+def aXO:List cZ:=zPR 18 0x281bc906f481bca06f281bca06f281bea06f [0x9e6bb9dabbb5dcab41ca819caa6e9a96a6,0x81a902ee9a96a6,0xb2223a6b9a96a6,0x77a778eb9a96a6,0xb21f92eb9a96a6,0xb6e23b6e0f69f9a96a6,0x264b67679d,0x8663dae66a96a6]
+lemma bdF:aXO.all (evaluate 657 4 5)=true:=XJ
+def aXP:List cZ:=zPR 17 0x5037ac1be40dea06f5037a81bd60dea06f [0x992dca6b6a96a6,0x25ca4e4b0e5648dc91c,0xad6ca75a8e96a6,0xabde9ada8e96a6,0x9ca25a6b5e96a6,0x8829c7aea0ae6b326a6,0x1d0b76471cd0c71c91c,0xa39ebae9e266a6]
+lemma bdG:aXP.all (evaluate 657 4 5)=true:=XJ
+def aXQ:List cZ:=zPR 17 0x8837a81bd40dea06f5037a81bd40dea06f [0x97e1c69de266a6,0x85ad9a9ae266a6,0x7ee20a6ee266a6,0xab20aaebe266a6,0xb7e1aa69b266a6,0xaae4aadab266a6,0xb6a7a6b7b266a6,0x1d1849d084b6d5d]
+lemma bdH:aXQ.all (evaluate 657 4 5)=true:=XJ
+def aHM:List cZ:=zPR 18 0xa81bca06f241bda06f681bd106f281bca06f [0x9960d69da666a6,0x9ea0d6bda666a6,0x2658e5d08e75d5d,0x75adea6e37869c48e6a666a6,0xa7edeab69390237ae6a666a6,0x2658d5bd5d,0x76adeadaa666a6,0xb5a62b3e629e9c99ddc9801c9a6ea666a6]
+lemma b4L:aHM.all (evaluate 657 4 5)=true:=XJ
+def aHN:List cZ:=zPR 18 0x481bf106f241bd206f281bca06f281bca06f [0x802392eea666a6,0x99622a6ba666a6,0x742d08eba666a6,0x995f72eba666a6,0xa0a22a0a0d69fa666a6,0x26584b675d,0x2b68e6988e6868e63f8e6b68d6868d7575d,0xa823c7723cae66a66a6]
+lemma b4M:aHN.all (evaluate 657 4 5)=true:=XJ
+def aHO:List cZ:=zPR 17 0x4837ac1bd40deb06f5837ac1bd40dfa06f [0xb6a6fa2dd9959d9ada6a66a6,0x94e392ee6a66a6,0x29a91c4f3c33471c91c,0x25aad14a9e83c71c91c,0x20b86ac9e995391c91c,0xb8616a6cb1a6a6,0x2daac1cc6d95391c91c,0x2c7a036cdd]
+lemma b4N:aHO.all (evaluate 657 4 5)=true:=XJ
+def aHP:List cZ:=zPR 18 0x2c1bca06f681bd206fc41bc906f281bca06f [0x88693ae6a5a6a6,0xb1e83a6ba5a6a6,0x2c884f6add,0x2e0a4242a42e7a42a1a42e0a36e7a375add,0x932947ae94ae699a6a6,0xa06c4ba5e9aade9ada99a6a6,0xaa6902ee99a6a6,0x2b18f64b0e91ab1c91c]
+lemma b4O:aHP.all (evaluate 657 4 5)=true:=XJ
+def aHQ:List cZ:=zPR 18 0x641bca06f8c1bcb06f2c1bca06f281bca06f [0xb7e6775aa636a6,0x96dd9adaa636a6,0xb2e24a6ba576a6,0x246a6c4f3c8e199c91c,0x2b0b794a9e8e41dc91c,0x225ace25a022597e1ca0e47248e686491c,0xa89e1eb89a9aa6,0x2b5b2264872b577b6bbd]
+lemma b4P:aHQ.all (evaluate 657 4 5)=true:=XJ
+def aHR:List cZ:=zPR 20 0x1306f1106f0906f0b06f7206f1a06f8906f0a06f [0xa99e5ae99a9aa6,0x2799d2b5896818967989664896d788e79882e8886d3886d2886d784ed084eb581a0684e79b72649f1fe8837bbd,0x896b489678896608ea9a9aa6,0xad60aaba0ab9e0bb6e0bb320bb220baca0ba860b8560baba09b21fd809de82a8d779fdaea9a9aa6,0x203795cd248e48e491c,0x264b6f67bd,0x281b71fe87f77bd,0x20291e02919cd247248e491c]
+lemma b4Q:aHR.all (evaluate 657 4 5)=true:=XJ
+def aHS:List cZ:=zPR 20 0xb06f7206f1a06f8906f0a06f1906f0a06f2306f [0x224b7624b6624ae216b724724d0c72491c,0x901d1eb8a66aa6,0x2df996c785adf7436d7d,0x941d5ae9a66aa6,0x2d6b36df892da892d6892c78927a88ad686a8a8667d8667b8667a84a7784adf8020084ad6a0ec7b520586b7d7d,0x892de892d1892b98eaa66aa6,0xb7e0496604a1a03a0a039ce0399603962038fe038760396602995fc825d081235741fcaeaa66aa6,0x20b755cd2491c72491c]
+lemma b4R:aHS.all (evaluate 657 4 5)=true:=XJ
+def aHT:List cZ:=zPR 18 0x441bca06f4c1bd106f241be206f441bca06f [0x941d9ae96a6aa6,0x27884a07867777d,0x9ca0396e0386e027f5c9aea6a6aa6,0x2c7a0b6cfd,0x2daa0e058637cfd,0x209a6e09a69cd2491b92491c,0xa99e9ae999aaa6,0x2d184dff8877afd]
+lemma b4S:aHT.all (evaluate 657 4 5)=true:=XJ
+def aHU:List cZ:=zPR 18 0x281bca06f2c1bd206f281bd206f281be206f [0xb2e0babe0b852097f1caaea99aaa6,0xa09eda66eaaaa6,0x85ae085acc9a6eaaaa6,0xb6defa66abaaa6,0x872b6872739a6abaaa6,0x20698a471c8e686c91c,0x8061ae359b8ea6,0xb55d0a669b8ea6]
+lemma b4T:aHU.all (evaluate 657 4 5)=true:=XJ
+def aHV:List cZ:=zPR 17 0x5037a81bd60df206f9037a81bd40dea06f [0x821d6a66af5ea6,0x80e1eeb59a9ea6,0x992d0a699a9ea6,0xb5e8d82290a669a9ea6,0x81a607fe608e69a9ea6,0x200aee471cd0c72c91c,0x82220e35e26ea6,0x9f9dea66e26ea6]
+lemma b4U:aHV.all (evaluate 657 4 5)=true:=XJ
+end aY
+end
+end
+
+set_option maxHeartbeats 0 in
+section
+set_option maxRecDepth 64000 in
+section
+section
+open cP bY
+namespace bF.j9
+def Xc:Data:= ⟨4156,9297,[[0,5,0],[0,5,3],[0,5,5],[1,4,2],[2,3,1],[3,2,4],[4,1,0],[4,1,3],[5,0,0],[5,0,5]],656⟩
+private abbrev waPh (c : d7 Xc) := c.laneCheck 448 12 1
+private def a3O:d7 Xc:=
+  d7.ordered [0x3fca2234a89fb968987a3153df030309046c,0x3f26225d7c85500160367012e8020a8f0d2e183,0x2060800270820001000c08008001008000000,0x810000000a9fd419000005200004400040000,0x3cea05909008a20082500804025c10114289210,0x45004000030800081000008008801008000200,0x11000020100000019000004000004400040000,0x44041101000000080500440010400000081210,0x10040000000000009400600000000000000800,0x2000000000000400200000000020010] <|
+  d7.jU (.anchor ⟨2,by decide⟩ 1) [] 8 0x330046001c00720000002e280000287200465f000000285f69
+    [57412,33604,37956,38724,14404,642,898,45188,33156,57988,17796,50564,6276,35204,35460,2948,19588,23940,1170,53396,33428,21396,6036,10388,59796,55956,23700,0,17411,2051,19459,12291,5123,21507,16,16403,17429,2067,3093,12307,21523,1059,1061,9251,17443,18467,19491,20515,5155,21541,8243,17461,2099,11315,4147,67,10307,18499,3139,4163,5187,13379,83,17493,2131,11347,19539,4179,12371,5203,21589,96,99,2147,19555,12387,21603,115,2163,21619,18563,19587,12419,21635,144,147,16531,1171,9363,18579,11411,20627,13459,21653,132427,574491,2625548,2690092,2625580,2168908,335948,792668,2629724,2630748,6,70,134,198,262,326,102,358,582,710,614,1030,1094,1158,1222,1286,1350,1126,1382,1606,1670,1734,1862,1638,1894,2118,2182,2246,2374,2150,2406,2566,2630,2694,2758,2822,2886,2918,2105607,2122119,6328967,2237191,2112007,9284679,0xb200a7,0xb600a7,2369575,2631719,2893863,3156007]
+private lemma aED:waPh a3O=true:=p8ok
+private def a3P:d7 Xc:=
+  d7.ordered [0x7ff71bbfffffffffffffffbdadffa7bdfbfefffe7ff77f856eff7db7,0x3bfb1f3a4a654d6f5e3a2047a5bff5b438585eec8b000e043ecf182f3,0x2d79fde74ba10bcf323bb0a3f7bffcbc286e5a400b008907eef30008b,0x11003d7e4ad60169143aa081f34f7194a90a4460830069062bd0104f1,0x18099e400a44047c4b22a080140554943848484880000d043e83000f2,0x11020c40880020002281050020140000000088004000010010030,0x200000000000081000300040000100010000000000000008,0x20000800000000244822000000000000181840000000c5001080080b0,0x2000000008020200000000000000808000008000000010000000,0x400020000000000030000000000000000100000000000000000008,0x200000000000] <|
+  d7.jU .free [6,2] 8 0x3e5a005200002800003b5a00524b00005200002800524b2900005200004600524b2300005200002800524b00003e006a0000c74b00522900003f005200004600524b2355000028002300520000003b6d0052551d00005a00004b43000043290000432300005a00430000432900004323220000430000432900004323000043000043292255001d4f000028000000287c002346000029003e5d00003e002900003f2800110023000028002346000029003e5d52001d0000280000281100003e56002900230043000000434b000000434b2900003b6b6a00003e004e000043290023006b22001d4f4c
+    [29764,37956,50500,42564,18244,18756,7492,3652,1154,33156,50308,17796,50564,54660,58756,46724,46980,6276,39044,43140,35204,2948,27524,31620,19588,23684,23940,11908,53396,33428,21396,45972,25748,13716,6036,31124,59796,2708,15252,10,1034,2058,4106,5130,16403,16405,17427,10259,18451,20499,21523,21525,42,1066,2090,3114,4138,5162,8243,16437,9267,17459,2099,10291,3123,11315,19507,4147,5171,21557,67,16453,1091,10307,18499,19523,12355,20547,21571,16469,1107,17491,2131,18515,19539,4179,21587,8291,1123,17507,10339,18531,12387,5219,21603,8307,17523,10355,18547,12403,5235,21619,128,131,133,16517,1155,17539,17541,2179,2181,18563,3203,3205,11395,19589,4227,4229,12419,20611,20613,5253,13443,21635,21637,147,149,1171,9363,17555,2195,10387,18579,3219,3221,19603,4243,20627,5269,13459,2629692,335932,2630716,336956,2629708,335948,2629724,2630748,2761836,6,70,134,198,262,102,166,294,358,17,518,582,710,774,614,678,870,33,1030,1094,1222,1286,1062,1126,1190,1318,1382,1606,1734,1638,1702,1894,2054,2118,2182,2310,2150,2214,2342,2406,2566,2630,2694,2758,2822,2662,2726,2854,2918,5521543,6324359,7372935,7635079,9503239,5587591,1332295,0xb64447,7665095,9930311,1439687,9955271,0xb7e7c7,2139431,268327,530471,792615,1054759,2107431,6326311,0xaa0827,104871,6396327,8493479,2255271,0xa269a7,0xa2ad27,0xafbde7]
+private lemma aEE:waPh a3P=true:=p8ok
+private def a3Q:d7 Xc:=
+  d7.ordered [0x194c0a9fff714006654bf3e38778,0xe1b6f83560028c4e8910d00c1c7899,0x1004020400001160000000000000,0x120440001aa618020020000020020,0x7e000802380002010003440002010e,0x4003c00000003070882000000000,0x20000000000000] <|
+  d7.jU (.anchor ⟨0,by decide⟩ 1) [6] 8 0x466a0000465600004c006a2b000000465a2e
+    [57412,29764,37956,18244,18756,3652,1154,45188,17796,54660,58756,43140,35204,2948,15748,23940,24196,53396,10388,2708,3476,1027,1029,9219,17411,17413,19459,11283,42,1066,2090,3114,4138,5162,9267,17459,10291,19509,4147,13363,1091,10307,18499,19525,5187,2131,18515,19541,12371,5203,13395,19555,19573,128,16517,1155,9347,2179,19587,20611,20613,5253,13443,147,16531,9363,17555,18579,3219,19603,4243,12435,20627,13459,149019,2630716,335964,2630748,336988,70,198,326,358,614,678,870,1094,1222,1350,1126,1190,1318,1382,1542,1606,1670,1734,1798,1894,2118,2246,2374,2406,2630,2758,2662,2726,2854,2918,2138759,0xb777c7,2271879,2107431,6588455,6850599,7112743,7374887,104871,8493479,2211239]
+private lemma aEF:waPh a3Q=true:=p8ok
+def aPh:jK Xc:=
+  jK.jU [a3O,a3P,a3Q] 2 0x0
+    [0x3,0x13,0x23]
+lemma bQy:aPh.kJ=true:=p8ok
+lemma bQx:aPh.kL.all waPh=true:=by
+  change [a3O,a3P,a3Q].all waPh=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aED,aEE,aEF]
+lemma b3I:Complete Xc:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def X0:Data:= ⟨1109,12344,[[0,5,0],[0,5,3],[0,5,5],[1,4,0],[1,4,3],[2,3,4],[3,2,1],[4,1,2],[5,0,0],[5,0,5]],656⟩
+private def a3E:d7 X0:=
+  d7.jU (.anchor ⟨2,by decide⟩ 1) [] 8 0x0
+    [33604,31044,35460,24196,33172,6292,39060,35220,1061,9251,17443,18483,18499,10323,2147,18531,115,2163,19571,12403,5235,18563,10387,262,1094,1158,1222,1286,1350,1798,2310,2822,2106375,2342791]
+private lemma aEt:a3E.check=true:=p8ok
+private def a3F:d7 X0:=
+  d7.jU (.mixed 0 0) [6,2] 8 0xdd0051000039000039001e0041514600000041de0000de6b00000040de370000001e0041514655000055004e0035005100464f0000390000dc005d00003b555100003900005d00004155514600350000003bdc00410036004600354f52
+    [29764,50500,18244,14404,27204,11076,130,1154,45956,25732,18052,46980,10372,43140,59780,27268,35460,55940,15236,31620,52100,3460,44420,7812,24196,40580,45204,58004,54164,50324,13716,50580,42644,6036,27284,10,1034,2058,3082,4106,5130,16403,16405,17427,18451,18453,19477,4115,20499,21523,42,1066,2090,3114,4138,5162,48,8243,16437,9267,17459,2099,18483,3123,4147,20531,5171,16453,17475,18499,18501,3139,4163,20547,21571,8275,16469,9299,18515,3155,19539,4179,12371,5203,16485,1123,18531,12387,20579,115,16499,16501,1139,17523,2163,10355,11379,19571,12403,20595,5235,21619,128,131,133,16517,1155,1157,9347,17541,2179,2181,18563,3203,3205,11395,19589,4227,4229,20611,20613,5253,13443,21635,21637,147,149,16531,1171,17555,2195,18579,3219,19603,4243,4245,12435,20627,5269,13459,2168892,1057852,2761788,2827324,1385532,2630732,2630748,2630764,2630780,6,70,134,198,262,166,294,358,518,582,646,710,774,678,806,870,33,1030,1094,1286,1190,1318,1382,1542,1606,1798,1702,1830,1894,65,2054,2118,2310,2214,2342,2406,2566,2630,2822,2726,2854,2918,1331399,1347783,7639239,0xb640c7,5522439,6325255,6587399,7635975,9765895,0xb60407,0xb7d7c7,3663815,5760967,7858119,9955271,0xb7e7c7,6183,268327,530471,792615,1054759,0xa20827,5130535,48423,2145575,6339879,834855,7126311,8604967,0xa34d27]
+private lemma aEu:a3F.check=true:=p8ok
+private def a3G:d7 X0:=
+  d7.jU (.anchor ⟨0,by decide⟩ 1) [6] 8 0x2b004600002d002b004600002b3a52
+    [57412,33604,37956,18244,14404,11076,1154,53380,42628,46980,27268,35460,15236,31620,52100,3460,24196,6292,39060,31124,35220,2708,23956,1027,1029,9219,17411,17413,18435,12291,18451,12307,21523,42,1066,2090,3114,4138,5162,8243,18483,3123,4147,20531,13363,18499,3139,4163,20547,13379,8275,17491,18515,18517,19539,4179,20565,5203,13395,99,18531,11363,19555,12387,5219,115,17523,19571,5235,5237,21619,128,131,133,1155,1157,18563,3203,20611,20613,21637,147,17555,2195,19603,20627,13459,1245515,1249387,2630732,2630748,2827356,336988,2630764,2761836,2696316,337020,70,134,198,166,294,358,646,678,806,870,1030,1094,1158,1222,1318,1382,1606,1670,1734,1702,1830,1894,2054,2118,2182,2246,2342,2406,2630,2758,2662,2726,2790,2854,2918,0xa20107,2105863,2110087,2138759,1356487,3453639,0xb2b3c7,0xa20427,5261351,9504807,5327143,9521447,8604967,0xa34d27,2228135]
+private lemma aEv:a3G.check=true:=p8ok
+def aPc:jK X0:=
+  jK.jU [a3E,a3F,a3G] 2 0x0
+    [0x3,0x13,0x23]
+lemma bQo:aPc.kJ=true:=p8ok
+lemma bQn:aPc.kL.all d7.check=true:=by
+  change [a3E,a3F,a3G].all d7.check=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEt,aEu,aEv]
+lemma b3D:Complete X0:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def agX:Data:= ⟨268,25219,[[0,5,3],[0,5,4],[1,4,1],[1,4,5],[2,3,2],[3,2,0],[3,2,3],[4,1,0],[4,1,4],[5,0,1]],656⟩
+private def a3C:d7 agX:=
+  d7.jU (.mixed 0 7) [] 8 0x4e4f00de0094000e0000774c00000e440025000043004f6d00000e002322000022006c003d5d0000004f5d00722800004e004f00690073007200660f00006c001b24000055006c00591f000043005d005f002827
+    [136,360,45636,33604,29764,37956,50500,18244,38724,14404,31044,27204,3652,49540,41604,37764,54660,58756,46724,46980,39044,43140,14724,35204,10884,35460,27524,7300,24196,3474,41108,57492,53652,45716,21396,33684,29844,5780,59028,6036,18324,55188,18836,59796,2708,35988,7572,32148,3732,28308,0,8195,16387,16389,1029,17411,17413,2051,2053,10243,18435,3075,3077,11267,4099,12291,20483,5123,5125,21507,21,8211,9235,17427,2069,18451,3091,3093,11283,4115,4117,5139,21523,8227,9251,2083,18467,11299,19491,4131,20517,5155,21539,48,8243,16435,9267,17459,2099,2101,10291,18483,11315,19507,4147,20531,5171,5173,13363,64,67,8259,16451,1091,9283,17475,17477,10307,3139,19523,4163,12355,20547,5187,13379,21571,83,85,1107,17491,17493,2131,2133,18515,11347,19539,19541,4179,4181,20563,5205,21587,99,101,1123,17507,17509,2147,2149,18531,3173,11363,4197,20579,5221,21603,8307,16501,1139,17523,2163,2165,18547,3189,11379,12403,5235,21619,8323,16517,17539,2179,18563,3205,11395,12419,5253,21635,147,16531,16533,1171,9363,2195,2197,10387,18579,3221,11411,19603,19605,12435,20627,13459,21651,18059,1049947,788492,2232332,794636,1708092,1249340,6,70,134,198,262,326,358,17,518,582,646,710,774,838,678,870,33,1094,1158,1222,1286,1350,1062,1190,1254,1318,1382,1542,1606,1670,1734,1798,1862,1894,2054,2118,2182,2246,2310,2374,2214,2406,2566,2630,2694,2758,2822,2886,2726,2918,790791,4210951,4473095,6324487,2171655,7706183,5662279,11143175,11684103,2144647,104839,8493447,891271,7182727,9279879,7444871,2255239,4352391,5138823,11430279,5400967,8875591,10944327,10682247,2107431,2631719,2893863,39207,6330663,301351,6592807,825639,1087783,8896359,457,1481]
+private lemma aEr:a3C.check=true:=p8ok
+def aPa:jK agX:=
+  jK.jU [a3C] 1 0x0
+    [0x3]
+lemma bQk:aPa.kJ=true:=p8ok
+lemma bQj:aPa.kL.all d7.check=true:=by
+  change [a3C].all d7.check=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEr]
+lemma b3B:Complete agX:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def agU:Data:= ⟨69,8888,[[0,5,0],[0,5,3],[1,4,0],[1,4,1],[2,3,2],[3,2,1],[3,2,3],[4,1,4],[5,0,5]],656⟩
+private def a3z:d7 agU:=
+  d7.jU (.mixed 0 1) [] 8 0x6a004a004b003800290000530089004b3d0000002c6b17000029003d4e0000004b2a5800002b24000029004b0039005352003600006b002a008500620066001e003d000c0067005f00213c0000006b00660052001b56000c003d005d3f000000646a005d004b00623e
+    [328,57412,53572,29764,18244,38724,18756,31044,3652,130,642,1666,19076,35460,15236,31620,52100,44420,7812,24196,40580,41108,29076,53652,21396,33684,54164,29844,38036,50324,50580,54676,6036,38804,14484,18836,31124,35220,2708,27284,11156,27540,23700,3732,5,8195,1029,2051,10243,3077,12291,20483,5123,21507,16,8211,16403,1045,17427,18451,3093,11283,20499,21523,32,35,8227,16421,1061,9251,17443,10275,18467,3109,11299,19491,4131,20515,5157,21539,8243,16437,1077,9267,10291,18483,3125,11315,20531,5173,13363,21555,69,16451,1093,17475,2117,10307,19523,4163,20547,5187,80,85,8275,16467,1109,9299,17493,2131,18515,11347,19539,20563,13395,21587,101,8291,9315,17509,18531,3173,11363,12387,20579,13411,21603,117,8307,17523,2163,18547,3189,19571,12403,5235,13427,128,131,16515,1157,9347,17539,2179,2181,3203,3205,19587,4227,4229,12419,13443,1314844,1905692,2760748,2826284,1384492,1908780,2104412,269404,2432092,6,70,134,198,262,326,582,646,710,774,870,33,1030,1094,1158,1222,1286,1350,1318,1382,1606,1670,1734,1798,1862,1830,1894,65,2054,2118,2182,2246,2310,2374,2342,2406,2566,2630,2694,2758,2822,2886,2854,2918,4735111,9765127,10879239,7635463,570055,2667207,3453639,5522439,9942983,3663815,7858119,2893831,10894087,7470023,1244103,48391,2145543,6339847,2407687,6601991,834823,7126279,4849351,6183,268327,2374695,2898983,73,1097]
+private lemma aEn:a3z.check=true:=p8ok
+def aP7:jK agU:=
+  jK.jU [a3z] 1 0x0
+    [0x3]
+lemma bQe:aP7.kJ=true:=p8ok
+lemma bQd:aP7.kL.all d7.check=true:=by
+  change [a3z].all d7.check=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEn]
+lemma b3y:Complete agU:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def agY:Data:= ⟨776,16897,[[0,5,4],[1,4,5],[2,3,2],[2,3,3],[3,2,2],[3,2,3],[4,1,0],[5,0,1]],656⟩
+private def a3D:d7 agY:=
+  d7.jU (.anchor ⟨0,by decide⟩ 3) [] 8 0x220021001a00002f00222000240000002200001aba130000ba1100002400216000001400244342
+    [20499,21541,1894,1766,8195,1708060,20547,528935,1139,16467,11445607,131563,6329863,2630,17507,13427,1094,19509,1252428,2131,8291,10617127,53572,1030,657579,358,1382,32,12387,11403559,3075,1706012,11347,48276,17493,38724,2182,1702,3125,622747,5155,46724,19491,1126,229643,7373351,2886,1248268,11141671,54660,69,2278,5123,102667,4147,18756,678,628327,1254,1862,41604,45636,21539,51,7373095,1251404,9001607,294,14468,11927847,2310,2918,48,3156007,12339,3128807,23620,21557,2214,2118,6469511,297131,10339,1734,37764,819355,3123,9620,27524,4179,21525,33,1093,774,18324,99,7251303,57492,5171,17491,18547,1158,7300,1190,790823,21603,1707036,2790,1091,2566,7191911,19541,3141,659484,2067,21555,1059,19459,6324487,13379,10355,582,7492,2406,2822,39044,426155,1031623,4099,31044,64,4115,7318887,1318,9251,2054,10259,9283,16451,3091,710,1249292,1286,17459,262,9235,646,7323079,10243,20515,35,2892071,2450,16469,27204,838,21605,2598,2246,6,5780,166,3187,2854,13395,8259,11665703,3107,29764,11267,297227,2694,2758,1606,18308,16403,19461,80,134,2147,2086,2342,3056967,20579,6928071,1251420,2107431,5139,17461,21509,742,2726,1222,1350,16453,38,2434,3077,18515,230,1247244,24980,1062]
+private lemma aEs:a3D.check=true:=XJ
+def aPb:jK agY:=
+  jK.jU [a3D] 1 0x0
+    [0x0,0x3]
+lemma bQm:aPb.kJ=true:=XJ
+lemma bQl:aPb.kL.all d7.check=true:=by
+  change [a3D].all d7.check=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEs]
+lemma b3C:Complete agY:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def ah1:Data:= ⟨4392,18001,[[0,5,0],[0,5,4],[1,4,2],[1,4,5],[2,3,1],[2,3,2],[3,2,3],[3,2,4],[4,1,0],[4,1,3],[5,0,1],[5,0,5]],656⟩
+private abbrev waPi (c : d7 ah1) := c.laneCheck 520 30 1
+private def a3R:d7 ah1:=
+  d7.ordered [0x17b6b7d796ee3f57f0e0b5dfdff9efdf5e37ff6373af4ab99ceecbdfda37af37be27ab1af876fa67e7b3e5487ed6693c,0x14ce87b790d361ab5f42bfc61ea97ff63e52faf73a9f18edbfe44ffbde8fbdb9b5e76af678a5f87fe7aea7f26d177f86,0x1f19417bf15593090a7fedcf2b07797004fa73ca9c9121cffa234db9b58a05a8455463615b45b0faf76ab7e2211d37b1,0x1519073ab08f3128e856e996271b653cd52bf4d015d5a9cfbc315fbb9b9480d12158766d6f0cd4efef223ce72b362dc0,0x150a4fe009c7318828986dee038e2b363c23544e32950d6f9614152b8a847ca9457e22647b2cd5efefa23ad26c22aea0,0x19868b79209058930108d85130e4a9075e215d864d2a0acd2a0661b9bc2d5f8815472f4772450f8ef2e10736d2fac84,0x8600fe00414408aa9009e0000f039014a240480110848e5720c4a982e40d79815e2a561a84d06ac1823a73abb36084,0x14080400000181880810480c0006220204d004081011818300045621800000e0000002f40f00800182a2102200042480,0x8080000900100200000000000080000c0724000400080046020000a0810004080000000080c00d8410810200302a800,0x10000200800000000001822000000000000404000000000200040000100000040080040000000808000080000202080,0x18000200000000000000000000008000000000060000000000046000000800000000000400000000088000000200000,0x100000000000000800000800000000000000000000000000010000000100000120101c02000000008000200000000000,0x1000000000800000000000000000000000000800000080000000000000010000401000120104000000000,0x800000000000000000000002000000000000000000004000000004000000000020000,0x400000000000008000000040000000000000000000000080,0x400000000000000000000000000000000000000000000000000000000002000000000020000000000000000000000,0x20000000000000000000000000000000800000] <|
+  d7.jU (.mixed 0 7) [] 8 0x26003d001e003000805900680000681c0000687b0000687600006822000000003d5e007c0074000e001e7d0060002e0000681c0000584d001300504f0000681f00001a001b0077003d00681900001b00682b00001b0068002600002254006425000074004c43004b005100210000000f001900772e0022007b001c310000007b006922370000490033000e00990023004d00250000a22e00002500685300000e2800007c4c005200704600008c00490012002500005a2e0028004c001f00520070400000a000520079002e001f0022001c0000221900000000795d5e2c00004b005a007e33002100005a2b10000042004c002b0028002e0033004d00190052001f007016000000007b007479002f0039003164007c00004568000045370052001c002200007b320000521900003321002b001f6d
+    [550,1734,18324,11395,262,2099,1318,2918,17507,1126,12387,14724,838,1091,44436,457,33604,18756,11427,2178,9315,528551,1709116,1027,3732,17477,21635,13379,10307,9251,42132,4769863,297243,1,1157,10323,10388,646,3107,2118,20659,4211,10371,4263,1410,50500,230,198,1125,4115,6,2182,16453,17443,1062,57988,38804,163,19539,2053,4943463,24980,8195,2083,27524,21587,10403,13363,2662,8211,54660,328,2067,1712236,1521543,8243,37764,18547,17796,20531,678,166,12435,2069,11283,14404,29764,10884,6183,0,1054759,5155,4099,25748,57492,1574,1189,42644,12403,3219,2147,582,176,2566,18469,1094,541835,9283,574475,11076,12307,59796,57412,13475,2886,16389,96,4147,2694,1830,1894,2452,20515,3091,12451,2163,2054,15748,23700,19605,1029,2246,12467,1382,4245,1170,147,37956,16563,7828,17427,16467,5173,99,2726,8227,17459,11908,2229,45188,14484,20579,33,2948,9331,12291,16517,268327,41604,19619,11443,21603,19475,12419,2051,2406,9299,18611,21539,12371,80,11299,5269,8879943,1862,115,5400967,208012,21667,181,1173,38,19459,3251,18499,2450,8259,179,2227,2150,2435175,42564,21636,530471,1481,3155,3221,18579,1638,9379,4352391,1250364,799047,18244,1286,4197,11411,4229,21571,16435,57748,16531,2630,51,101,1107,33684,8307,11928071,17523,17491,20563,3235,1030,16451,70,4131,17,13347,1222,18435,4275,5301,9620,16421,4259,19507,9219,1670,8275,5221,39044,1542,2181,20643,6276,20547,7858151,7576039,16419,16547,12355,21507,9235,2213,20501,11379,134,18563,3077,9267,870,1171,16499,48276,29844,326,8323,3663815,18595,49540,3075,1203,9279879,9542023,13491,2165,358,19587,46724,31044,5203,5123,1702,10387,3303815,11267,31124,19588,614,19523,1190,1798,10911303,1350,3652,5171,2310,5251,32,21619,11315,5521543,10291,2255239,6334983,11430279,9141991,4213,1123,33428,102,518,48,1766,7373063,45972,27284,17411,16501,2374,4179,117,64,38724,2758,1158,19509,19635,5237,2632748,19477,3476,17587,4163,9503015,65,8339,50308,23620,710,11363,49,1606,20517,50580,5780,3041671,18531,10643847,5141,3139,5219,131,16403,11692423,1187,168,67,16483,53396,8291,20483,891271,17539,4149,297099,18451,7323111,21523,18483,160,35204,294,2598,9395,16469,5125,21140,5138823,19491]
+private lemma aEG:waPi a3R=true:=XJ
+def aPi:jK ah1:=
+  jK.jU [a3R] 1 0x0
+    [0x3]
+lemma bQA:aPi.kJ=true:=XJ
+lemma bQz:aPi.kL.all waPi=true:=by
+  change [a3R].all waPi=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEG]
+lemma b3J:Complete ah1:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+section
+open cP bY
+namespace bF.j9
+def agV:Data:= ⟨72,21041,[[0,5,0],[0,5,4],[1,4,3],[2,3,2],[3,2,1],[3,2,3],[4,1,0],[5,0,5]],656⟩
+private def a3A:d7 agV:=
+  d7.jU (.mixed 0 5) [] 7 0xac8c02d013c00b0044000468404d00018002c026b500680006a02397006c0006b300510001ab8000005700de6220002b80ac01bb60001c00a4980002002b8018031806602934
+    [72,264,328,104,296,57412,45636,37956,50500,42564,38724,18756,31044,27204,11076,7492,3652,57732,45956,42116,46724,39044,35204,19076,15236,23940,7812,45204,24980,33172,33684,21652,29844,50324,9620,17812,50580,5780,42644,38804,2452,59796,27284,55956,2964,52116,23700,48276,15764,3732,40596,5,8195,17411,10243,18435,3075,19459,19461,12291,20483,5125,16,21,8211,1043,1045,17427,2067,10259,18451,11283,19475,4115,4117,12307,5141,32,35,37,8227,16419,16421,9251,17443,2083,2085,10275,18467,3107,11299,4131,20515,13347,21539,8243,16435,16437,9267,17459,2101,10291,3123,19507,4147,12339,5171,21555,64,69,8259,16451,1091,1093,9283,2115,2117,18499,3141,11331,19523,12355,20547,5187,13379,21571,8275,16467,9299,17491,2131,18515,3157,11347,12371,5203,21587,96,8291,16485,17507,10339,18531,3173,11363,19557,12387,20579,5219,5221,21603,112,115,16499,1139,9331,17523,2163,18547,3187,11379,19571,19573,4211,12403,20595,13427,21621,1379372,2628652,334892,792652,2628684,334924,1383500,2759788,203884,1383532,6,70,134,198,262,326,102,582,710,774,838,614,870,33,1030,1094,1158,1222,1286,1350,1126,1382,1606,1734,1798,1862,1638,1894,2118,2246,2310,2374,2150,2406,2630,2758,2822,2886,2662,2918,10617863,9938375,8603271,268295,792583,4474887,4737031,4999175,2140295,2926727,7121031,88711,10660487,7514759,11709063,7130119,790695,6324391,7635111,11927719,6183,530471,329,1353]
+private lemma aEo:a3A.check=true:=XJ
+def aP8:jK agV:=
+  jK.jU [a3A] 1 0x0
+    [0x3]
+lemma bQg:aP8.kJ=true:=XJ
+lemma bQf:aP8.kL.all d7.check=true:=by
+  change [a3A].all d7.check=true
+  simp only [List.all_cons,List.all_nil,Bool.true_and,aEo]
+lemma b3z:Complete agV:=by
+  unfold Complete
+  decide
+end bF.j9
+end
+end
+end

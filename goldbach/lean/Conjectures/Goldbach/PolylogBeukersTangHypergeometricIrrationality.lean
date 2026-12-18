@@ -1,0 +1,75 @@
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Div
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.Eval.SMul
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.PSeries
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Monotone
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Analysis.SpecialFunctions.Stirling
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Nat.Choose.Factorization
+import Mathlib.Data.Nat.Choose.Vandermonde
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.MeasureTheory.Constructions.Polish.Basic
+import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.LSeries.Dirichlet
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+import Mathlib.NumberTheory.LSeries.Nonvanishing
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.NumberTheory.LSeries.WeakPNT
+import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import Mathlib.NumberTheory.Primorial
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Measurability
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Algebra.Order.Floor
+import Mathlib.Topology.MetricSpace.Contracting
+
+import Conjectures.Goldbach.PolylogBeukersTangHypergeometricIrrationality.Core
+import Conjectures.Goldbach.PolylogBeukersTangHypergeometricIrrationality.ZetaThreeC
+import Conjectures.Goldbach.PolylogBeukersTangHypergeometricIrrationality.InfinitudeB
+import Conjectures.Goldbach.PolylogBeukersTangHypergeometricIrrationality.FwE
+
+theorem Conjectures.Goldbach.PolylogBeukersTangHypergeometricIrrationality : (((∀ n : ℕ, 1 ≤ n → (((Finset.Icc 1 n).lcm id : ℕ) : ℝ) ≤ (4 : ℝ) ^ n) ∧ (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n → Real.exp ((1 - ε) * (n : ℝ)) ≤ (((Finset.Icc 1 n).lcm id : ℕ) : ℝ) ∧ (((Finset.Icc 1 n).lcm id : ℕ) : ℝ) ≤ Real.exp ((1 + ε) * (n : ℝ)))) ∧ (∀ (α : ℝ) (a b : ℕ → ℤ) (δ C M : ℝ), 0 < δ → δ < 1 → 0 < C → 1 < M → (∀ n : ℕ, 1 ≤ n → 0 < |(a n : ℝ) * α + (b n : ℝ)| ∧ |(a n : ℝ) * α + (b n : ℝ)| ≤ C * δ ^ n ∧ |(a n : ℝ)| ≤ C * M ^ n) → Irrational α ∧ ((∀ n : ℕ, 1 ≤ n → a n * b (n + 1) - a (n + 1) * b n ≠ 0) → ∀ ε : ℝ, 0 < ε → ∃ Q₀ : ℕ, ∀ (p : ℤ) (q : ℕ), Q₀ ≤ q → ((q : ℝ) ^ (-(1 + Real.log M / (-Real.log δ) + ε))) ≤ |α - (p : ℝ) / (q : ℝ)|)) ∧ (Irrational (riemannZeta 2).re ∧ Irrational (riemannZeta 3).re) ∧ (Set.Infinite {k : ℕ | Odd k ∧ 3 ≤ k ∧ Irrational (riemannZeta (k : ℂ)).re} ∧ (Irrational (riemannZeta 5).re ∨ Irrational (riemannZeta 7).re ∨ Irrational (riemannZeta 9).re ∨ Irrational (riemannZeta 11).re))) := by
+  exact ⟨⟨fun n _ => polylog_lcmUpto_le_four_pow n, polylog_lcm_asymptotics⟩,
+    polylog_irrationalityCriterion,
+    ⟨PolylogCartwright.zeta_two_irrational, PolylogBeukers.zeta_three_irrational⟩,
+    ⟨polylog_infinitely_many_irrational_odd_zeta, PolylogZudilin.finite_window⟩⟩

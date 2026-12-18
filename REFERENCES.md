@@ -1,6 +1,17 @@
 # Reading guide
 
-These are sources and comparisons, not a list of works citing this archive. [BibTeX](references.bib) uses the preprint year for arXiv records. The [GMM paper](separated_gmm_lean/paper/separated_spherical_gmm_strict_arithmetic_en.tex) also has its own bibliography.
+These are sources and comparisons, not a list of works citing this archive. [All literature and software records](references.bib) use the publication year where a published edition is cited; the stable `arXiv…` keys still identify the corresponding preprints. [Cite the archive](cite.bib) or [individual upstream commits](goldbach/commits.bib) separately.
+
+| Record | Full bibliography | Download |
+| --- | --- | --- |
+| Separated spherical mixtures | [16 paper citations, comparison and software](bibliography/gmm.md) | [BibTeX](bibliography/gmm.bib) |
+| Divisor-sum outflow | [Papers and supporting lecture notes](bibliography/sigma-cut.md) | [BibTeX](bibliography/sigma-cut.bib) |
+| Squarefree parts | [Class numbers and geometric sums](bibliography/squarefree-part.md) | [BibTeX](bibliography/squarefree-part.bib) |
+| U4 | [Character orthogonality and related finite models](bibliography/u4.md) | [BibTeX](bibliography/u4.bib) |
+| Erdős #132 | [Paper, historical sources and subsequent claims](bibliography/erdos-132.md) | [BibTeX](bibliography/erdos-132.bib) |
+| Erdős #647 | [Original questions and comparison computations](bibliography/erdos-647.md) | [BibTeX](bibliography/erdos-647.bib) |
+| Goldbach contributions | [Attributions and comparisons](bibliography/goldbach.md) · [57 revisions](goldbach/README.md) | [BibTeX](bibliography/goldbach.bib) |
+| Lean and mathlib | [Tools and dependency pins](bibliography/lean.md) | [BibTeX](bibliography/lean.bib) |
 
 ## Erdős problems
 
@@ -32,5 +43,7 @@ These are sources and comparisons, not a list of works citing this archive. [Bib
 - [Ito](https://arxiv.org/abs/1212.1733) discusses related quadratic fields with a factor of four. The discriminant family matters when comparing divisibility claims.
 
 ## Formalization
+
+The U4 missing-class estimate uses [Michael Stoll’s character orthogonality module](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean). The [Visio-Vanitas capacity audit](https://github.com/Visio-Vanitas/goldbach-sieve-parity-toolkit/blob/45d84ca2e8d1cbf91c205cdf0f42d087002edae4/verification/pkg3_typeI_and_obstructions/verify_w20_u4_capacity.py) is a related finite model, not a proof of the unrestricted problem.
 
 [The mathlib Community](https://arxiv.org/abs/1910.09336) describes the library. The exact source revisions for this release are [mathlib for Lean 4.24](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) and [mathlib for Lean 4.36](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).

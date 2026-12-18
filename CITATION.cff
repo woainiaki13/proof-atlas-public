@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "Proof Atlas archive maintainers"
 repository-code: "https://github.com/woainiaki13/proof-atlas-public"
-version: "1.2.0"
+version: "1.3.0"
 date-released: 2026-12-18
 keywords:
   - distinct distances

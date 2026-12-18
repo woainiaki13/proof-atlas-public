@@ -1,5 +1,7 @@
 # U4 · Finite lemmas, 18 December 2026
 
+[Sources and related work](../../bibliography/u4.md) · [BibTeX](../../bibliography/u4.bib)
+
 These files isolate finite arguments from a sieve problem. In the underlying problem one exchanges equally many primes and composites below a fixed even integer $H$, avoids pairs summing to $H$, and bounds the discrepancy on Dirichlet characters. The open step is to control the exchange size uniformly. **These lemmas do not prove the unrestricted U4 statement or Goldbach's conjecture.**
 
 ## Reading guide
