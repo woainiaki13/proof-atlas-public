@@ -1,6 +1,6 @@
 # Proof Atlas | Lean sources and research notes
 
-Three archived research records, with the manuscripts and Lean sources needed to inspect their claims. The two Lean projects use **different toolchains**. Run each set of commands from the indicated directory.
+Three manuscript records and a collection of finite sieve lemmas. The two Lean projects use **different toolchains**. Run each set of commands from the indicated directory.
 
 | Topic | Manuscript / statement | What the archived verification covers |
 | --- | --- | --- |
@@ -8,7 +8,11 @@ Three archived research records, with the manuscripts and Lean sources needed to
 | Divisor-sum outflow beyond the quadratic range | [中文原稿](number-theory/指数商不受限时的两笔大额输入与超平方范围.md) · [English statement](https://gist.github.com/woainiaki13/6c31f8b26edfb1ea25061f5b071097f3) | [Auxiliary divisibility lemmas](number-theory/OrderOneResidue.lean). The asymptotic estimate is a paper argument conditional on an odd perfect number. |
 | Squarefree part of prime powers minus one | [中文原稿](number-theory/由平方自由核计数二次整环中的格.md) · [English statement](https://gist.github.com/woainiaki13/a505b15d44c00bee861683c86966693d) | [Geometric-sum square criterion](number-theory/OrderOnePell.lean). The ideal-class and counting arguments are on paper. |
 
-The archive reports the original verification status. This release does not certify a fresh build or external review. The two number-theory notes do not settle the odd perfect number problem.
+The table reports archived verification, not a fresh build or external review. The two number-theory notes do not settle the odd perfect number problem.
+
+### [U4 · 18 December 2026](number-theory/U4-2026-12-18)
+
+12 standalone Lean files with 42 theorem declarations on character sums, matching, energy and capacity. Each was checked with Lean 4.36.0 and pinned mathlib; the axiom checks reported only subsets of `propext`, `Classical.choice` and `Quot.sound`. The unrestricted sieve problem remains open in these notes. [Reading guide and reproduction commands](number-theory/U4-2026-12-18/README.md)
 
 ## Reproduce
 
