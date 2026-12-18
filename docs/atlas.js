@@ -65,39 +65,74 @@ const projects = [
   }
 ];
 
-// Draw the mixture from back to front, so nearer grid strips hide the far side.
-const green="#176a57", rust="#c5572c";
+const green="currentColor", rust="var(--spot)";
 const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
 const point=([x,y])=>`${x.toFixed(2)},${y.toFixed(2)}`;
 const line=(points,color=green,width=1,attrs="")=>
   `<path d="M${points.map(point).join(" L")}" stroke="${color}" stroke-width="${width}" ${attrs}/>`;
 const dot=([x,y],r=3,c=rust)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const gaussian=(x,y,a,b,s)=>Math.exp(-((x-a)**2+(y-b)**2)/(2*s*s));
-function surface(){
-  const project=(x,y,z)=>[264+50*x-33*y,197+9*x+16*y-z];
-  const plot=(x,y)=>project(x,y,143*gaussian(x,y,-1.35,.13,.83)+108*gaussian(x,y,1.4,-.75,.69)+63*gaussian(x,y,1.15,1.42,.62));
-  let svg=`<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#92ad9f"/></pattern><radialGradient id="fade"><stop offset=".4" stop-color="white"/><stop offset="1"/></radialGradient><mask id="edge"><rect width="530" height="305" fill="url(#fade)"/></mask></defs>
-  <rect width="530" height="305" fill="url(#dots)" mask="url(#edge)" opacity=".68"/>
-  <g fill="none" stroke-linejoin="round">`;
-  const back=project(-3.2,-2.45,0);
-  for (const end of [project(3.65,-2.45,0),project(-3.2,3,0),project(-3.2,-2.45,123)])
-    svg+=line([back,end],"#749589",.9,'stroke-dasharray="4 4"');
+// Precompute a density mesh. Draw opaque strips from back to front to hide occluded lines.
+const peaks=[[-1.34,.13,.78,162,"₁"],[1.28,-.86,.71,126,"₂"],[1.22,1.39,.57,72,"₃"]];
+const height=(x,y)=>peaks.reduce((v,[a,b,s,h])=>v+h*gaussian(x,y,a,b,s),0);
+const mesh=seq(45,j=>seq(121,i=>{
+  const x=6.4*(i/120-.5), y=5*(j/44-.5);
+  return [x,y,height(x,y)];
+}));
+const canvas=document.getElementById("surface"),ctx=canvas.getContext("2d");
+ctx.scale(2,2);
+const lines=ctx.createLinearGradient(0,42,0,300);
+lines.addColorStop(0,"#ffdf9e");lines.addColorStop(.28,"#b8f8ca");
+lines.addColorStop(.68,"#59d7b2");lines.addColorStop(1,"#308f82");
+const shade=ctx.createLinearGradient(0,40,0,300);
+shade.addColorStop(0,"#7bb99b");shade.addColorStop(.5,"#1f6558");shade.addColorStop(1,"#0c3b37");
+function surface(angle=.56){
+  const c=Math.cos(angle),s=Math.sin(angle);
+  const project=([x,y,z=0])=>[285+65*(x*c-y*s),210+21*(x*s+y*c)-z];
+  ctx.clearRect(0,0,570,320);
+  function stroke(from,to,col,width){
+    ctx.beginPath();ctx.moveTo(...from);ctx.lineTo(...to);
+    ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();
+  }
+  ctx.setLineDash([3,5]);
+  for(const [a,b] of [[[-3.7,-2.5],[3.75,-2.5]],[[-3.2,-3],[-3.2,3.13]],[[-3.2,-2.5],[-3.2,-2.5,100]],[[3.2,2.5],[3.2,-3]],[[3.2,2.5],[-3.7,2.5]]])
+    stroke(project(a),project(b),"#a5e9cc88",.95);
+  ctx.setLineDash([]);
   let prev;
-  for(let j=0;j<=36;j++){
-    const row=seq(145,i=>plot(-3.2+6.4*i/144,-2.45+4.9*j/36));
+  for(const row of mesh){
+    const pts=row.map(project);
     if(prev){
-      const d=[...row,...prev.slice().reverse()].map(point).join(" ");
-      svg+=`<polygon points="${d}" fill="#e5f0e6"/>`;
-      for(let i=0;i<row.length;i+=3)svg+=line([prev[i],row[i]],green,.76);
+      ctx.beginPath();
+      for(const pt of pts)ctx.lineTo(...pt);
+      for(let i=prev.length-1;i>=0;i--)ctx.lineTo(...prev[i]);
+      ctx.fillStyle=shade;ctx.fill();
+      ctx.beginPath();
+      for(let i=0;i<pts.length;i+=2){ctx.moveTo(...prev[i]);ctx.lineTo(...pts[i])}
+      ctx.strokeStyle=lines;ctx.lineWidth=.68;ctx.stroke();
     }
-    svg+=line(row,green,.98);prev=row;
+    ctx.beginPath();
+    for(const pt of pts)ctx.lineTo(...pt);
+    ctx.strokeStyle=lines;ctx.lineWidth=.95;ctx.stroke();
+    prev=pts;
   }
-  for(const [x,y,k] of [[-1.35,.13,"₁"],[1.4,-.75,"₂"],[1.15,1.42,"₃"]]){
-    const a=plot(x,y);
-    svg+=line([a,project(x,y,0)],rust,1.2,'stroke-dasharray="3 4"')+dot(a,4.2);
-    svg+=`<text x="${a[0]+7}" y="${a[1]-7}" fill="#9d421f" font-family="Georgia,serif" font-style="italic" font-size="17">μ${k}</text>`;
+  for(const [x,y,,,k] of peaks){
+    const top=project([x,y,height(x,y)]);
+    ctx.setLineDash([3,4]);stroke(top,project([x,y]),"#ffd48ab5",1);
+    ctx.setLineDash([]);
+    ctx.fillStyle="#ffe2a1";ctx.shadowColor="#ffbd58";ctx.shadowBlur=14;
+    ctx.beginPath();ctx.arc(...top,3.6,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;ctx.font="italic 17px Georgia, serif";
+    ctx.fillText("μ"+k,top[0]+7,top[1]-10);
   }
-  document.querySelector("#surface").innerHTML=svg+"</g>";
+}
+let spinning=false,phase=0,last=0,animation;
+function animate(now){
+  if(!spinning)return;
+  if(now-last>32){
+    phase+=Math.min(now-last,60)*.00065;
+    surface(.56+.38*Math.sin(phase));last=now;
+  }
+  animation=requestAnimationFrame(animate);
 }
 function diagram(kind){
   let s='<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
@@ -106,15 +141,15 @@ function diagram(kind){
     const bell=(x,[a,h,b])=>h*gaussian(x,0,a,0,b);
     const curve=f=>seq(193,i=>[16+i,119-f(16+i)]);
     s+=line([[13,119],[211,119]],"#8aaca1");
-    for(const peak of peaks)s+=line(curve(x=>bell(x,peak)),green,1.25,'fill="#298366" fill-opacity=".10" stroke-dasharray="3 3"');
-    s+=line(curve(x=>peaks.reduce((sum,v)=>sum+bell(x,v),0)),green,2);
+    for(const peak of peaks)s+=line(curve(x=>bell(x,peak)),green,1.25,'fill="currentColor" fill-opacity=".11" stroke-dasharray="3 3"');
+    s+=line(curve(x=>peaks.reduce((sum,v)=>sum+bell(x,v),0)),green,2.2);
     for(const [x,h] of peaks)s+=dot([x,119-h],3);
   }else if(kind==="circle"||kind==="hex"){
     const n=kind==="circle"?11:12,cx=kind==="circle"?89:112;
     const pts=seq(n,i=>[cx+54*Math.cos(i*2*Math.PI/n),72+54*Math.sin(i*2*Math.PI/n)]);
     s+=`<circle cx="${cx}" cy="72" r="54" stroke="${green}"/>`;
     pts.forEach((a,i)=>{
-      s+=line([a,pts[(i+4)%n]],green,.7,'opacity=".52"');
+      s+=line([a,pts[(i+4)%n]],green,.85,'opacity=".72"');
       if(kind==="circle"&&i%2===0)s+=line([a,[189,36]],rust,1);
       if(kind==="hex")s+=line([a,pts[(i+5)%n]],rust,.8);
     });
@@ -125,10 +160,25 @@ function diagram(kind){
     const nodes=seq(9,i=>[i<5?53:171,23+(i%5)*24+(i<5?0:12)]);
     nodes.slice(0,5).forEach((a,i)=>nodes.slice(5).forEach((b,j)=>{if(i!==j)s+=line([a,b],green,.9)}));
     s+=line([[112,12],[112,132]],rust,1.5,'stroke-dasharray="4 4"')+nodes.map(a=>dot(a,4,green)).join("");
+  }else if(kind==="sieve"){
+    // A small Ulam spiral: accent the prime positions.
+    let x=0,y=0,dx=1,dy=0;
+    const points=[];
+    for(let k=1;k<=169;k++){
+      const pos=[112+x*9.6,72+y*9.6];
+      points.push(pos);
+      let prime=k>1;
+      for(let i=2;i*i<=k;i++)if(k%i===0)prime=false;
+      s+=dot(pos,prime?2.9:1.15,prime?(k%4===1?rust:green):"#8eacca");
+      if(x===-y && x>0 || x===y && x<0 || x===y+1 && x>0 && y>=0 || x===-y && x<0)
+        [dx,dy]=[dy,-dx];
+      x+=dx;y+=dy;
+    }
+    s+=line(points,green,.6,'opacity=".28"');
   }else{
     for(let i=-6;i<=6;i++)for(let j=-4;j<=4;j++){
-      const a=[112+13*i+(kind==="lattice"?6*j:0),72+12*j];
-      const hit=kind==="lattice"?((i+j*2)%4===0):((i+6+(j+4)*13)%7===0);
+      const a=[112+13*i+6*j,72+12*j];
+      const hit=(i+j*2)%4===0;
       s+=dot(a,hit?3.3:1.65,hit?rust:green);
     }
   }
@@ -147,14 +197,15 @@ function render(){
     return (topic==="all"||p.topics.includes(topic))&&words.every(w=>haystack.includes(w));
   });
   $("empty").hidden=selected.length>0;
+  $("count").textContent=zh?`共 ${selected.length} 个项目`:`${selected.length} ${selected.length===1?"project":"projects"}`;
   $("entries").innerHTML=selected.map(p=>{
     const links=[...p.links,["book","References","参考文献",`bibliography/${p.id}.md`]];
     const title=text(p.title);
-    return `<article class="row" id="${p.id}">${diagram(p.art)}
+    return `<article class="row" id="${p.id}"><div class="visual" data-id="N° 0${projects.indexOf(p)+1}">${diagram(p.art)}</div>
       <div class="info"><div class="category">${text(p.area)} <b>${text(p.status)}</b></div>
       <h3><a href="${source(p.path)}">${title}</a></h3><p>${text(p.summary)}</p>
       <div class="links">${links.map(([sym,en,cn,url=p.path])=>`<a href="${url.startsWith("https:")?url:source(url)}">${icon(sym)}${zh?cn:en}</a>`).join("")}</div></div>
-      <a class="open" aria-label="${title}" href="${source(p.path)}">${icon("external")}</a></article>`;
+      <span class="open" aria-hidden="true">${icon("external")}</span></article>`;
   }).join("");
   document.querySelectorAll("[data-topic]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.topic===topic));
 }
@@ -168,8 +219,25 @@ function language(){
   });
   $("query").placeholder=zh?"搜索项目或题号":"Search projects";
   $("query").setAttribute("aria-label",$("query").placeholder);
+  for(const [id,label] of [["grid-view",["Grid view","卡片视图"]],["list-view",["List view","列表视图"]],["rotate-view",["Rotate graph","旋转图形"]]]){
+    $(id).title=text(label);$(id).setAttribute("aria-label",text(label));
+  }
   render();
 }
+$("rotate-view").onclick=()=>{
+  spinning=!spinning;
+  $("rotate-view").setAttribute("aria-pressed",spinning);
+  $("rotate-view").innerHTML=icon(spinning?"pause":"rotate");
+  if(spinning)animation=requestAnimationFrame(animate);
+  else cancelAnimationFrame(animation);
+};
+function view(compact){
+  $("entries").classList.toggle("compact",compact);
+  $("grid-view").setAttribute("aria-pressed",!compact);
+  $("list-view").setAttribute("aria-pressed",compact);
+}
+$("grid-view").onclick=()=>view(false);
+$("list-view").onclick=()=>view(true);
 $("language").onclick=()=>{
   zh=!zh;language();
   const url=new URL(location.href);
