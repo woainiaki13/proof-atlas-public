@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this record for the archive. For mathematical results, cite the relevant manuscript and its sources."
+title: "Proof Atlas: Lean sources and research notes"
+type: software
+authors:
+  - name: "Proof Atlas archive maintainers"
+repository-code: "https://github.com/woainiaki13/proof-atlas-public"
+version: "1.0.0"
+date-released: 2026-12-18
+keywords:
+  - Lean
+  - Gaussian mixtures
+  - odd perfect numbers
+  - squarefree part

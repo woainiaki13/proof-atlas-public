@@ -1,0 +1,49 @@
+# Proof Atlas | Lean sources and research notes
+
+Three archived research records, with the manuscripts and Lean sources needed to inspect their claims. The two Lean projects use **different toolchains**. Run each set of commands from the indicated directory.
+
+| Topic | Manuscript / statement | What the archived verification covers |
+| --- | --- | --- |
+| Separated spherical Gaussian mixtures | [Paper](separated_gmm_lean/paper/separated_spherical_gmm_strict_arithmetic_en.pdf) · [formal specification](separated_gmm_lean/SeparatedGMM/Statement.lean) · [record](https://gist.github.com/woainiaki13/8be8c2cc878b49103490d2ba47756483) | [Uniform recovery](separated_gmm_lean/SeparatedGMM/UniformRecoveryProof.lean) in an exact-real register model. [Supplied audit](separated_gmm_lean/BUILD_AUDIT.txt). |
+| Divisor-sum outflow beyond the quadratic range | [中文原稿](number-theory/指数商不受限时的两笔大额输入与超平方范围.md) · [English statement](https://gist.github.com/woainiaki13/6c31f8b26edfb1ea25061f5b071097f3) | [Auxiliary divisibility lemmas](number-theory/OrderOneResidue.lean). The asymptotic estimate is a paper argument conditional on an odd perfect number. |
+| Squarefree part of prime powers minus one | [中文原稿](number-theory/由平方自由核计数二次整环中的格.md) · [English statement](https://gist.github.com/woainiaki13/a505b15d44c00bee861683c86966693d) | [Geometric-sum square criterion](number-theory/OrderOnePell.lean). The ideal-class and counting arguments are on paper. |
+
+The archive reports the original verification status. This release does not certify a fresh build or external review. The two number-theory notes do not settle the odd perfect number problem.
+
+## Reproduce
+
+[Download the GMM source ZIP](separated-gmm-public.zip) · [Source checksums](SHA256SUMS)
+
+The public ZIP has normalized timestamps and permissions. Its PDF omits production metadata and its build transcript omits the platform string. The remaining 579 files, including all Lean sources and the TeX manuscript, match the original archive byte for byte. The December 18 Gist identifies the original ZIP; the public ZIP has SHA-256 `7be5b42a88fe5fea0e44af8c160ee8e8268591aee47cab2472e35a01367ac7e3`.
+
+Install [elan](https://github.com/leanprover/elan) and Git. From the repository root, in a POSIX shell:
+
+```sh
+(
+  set -e
+  cd separated_gmm_lean
+  lake exe cache get
+  sh verify.sh --require-main
+)
+```
+
+This uses Lean 4.24.0. The [project README](separated_gmm_lean/README.md) describes the audit, the statistical assumptions and the finite-sample EM correction.
+
+```sh
+(
+  set -e
+  cd number-theory
+  lake exe cache get
+  for file in *.lean; do
+    lake env lean -DautoImplicit=false "$file"
+  done
+)
+```
+
+The number-theory files are standalone Lean 4.36.0 developments. Check them separately. The dependency lock is adapted from the [Goldbach project](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f6553ff838f78ac5efdb6ddd72fa9f8b3be787b0/lean/lake-manifest.json).
+
+## References and citation
+
+[Annotated reading guide](REFERENCES.md) · [Literature BibTeX](references.bib) · [Archive and individual record BibTeX](cite.bib) · [Citation metadata](CITATION.cff)
+
+For a specific result, cite the relevant record and the exact source revision you inspected. The repository account identifies the archive maintainer; it does not establish mathematical authorship. The GMM manuscript supplied with the archive has an empty author field. Retain the source acknowledgments and cite the underlying literature separately.

@@ -1,0 +1,1004 @@
+% !TEX program = pdflatex
+% Compile with latexmk -pdf or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fullpage}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdftitle={Global Parameter Learning for Separated Spherical Gaussian Mixtures},
+  pdfsubject={An end-to-end polynomial-time parameter learner with unknown component variances},
+  pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\tr}{tr}
+
+\title{Global Parameter Learning for\\
+Separated Spherical Gaussian Mixtures}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove uniform parameter recovery for well-separated spherical Gaussian mixtures with unknown weights, centers and possibly different scales. Starting from unlabeled observations, a test on sample pairs finds initial centers at square-root-logarithmic separation. Its analysis uses Gaussian perturbations and a Hermite expansion for a compressed tensor statistic. A bounded number of fair bits and fresh mixture observations supply auxiliary randomness within a prescribed joint total variation error. For local refinement, a rational approximation to the Gaussian kernel controls the errors in the weight, mean and variance updates uniformly over all mean locations. The resulting exact-real register program uses the elementary operations in the problem statement, with a worst-case polynomial bound on samples, arithmetic, random bits and output writes. The accompanying Lean development proves the end-to-end recovery theorem in this exact-real model. This manuscript has not undergone external peer review.
+\end{abstract}
+\section{The parameter-learning problem}
+\label{sec:main}
+For a spherical Gaussian $N(\mu,\sigma^2 I_d)$, we call $\sigma>0$ its scale.
+Write $[k]=\{1,\ldots,k\}$ and $a\vee b=\max\{a,b\}$. All unqualified logarithms are natural.
+\begin{theorem}[Global parameter recovery]\label{thm:main}
+There exist a uniform randomized algorithm and universal constants $C_{\rm sep},B,a\ge1$ with the following guarantee. Let $k\ge3$, $d\ge1$, $s\ge k$, $R\ge1$ and $t\ge3$ be integers. Suppose
+\[
+ P=\sum_{i=1}^k\pi_i N(\mu_i,\sigma_i^2 I_d),\qquad
+ \min_i\pi_i\ge s^{-1},\qquad \sigma_{\max}/\sigma_{\min}\le R
+\]
+and, for every $i\ne j$,
+\begin{equation}
+ \|\mu_i-\mu_j\|_2\ge C_{\rm sep}(\sigma_i\vee\sigma_j)\sqrt{\log(sR)} .
+ \label{eq:separation}
+\end{equation}
+Given only $d,k,s,R,t$ and access to independent draws from $P$, the algorithm returns $k$ estimated weights, means and scales. With probability at least $2/3$, a single permutation $\tau$ satisfies all three inequalities for every $i$:
+\begin{equation}
+ \frac{|\widehat\pi_{\tau(i)}-\pi_i|}{\pi_i}\le\frac1t,\qquad
+ \frac{\|\widehat\mu_{\tau(i)}-\mu_i\|_2}{\sigma_i}\le\frac1t,\qquad
+ \frac{|\widehat\sigma_{\tau(i)}-\sigma_i|}{\sigma_i}\le\frac1{td}.
+ \label{eq:goal}
+\end{equation}
+The output weights are nonnegative and sum to one, and the output scales are positive. Every execution, including all draws and output writes, uses at most $B(d+k+s+R+t)^a$ operations. The same bound applies to the sample count.
+\end{theorem}
+
+\paragraph{Computation model.}
+The five integers are supplied in unary. A finite uniform program with rational constants operates on exact real registers. It pays for copying, field arithmetic with guarded division, comparison, branching, nonnegative square roots, independent fair bits, integer control, register accesses and each output word. Loading one independent unlabeled observation costs $d$ operations. Complex and matrix calculations are expanded into scalar operations. The only continuous random input is the sample stream from $P$. In particular, standard normal draws and exponential evaluations appearing in the analysis must each be replaced by an implementation. Bit precision for sample coordinates is outside this model.
+
+\paragraph{Related work.}
+Regev and Vijayaraghavan identified $\sqrt{\log k}$ as the separation scale for recovery with polynomial samples in balanced mixtures with unit covariance~\cite[Theorems~3.1 and 5.1 in the full version]{RV}. Their result for unequal weights and scales uses an exhaustive search under an additional boundedness assumption~\cite[Theorem~5.2 in the full version]{RV}. Diakonikolas, Kane and Stewart gave a global algorithm for unknown unequal spherical variances. At fixed moment order, their sufficient separation includes a positive power of the inverse minimum weight~\cite[Theorem~1.4 in the full version]{DKS}. Kwon and Caramanis proved local EM convergence at square-root-logarithmic separation for unknown weights and variances. They asked whether the initialization can also use polynomial time and polynomial samples at that separation~\cite[Theorem~1 and Section~4.3]{KC}.
+
+For mixtures with unit covariance, Li and Liu gave a polynomial-time global learner at separation of order $(\log(k/w_{\min}))^{1/2+c}$ for any fixed $c>0$, where $w_{\min}$ is a lower bound on the component weights. Their algorithm uses implicit high-order moment tensors, and its polynomial exponent depends on $1/c$~\cite[Theorem~2.5 and Corollary~2.6 in the full version]{LL}. Diakonikolas and Kane attained a square-root-logarithmic separation bound for unit-covariance mixtures with arbitrary weights. Their bound depends on the estimation accuracy and their theorem assumes that the largest pairwise mean distance is within a constant factor of the smallest~\cite[Theorem~4.19 in arXiv v2]{DK}. Theorem~\ref{thm:main} allows unknown component-specific scales and imposes only a lower bound on pairwise mean distances in the corresponding scale units. Its separation condition is independent of the requested accuracy.
+
+Do Ngoc Tuan and Dao Quang Hiep developed a recursively trained tensor test for sample pairs and used it to build a weight-adaptive cover~\cite[Sections~7--8]{TH}. Their learning theorem returns a sampler with a total variation guarantee, and their unknown-scale extension assumes one common spherical variance~\cite[Theorem~9.1 and Corollary~9.3]{TH}. In their pair test, the variance of the Gaussian perturbation is chosen so that the two views are independent conditional on the labels. Here the variance of a sample difference is label-pair dependent. The scale filters in Section~\ref{band:section} bound this variance, and Section~\ref{ten:sec} controls the remaining correlation by a Hermite expansion. The resulting trace estimate bounds the dimension retained at each training level.
+
+For more general component families, Diakonikolas, Kane, Lee and Pittas cluster nearly uniform mixtures of bounded-covariance distributions at a separation proportional to the inverse square root of a weight lower bound~\cite{DKLP}. Anderson et al. use sum-of-squares dimension reduction and give clustering guarantees for centered Gaussians and for mixtures with a common unknown covariance~\cite{ABBKS}. Kalavasis et al. use sparse Fourier transforms for components with sufficiently slowly decaying characteristic functions, a condition that excludes Gaussian components~\cite[Theorem~1.1]{KKLZ}.
+
+\paragraph{Proof structure.}
+Fix $n=C_0\lceil\log_2(sR)\rceil$, with $C_0$ a sufficiently large universal integer. First learn a $p$-dimensional affine space, $p=\min(d,k)$, that approximates all means to within $0.01\sigma_{\min}$. If $p$ is at most a fixed multiple of $n$, Gaussian norm bounds and a test for empty annuli identify the components in a pilot batch. In larger dimension, construct a graph of sample pairs in each of a sequence of scale bands. The graph has pure connected components and contains a complete group for every label in the current band. Both constructions give centers within $O(\sigma_i\sqrt n)$ of their means. An independent pilot converts these centers to all three initial parameters required for local refinement.
+
+Appendix~\ref{app:population} proves local population contraction in the error metric of Kwon and Caramanis~\cite[(9) and Appendix~E]{KC}. Section~\ref{sec:strict-em} controls the sampling and arithmetic errors of each update uniformly over all mean locations. A label denotes a latent component index used in the analysis. We first analyze the initializer with an independent Gaussian auxiliary array. Section~\ref{sec:strict-rng} implements the array in the stated computation model.
+
+\section{An affine projection from an independent batch}\label{sec:reference}
+
+Write $\sigma_{\min}=\min_i\sigma_i$, $\sigma_{\max}=\max_i\sigma_i$ and
+$p=\min\{d,k\}$. The projection uses the observations, their dimension and the
+given parameter bounds. The use of a leading covariance subspace follows the
+spectral approach of Vempala and Wang~\cite{VW}.
+
+\begin{lemma}\label{proj:plane}
+The reference initialization uses $\operatorname{poly}(d,k,s,R)$
+operations to return an origin $o$ and a matrix $U\in\mathbb R^{d\times p}$
+with orthonormal columns such that, with probability at least $0.97$,
+\[
+ \max_i\|(I-UU^\top)(\mu_i-o)\|\le 0.01\sigma_{\min}.
+\]
+Write $\nu_i=U^\top(\mu_i-o)$. Conditional on the fitted plane, the projection
+of a fresh draw from component $i$ has law $N(\nu_i,\sigma_i^2 I_p)$.
+On the event above, $\|\nu_i-\nu_j\|\ge\|\mu_i-\mu_j\|-0.02\sigma_{\min}$.
+\end{lemma}
+
+\begin{proof}
+For $p=d$ take $o=0$ and $U=I_d$. Otherwise put $b=10^{-6}/s$,
+$a=\sqrt b/10$, and draw an independent training batch of size
+\[
+ N=\left\lceil 10^6 ks(d+1)^2(R+1)^4b^{-2}\right\rceil .
+\]
+Let $o$ and $M$ be the empirical mean and centered covariance with divisor $N$.
+In the analysis let $N_i$, $\widehat w_i$ and $u_i$ be the count, frequency and
+sample mean of component $i$, respectively, and put $v_i=u_i-o$. The within-
+and between-group decomposition is
+\[
+ M=W+B,\qquad
+ W=N^{-1}\sum_i\sum_{X\text{ in group }i}(X-u_i)(X-u_i)^\top,
+ \qquad B=\sum_i\widehat w_i v_i v_i^\top .
+\]
+With probability at least $0.98$, simultaneously for every group,
+\[
+ N_i\ge N/(2s),\qquad \|u_i-\mu_i\|\le a\sigma_{\min},\qquad
+ \|W-cI\|_{\mathrm{op}}\le b\sigma_{\min}^2,\qquad
+ c=N^{-1}\sum_i(N_i-1)\sigma_i^2.
+\]
+Indeed, the counts obey a Chernoff bound since each weight is at least $1/s$.
+Conditional on the labels, the mean squared error of $u_i$ is $d\sigma_i^2/N_i$.
+For nonempty groups the within-group scatters are independent Wishart matrices,
+so $\mathbb E[W\mid\text{labels}]=cI$ and
+\[
+ \mathbb E[\|W-cI\|_F^2\mid\text{labels}]
+ =N^{-2}(d^2+d)\sum_i(N_i-1)\sigma_i^4
+ \le (d^2+d)\sigma_{\max}^4/N.
+\]
+Markov's inequality and a union bound give the displayed event with the stated $N$.
+
+Let $V_0$ be the direction space of the affine span of the true means,
+of dimension at most $k-1<p$. Since $o=\sum_i\widehat w_i u_i$,
+the component of each $v_i$ in $V_0^\perp$ has length at most
+$2a\sigma_{\min}$. In decreasing order of eigenvalues, the min--max principle gives
+\[
+ \lambda_{p+1}(M)\le c+(b+4a^2)\sigma_{\min}^2 .
+\]
+Also $\sigma_{\min}^2/2\le c\le\sigma_{\max}^2$, so $M$ is positive definite
+on this event.
+
+To obtain a worst-case operation bound independent of mean locations, take an
+independent standard Gaussian matrix $G\in\mathbb R^{d\times p}$,
+set $q=\lceil 10^6(d+1)^3(R+1)^2/b\rceil$, and orthonormalize the columns of
+$M^qG$ to obtain $U$. Use the fixed failure output if its rank is less than $p$.
+In an eigenbasis of $M$, write $G$ in blocks $G_1,G_2$ with $G_1$ consisting of
+the first $p$ rows. The distance from each row of $G_1$ to the span of the
+others has law $|N(0,1)|$. Its reciprocal is the norm of the corresponding
+column of $G_1^{-1}$. The one-dimensional Gaussian small-ball bound and a
+union bound show that, with conditional probability at least $0.99$,
+\[
+ \|G_1^{-1}\|_F\le 1000p^{3/2},\qquad \|G_2\|_F\le100\sqrt{dp},
+\]
+where the second estimate uses $\mathbb E\|G_2\|_F^2\le dp$ and Markov's
+inequality. For any unit $z\perp\operatorname{im}(U)$ we have $z^\top M^qG=0$,
+so the top block of $z^\top M^q$ equals its bottom block multiplied by
+$-G_2G_1^{-1}$. The power mean inequality for the spectral measure of $z$ yields
+\[
+ z^\top Mz\le\|M^qz\|^{1/q}
+ \le (1+\|G_2G_1^{-1}\|_{\mathrm{op}})^{1/q}\lambda_{p+1}(M)
+ \le (1+b/(R+1)^2)\lambda_{p+1}(M),
+\]
+where the last step follows from the bounds on $G_1^{-1},G_2$ and the choice of
+$q$. Subtracting $z^\top Wz\ge c-b\sigma_{\min}^2$ and using
+$c\le R^2\sigma_{\min}^2$ gives $z^\top Bz\le5b\sigma_{\min}^2$.
+Each term in $B$ is positive semidefinite. Taking the supremum over such $z$ gives
+\[
+ \|(I-UU^\top)v_i\|\le\sqrt{5b/\widehat w_i}\,\sigma_{\min}.
+\]
+Now use $\widehat w_i\ge1/(2s)$ and add $\|u_i-\mu_i\|$ to obtain the asserted
+error. Orthogonality and independence give the law of a fresh projection, and
+the triangle inequality gives the separation bound.
+\end{proof}
+
+\section{Pilot clustering in low dimension}
+
+This section treats $p<AX_0n$, where $A,X_0$ are the fixed constants used in the
+high-dimensional branch. Thus $p\le D_0\log(sR)$ for a universal $D_0$.
+
+\begin{lemma}\label{proj:low}
+Conditional on a successful projection in Lemma~\ref{proj:plane}, assume
+$p<AX_0n$ and a sufficiently large universal separation constant.
+A polynomial-time algorithm returns $k$ centers which, with conditional
+probability at least $0.96$, after one permutation and lifting to the original
+space, lie within $0.1\sigma_i$ of their respective means $\mu_i$.
+\end{lemma}
+
+\begin{proof}
+Draw a fresh panel of $m=\lceil C_{D_0}(100sR)^{12}\rceil$ observations,
+where $C_{D_0}$ is a sufficiently large constant depending on the fixed $D_0$.
+With probability at least $0.99$ every group has $m_i\ge m/(2s)$ points, and
+every projected point is within $K\sigma_i\sqrt{\log(sR)}$ of its own mean
+$\nu_i$. This follows from Chernoff and Gaussian norm tails and a union bound
+over the panel, with fixed $K$. Under sufficiently large separation, every
+cross-group distance involving group $i$ exceeds twice its diameter. Hence all
+edges within each true group appear before its first outgoing edge in
+single linkage, and the dendrogram contains every true group as a node.
+
+For each node $S$ enumerate $x,y\in S$ with $r=\|x-y\|>0$. Reject $S$ if at
+least a fraction $1/(3s)$ of its points lie in the closed ball $B(x,r)$, at
+least the same fraction lie outside $B(x,2r)$, and the annulus
+$B(x,2r)\setminus B(x,r)$ contains no point of $S$. By laminarity, any node
+meeting distinct groups is a union of whole groups. Choose any point $x$ in
+one constituent group and let $r$ be the maximum distance from $x$ within
+that group. Each group contains at least two distinct points almost surely on
+the count event. The entire chosen group is in the inner ball, all other groups
+are outside the outer ball, and each side has at least $m/(2s)$ points. Thus
+every mixed node is rejected.
+
+To show that true nodes pass, fix a spherical Gaussian
+$H=N(\nu,\sigma^2I_p)$, any $x\in\mathbb R^p$ and $r>0$. Denote by
+$a_1,a_2,a_3$ the masses of the inner ball, the exterior of the outer ball, and
+the annulus. We claim that $a_3\ge a_1a_2/4$. If $r\ge\sigma/2$, take the
+function equal to zero in the inner ball, one outside the outer ball, and
+linear in the distance to $x$ in the annulus. Its variance is at least
+$a_1a_2$ by the independent-copy formula and at most $\sigma^2 a_3/r^2$ by
+the Gaussian Poincar\'e inequality. If $r<\sigma/2$, substitute $x+2u$ for
+the point of integration in the outer ball and pair the density terms with
+arguments $u$ and $-u$. Relative to integration over the inner ball, the
+Jacobian contributes $2^p$, the radial factor changes by
+$\exp(-3\|u\|^2/(2\sigma^2))\ge e^{-3/8}$, and the factor from the paired
+linear terms is a hyperbolic cosine with doubled argument. Hence
+$a_1+a_3\ge 2^p e^{-3/8}a_1$, proving the claim also in this case.
+
+Given the planted labels, each group is an independent Gaussian sample.
+Euclidean balls have VC dimension $p+1$. By uniform convergence for classes
+of finite VC dimension~\cite{VC}, for $C_{D_0}$ sufficiently large their empirical mass differs from the population mass by at most
+$\eta=1/(1000s^2)$ simultaneously for all balls in all groups, except with
+probability $0.01$ on the count event. For instance the failure probability
+in group $i$ is at most $8(2\mathrm e m_i)^{p+2}\exp(-m_i\eta^2/32)$.
+If both empirical fractions in the rejection test reach the threshold,
+$a_1,a_2\ge1/(4s)$. The annulus then has mass at least
+$1/(64s^2)>2\eta$ and must contain a sample point. Thus every true node passes.
+The inclusion-maximal passing nodes are precisely the planted groups.
+The dendrogram and the node tests require polynomially many distance comparisons.
+
+Use the projected sample mean $\bar Y_i$ of each selected group as its center.
+Analyze this statistic first with the planted labels, then intersect with the
+clustering event. Given the projection and labels,
+$\|\bar Y_i-\nu_i\|$ has law $\sigma_i\chi_p/\sqrt{m_i}$. With the specified
+panel size, except with probability at most $0.01$ on the count event, every
+group has $\|\bar Y_i-\nu_i\|\le0.09\sigma_i$. The lift $o+U\bar Y_i$ is within
+$0.1\sigma_i$ of $\mu_i$. These centers can be passed to the common EM refinement.
+\end{proof}
+
+
+\section{Scale search and screening in the projected space}\label{band:section}
+
+Work in the coordinates of Lemma~\ref{proj:plane}. Set
+\[
+ x=\frac{p}{An},\qquad e=x^{-1/2}.
+\]
+Assume $p\ge AX_0n$, where $A,X_0$ are fixed absolute constants. The choice of band width $e$ gives $pe^2=An$. Gaussian tail bounds at relative deviation of order $e$ will therefore have an adjustable exponential rate in $n$.
+
+\subsection{Independent signal and screening coordinates}
+
+Draw a single independent Haar orthogonal transformation and use it throughout all phases. Set $r=\lfloor p/4\rfloor$ and pair the first $2r$ real coordinates after rotation to form a signal block in $\mathbb C^r$. Denote this coordinate map by $S_{\rm sig}$ and the map onto the remaining $m=p-2r$ real screening coordinates by $T$. For each fixed unit vector, its random rotation has the law of a standard Gaussian vector divided by its norm. Applying chi-square concentration~\cite[Lemma~1]{LM} to the squared norm of its first $2r$ coordinates before normalization and to its total squared norm, then taking a union bound over pairs, gives
+\begin{equation}\label{band:rotation}
+ \norm{S_{\rm sig}(\nu_i-\nu_j)}\ge \tfrac13\norm{\nu_i-\nu_j}
+ \qquad(i\ne j)
+\end{equation}
+with probability at least $1-Ck^2\exp(-cp)$ for absolute $c,C>0$. Fix a rotation satisfying this event, conditional on the independent projection batch. For a fresh projected observation $Y$ of label $i$, the two blocks $S_{\rm sig}Y$ and $TY$ are independent. The real and imaginary parts of each signal noise coordinate are independent $N(0,\sigma_i^2)$ variables, independently across coordinates.
+
+\subsection{A data-dependent scale grid}
+
+Draw $\lceil Ck\rceil$ independent pairs of fresh observations and let $\ell$ be the smallest projected distance within a pair. There are absolute constants $C_1,C_2$ such that with probability at least $0.99$,
+\begin{equation}\label{band:bracket}
+ \frac{\sigma_{\min}}{C_1 k}\le \ell\le C_2\sigma_{\max}\sqrt p .
+\end{equation}
+For the lower bound, condition on the labels of any pair. Its difference in one fixed real coordinate has a Gaussian density bounded by $1/(2\sqrt\pi\,\sigma_{\min})$. A union bound over the pairs proves the claim for sufficiently large $C_1$. For the upper bound, a pair has equal labels with probability $\sum_i\pi_i^2\ge 1/k$. Conditional on equal labels, its distance is at most $C_2\sigma_{\max}\sqrt p$ with absolute constant probability. Independence of the pairs gives the upper bound for sufficiently large $C$. Choose $C_1$ after $C$.
+
+Take $C'\ge\max(C_1,C_2)$. By \eqref{band:bracket} and $\sigma_{\max}/\sigma_{\min}\le R$, every true scale belongs to
+\[
+ [b_-,b_+]=\left[\frac{\ell}{C' R\sqrt p},\ C' kR\ell\right].
+\]
+Return the designated default output if $\ell=0$. Starting at $b_-$, increase the nominal scale $b$ by a factor $1+e$ per phase through the first value at least $b_+$. A phase targets the interval $[b,b(1+e)]$. The endpoint ratio $(C')^2 kR^2\sqrt p$ is deterministic, so the number $J$ of phases satisfies $J=O(1+e^{-1}\log(2kR^2\sqrt p))$ independently of the observed distances.
+
+\subsection{Screening rules and variance control}
+
+Let $\mathcal H$ denote the information available at the start of a phase, including the rotation, grid and centers saved in earlier phases. Inductively, every saved center and scale $(c,h)\in\mathbb R^p\times(0,\infty)$ corresponds to a label $i$ for which
+\begin{equation}\label{band:invariant}
+ \norm{c-\nu_i}\le C_f\sigma_i\sqrt n,\qquad
+ |h-\sigma_i|\le C_f e\sigma_i .
+\end{equation}
+Every label whose scale was in an earlier target interval has at least one saved center. At the first phase the collection is empty. The center extraction argument below establishes the induction step on a fresh batch.
+
+At nominal scale $b$, activate the previously saved centers with $h\le b(1-C_a e)$. Discard a fresh observation $Y$ whenever $TY$ lies within $h\sqrt m(1+C_b e)$ of $Tc$ for any active center $(c,h)$. A pair $(Y,Y')$ passes the screen if both endpoints survive and
+\begin{equation}\label{band:pairfilter}
+ \norm{T(Y-Y')}\le \sqrt{2m}\,b(1+C_g e).
+\end{equation}
+Write $H_{\rm old}$ for the number of previously saved centers.
+
+\begin{lemma}\label{band:screening}
+There are absolute constants $C_b,C_a,C_l,C_g,C_u$ such that, for sufficiently large $X_0$, the following statements hold for each fixed history satisfying the induction hypothesis and the scale coverage event.
+\begin{enumerate}
+\item If $\sigma_i<b(1-C_l e)$, an observation of label $i$ survives deletion with probability at most $\exp(-cAn)$. If $\sigma_i\ge b$, it is deleted with probability at most $H_{\rm old}\exp(-cAn)$.
+\item If $\sigma_i\in[b,b(1+e)]$, a pair of labels $(i,i)$ fails the screen with probability at most $(2H_{\rm old}+1)\exp(-cAn)$.
+\item Call an ordered pair of labels $(i,j)$ admissible if
+\begin{equation}\label{band:goodpair}
+ \min(\sigma_i,\sigma_j)\ge b(1-C_l e),\qquad
+ \tau_{ij}^2:=\sigma_i^2+\sigma_j^2\le 2b^2(1+C_u e)^2 .
+\end{equation}
+A pair with inadmissible labels passes the screen with probability at most $\exp(-cAn)$. Every admissible pair satisfies $\tau_{ij}^2\ge v$, where $v:=2b^2(1-C_l e)^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A scale $\sigma_i<b(1-C_l e)$ belongs to an earlier target interval. Take one of its saved centers. Choose $C_b$ sufficiently large relative to $C_f+1$, then $C_a$ sufficiently large relative to $C_b$, and finally $C_l$ sufficiently large relative to $C_a+C_f$. By \eqref{band:invariant}, this center is active for small enough $e$. Its displacement from $T\nu_i$ is at most $C_f\sigma_i\sqrt n$, while $e\sqrt m=\sqrt{Anm/p}\ge\sqrt{An/2}$. Its screening ball thus contains the ball about $T\nu_i$ of radius $\sigma_i\sqrt m(1+c_0 e)$ for an absolute $c_0>0$. The Gaussian norm upper tail bounds the escape probability by $\exp(-cme^2)\le\exp(-c'An)$.
+
+For $\sigma_i\ge b$, every active radius is at most $b\sqrt m(1-c_0 e)$, with an absolute $c_0>0$. A ball of given radius has maximal spherical Gaussian mass when centered at the Gaussian mean, as follows by integrating the intersections of the ball with concentric Gaussian density level sets. The central Gaussian norm lower tail bounds erroneous deletion by any one ball. Sum over the active balls to finish part~1.
+
+For equal target labels, the screening-coordinate difference is $N(0,2\sigma_i^2 I_m)$. Since $\sigma_i\le b(1+e)$, the Gaussian norm upper tail bounds failure of \eqref{band:pairfilter} by $\exp(-cAn)$ for sufficiently large $C_g$. Adding the two endpoint failure probabilities gives part~2. For inadmissible pairs with a scale below the lower edge, part~1 already bounds acceptance. If $\tau_{ij}>\sqrt2\,b(1+C_u e)$, choose $C_u$ sufficiently large relative to $C_g$. The threshold in \eqref{band:pairfilter} is then at most $(1-c_0 e)\tau_{ij}\sqrt m$. The ball comparison and the central lower tail again bound acceptance, uniformly in the mean difference. The lower bound $\tau_{ij}^2\ge v$ follows directly from the two individual lower bounds in \eqref{band:goodpair}. After fixing the band constants, increase $X_0$ so that $e\le X_0^{-1/2}$ satisfies all the preceding inequalities.
+\end{proof}
+
+\subsection{Coupling and mass of accepted labels}
+
+For analysis, couple the algorithm to an ideal process using the same random draws. The ideal process additionally rejects pairs with inadmissible labels. Their histories coincide until the first time an inadmissible pair passes the observable screen. Conditional on a successful past and agreement up to the current batch, each new training pair causes such a discrepancy with probability at most $\exp(-cAn)$. For a test panel sharing endpoints across pairs, condition on the history before drawing the panel and take a union bound over its pairs. The operation count below gives a deterministic upper bound $\exp(C_N n(1+\log A))$ for the total number of training and test pairs, with $C_N$ independent of $A$. Choosing $A$ so that $cA$ sufficiently exceeds $C_N(1+\log A)$ puts the total discrepancy probability within the failure budget. The implemented algorithm uses only the observable screen.
+
+For fixed $\mathcal H$ and ordered labels $(i,j)$, let $a_{ij}$ be the probability of passing the observable screen. The screen uses only $TY$ and $TY'$. Thus an admissible label pair contributes weight $\pi_i\pi_j a_{ij}$ to the ideal masked training expectation. Conditional on acceptance and those labels, the signal difference $S_{\rm sig}(Y-Y')$ still has a circular Gaussian noise law about $S_{\rm sig}(\nu_i-\nu_j)$, with variance $\tau_{ij}^2$ in every real and imaginary coordinate. The training average uses the total number of raw pairs as its denominator.
+
+At each phase draw an independent test panel containing $M_0=\lceil C s(p+\log(100sJ))\rceil$ points. The probability that a fixed ordered pair of distinct panel points passes the screen and has labels with $a_{ij}<1/(1000JM_0^2)$ is at most
+\[
+ \sum_{i,j:\,a_{ij}<1/(1000JM_0^2)}\pi_i\pi_j a_{ij}
+ \le \frac{1}{1000JM_0^2}.
+\]
+A union bound over at most $M_0^2$ pairs per phase and all $J$ phases gives failure probability at most $1/1000$. Consequently, outside the exceptions already counted, every accepted panel pair has an admissible label pair whose contribution to the ideal training expectation has mass at least
+\begin{equation}\label{band:mass}
+ \varrho:=\frac{1}{1000s^2JM_0^2}.
+\end{equation}
+Here we used $\pi_i\ge1/s$ for each $i$. The subsequent tensor construction uses the variance interval in \eqref{band:goodpair} and the mass bound in \eqref{band:mass}.
+
+
+\section{A compressed tensor test within a variance band}\label{ten:sec}
+
+Fix a phase with nominal scale $b$ and condition on the previous phases and a good rotation. Throughout the training analysis, the mask is the ideal one from Section~\ref{band:section}. The coupling there transfers its guarantees to the implemented, observable mask. Each pair uses its $r$ complex signal coordinates after screening on the other $m$ real coordinates. We use the recursive tensor compression of
+Do Ngoc Tuan and Dao Quang Hiep~\cite[Sections~7--8]{TH}. The recursive
+projections are related to the implicit moment tensor approach of Li and
+Liu~\cite[Section~1.2.1]{LL}.
+
+\subsection{Correlated Gaussian views}
+
+For an ordered pair of labels $(i,i')$, let $\Delta\in\mathbb C^r$ denote the signal mean difference and $z$ the signal difference of the two observations. Conditional on the labels and the tag mask, the $2r$ real coordinates of $z-\Delta$ are independent centered Gaussians of variance $\tau^2=\tau_{ii'}^2=\sigma_i^2+\sigma_{i'}^2$. Put
+\[
+ v=2b^2(1-C_l e)^2 .
+\]
+Here $C_l$ and $C_u$ are the constants in the band bounds. Each admissible label pair satisfies $v\le\tau^2\le2b^2(1+C_u e)^2$.
+
+Use the dyadic grid starting at $S_0=B_0 b\sqrt n$ and ending at the first scale at least $32b(\sqrt p+\sqrt n)$. If $S_0$ already meets this condition, the grid consists of $S_0$ alone. For each grid scale $S$, set $u=\Delta/S$. For every independent training pair draw an independent circular complex Gaussian $G$ whose $2r$ real coordinates have variance $v$. Form
+\[
+ W_+=(z+G)/S,\qquad W_-=(z-G)/S .
+\]
+Their marginal means are $u$ and their marginal real-coordinate variances are $\lambda^2=(\tau^2+v)/S^2$. For each admissible label pair, the variance bounds above give the standardized correlation between corresponding real coordinates as
+\[
+ \rho=\frac{\tau^2-v}{\tau^2+v},\qquad
+ 0\le\rho\le C_\rho e\le x^{-1/4},
+\]
+where the last inequality follows by choosing $X_0$ sufficiently large. Distinct coordinate pairs are independent. Call $S$ a matched scale for the label pair if $1\le\|u\|\le2$. At every scale $\lambda^2\le C/(B_0^2 n)$ for an absolute $C$.
+
+Let $Z$ have independent standard normal real and imaginary coordinates. Use the Hermitian inner product conjugate-linear in its first argument. For every order-$j$ tensor $T$,
+\begin{equation}
+ \mathbb E\big|\langle T,Z^{\otimes j}\rangle\big|^2
+ =2^j j!\,\|\operatorname{Sym}T\|^2 .
+ \label{ten:circle}
+\end{equation}
+Indeed, for one complex coordinate $Z_a$, the moment $\mathbb E[Z_a^h\overline{Z_a}^{\,q}]$ vanishes when $h\ne q$ by rotation invariance. When $h=q$ it equals $2^h h!$. Grouping the entries of the symmetrized tensor by their coordinate multiplicities proves~\eqref{ten:circle}. This calculation also gives orthogonality of homogeneous holomorphic polynomials of distinct degrees. All positive-order holomorphic moments vanish, so $\mathbb E W_\pm^{\otimes j}=u^{\otimes j}$.
+
+For a unit tensor $T$, expand $\langle T,(u+\lambda Z)^{\otimes j}\rangle$ by degree $h$ in the noise. The coefficient tensor at degree $h$ has norm at most $\binom jh\lambda^h\|u\|^{j-h}$. If $u\ne0$, orthogonality and~\eqref{ten:circle} give
+\begin{align}
+ \mathbb E|\langle T,(u+\lambda Z)^{\otimes j}\rangle|^2
+ &\le\sum_{h=0}^j\binom jh^2 2^h h!\,\lambda^{2h}\|u\|^{2j-2h}
+ \notag\\
+ &\le\|u\|^{2j}\exp\!\left(\frac{2j^2\lambda^2}{\|u\|^2}\right).
+ \label{ten:moment}
+\end{align}
+For a matched pair and $1\le j\le n$, the right-hand side is at most $5^j$ when $B_0$ is sufficiently large.
+
+\subsection{The clipped cross moment and its rank bound}
+
+Start with $H_0=\mathbb C$. At level $j$ choose a subspace $H_j$ of $H_{j-1}\otimes\mathbb C^r$, using fresh independent training pairs after fixing the previous levels. If the columns of $U_j$ are an orthonormal basis of $H_j$ in the current coordinates, define
+\[
+ \Phi_0(w)=1,\qquad
+ \Phi_j(w)=U_j^*\big(\Phi_{j-1}(w)\otimes w\big),\qquad
+ P_j(w)=\Phi_{j-1}(w)\otimes w .
+\]
+Then $P_j(w)$ gives the coordinates of the orthogonal projection of $w^{\otimes j}$ onto $H_{j-1}\otimes\mathbb C^r$, and $\Phi_j(w)$ gives its coordinates in $H_j$.
+
+Let $J$ be the number of phases, $M_0$ the number of observations in each fresh panel, and $\varrho=(1000s^2JM_0^2)^{-1}$ the minimum training mass that must be captured. Choose
+\begin{align*}
+ L&=\left\lceil C_Ln/\log x\right\rceil,&
+ M&=2k^2\binom{2r+L}{L}+2,\\
+ a_0&=\frac{200^{-n/2}}{4\sqrt n},&
+ \theta&=\frac{\varrho\,200^{-n}}{24n},&
+ H&=\frac{5^n\sqrt{Mr}}{a_0}.
+\end{align*}
+Here $M$ caps each retained dimension and $H$ is the clipping radius. Write $F(y)=y\min(1,H/\|y\|)$, setting $F(0)=0$. For $P=P_j(W_+)$ and $Q=P_j(W_-)$, a pair passing the mask contributes the Hermitian matrix
+\[
+ Y=\tfrac12\big(F(P)F(Q)^*+F(Q)F(P)^*\big).
+\]
+A rejected pair contributes zero. Divide the sum by the number of raw pairs.
+
+For a matched label pair, $P$ has at most $Mr$ coordinates. By~\eqref{ten:moment}, its second moment along each unit direction is at most $5^j$, whence $\mathbb E\|P\|^2\le Mr5^j$. Radial clipping scales down $P$ only on $\|P\|>H$. Applying Cauchy--Schwarz along each unit direction, followed by Markov's inequality, yields
+\begin{equation}
+ \|\mathbb E P-\mathbb E F(P)\|
+ \le 5^{j/2}\Pr(\|P\|>H)^{1/2}
+ \le 5^j\sqrt{Mr}/H\le a_0 .
+ \label{ten:bias}
+\end{equation}
+
+Let $K=\mathbb E Y$ under the ideal mask. For an admissible label pair, expand $F(P)$ in the $2r$ standardized real Gaussian coordinates as $\sum_{\alpha\in\mathbb N^{2r}}c_\alpha h_\alpha$, where $h_\alpha$ are orthonormal multivariate Hermite polynomials and the coefficients are complex vectors. The two views apply the same feature map to identically distributed marginals. Mehler's identity~\cite[(18.18.28)]{DLMF} gives
+\begin{equation}
+ \mathbb E[F(P)F(Q)^*\mid i,i',\text{mask passes}]
+   =\sum_\alpha\rho^{|\alpha|}c_\alpha c_\alpha^* .
+ \label{ten:mehler}
+\end{equation}
+Indeed, for a standardized correlated pair $(X,Y')$ the joint Hermite generating function is
+$\mathbb E[\exp(tX-t^2/2)\exp(qY'-q^2/2)]=\exp(\rho tq)$. Comparing coefficients, taking products over the independent coordinates, and passing to square-integrable limits proves~\eqref{ten:mehler}.
+
+Each contribution is positive semidefinite. If $\omega$ denotes the unconditional mass of a given label pair passing the mask, then $K\succeq\omega c_0c_0^*$ for its constant coefficient $c_0=\mathbb E F(P)$ conditional on that pair. Split~\eqref{ten:mehler} at total degree $L$ and sum over pairs with their respective masses. The terms of degree at most $L$ have total rank at most $k^2\binom{2r+L}{L}<M/2$. The higher-degree part $K_{>L}$ is positive semidefinite and satisfies
+\begin{equation}
+ \operatorname{tr}(K_{>L})\le x^{-(L+1)/4}H^2\le M\theta/100 .
+ \label{ten:trace}
+\end{equation}
+For the first bound, the masses sum to at most one and, for each pair, Parseval gives $\sum_\alpha\|c_\alpha\|^2\le H^2$. For the second, $H^2/M=r5^{2n}/a_0^2$ and $\log(r/\varrho)=O(n)$. The latter estimate has an absolute implied constant because $p=O(k)$ and $J,M_0$ are bounded by fixed polynomials in $s,R,p$. Hence $C_L$ can be fixed independently of $A$. By the min--max principle, the number of eigenvalues of $K$ strictly above $\theta/2$ is at most the low-degree rank plus $2\operatorname{tr}(K_{>L})/\theta$, and is therefore less than $M$. The trace bound holds uniformly over the mean locations.
+
+\subsection{Finite-sample truncation and capture across levels}
+
+Let $\delta_*$ be the failure allowance for one training level. Since $\|Y\|_{\mathrm F}\le H^2$, the empirical mean $\widehat K$ of $N$ independent pairs satisfies $\mathbb E\|\widehat K-K\|_{\mathrm F}^2\le H^4/N$. Thus $N\ge16H^4/(\delta_*\theta^2)$ ensures $\|\widehat K-K\|_{\mathrm{op}}\le\theta/4$ except with probability $\delta_*$.
+We use a Hermitian version of capped Jacobi diagonalization~\cite[Section~5.2]{TH}. In dimension $h\le Mr$, if $h\ge2$, choose a largest off-diagonal entry in modulus, rotate its phase to make it real, and annihilate it by a two-coordinate Jacobi rotation. If the selected entry is zero, stop. Each rotation removes at least a fraction $2/[h(h-1)]$ of the squared off-diagonal Frobenius norm, initially at most $H^4$. After $O(h^2\log(2+H^2/\theta))$ rotations, the off-diagonal Frobenius norm is at most $\theta/4$. Dimensions zero and one require no rotations.
+
+Retain directions whose approximate diagonal entries are strictly greater than $\theta$, and return the prescribed default output if their count exceeds $M$. On the concentration event, the diagonal approximation in the original basis lies within $\theta/2$ of $K$ in operator norm. The eigenvalue count just proved bounds the retained dimension by $M$. On any unit vector in the discarded space the quadratic form of $K$ is at most $3\theta/2$. For a pair of mass $\omega\ge\varrho$, combining this bound with $K\succeq\omega c_0c_0^*$ gives, in the current coordinate space,
+\[
+ \|(I-\Pi_{H_j})c_0\|\le\sqrt{3\theta/(2\varrho)}=a_0 .
+\]
+By~\eqref{ten:bias}, the discarded projection of $\mathbb E P$ has norm at most $2a_0$ at a matched scale.
+
+For any matched pair of mass at least $\varrho$, set $E_j=\|(I-\Pi_{H_j})u^{\otimes j}\|^2$ in the full tensor space, with $E_0=0$. Since $\mathbb E W_+^{\otimes j}=u^{\otimes j}$, the vector $\mathbb E P$ is exactly the projection of $u^{\otimes j}$ in the coordinates of $H_{j-1}\otimes\mathbb C^r$. The errors incurred by first projecting onto this space and then onto $H_j$ are orthogonal. It follows that
+\begin{equation}
+ E_j\le\|u\|^2E_{j-1}+4a_0^2,\qquad
+ E_n\le4a_0^2\sum_{h=0}^{n-1}\|u\|^{2h}
+       \le200^{-n}\|u\|^{2n}.
+ \label{ten:capture}
+\end{equation}
+Each new batch is independent conditional on the preceding levels. A union bound yields simultaneous capture at all levels, scales, and phases.
+
+The recursive arrays have length at most $Mr$ at every level. Section~\ref{sec:cost} bounds the rank and the number of training pairs jointly; the estimate needed below is $\log M\le C_M n(1+\log A)$ with $C_M$ absolute.
+
+\subsection{Testing a fresh pair}
+
+In each phase take a fresh panel of $M_0$ observations. Declare a pair far if it fails the observable mask. For a surviving pair declare it far if either of the following tests fires:
+\begin{equation}
+ \|z\|>4b(\sqrt p+\sqrt{2n}),\qquad
+ \|\Phi_n(z/S)\|^2\ge 4^{-n}/4
+ \quad\text{for some grid scale }S .
+ \label{ten:test}
+\end{equation}
+Otherwise declare it near. At each scale the test uses that scale's trained feature map.
+
+Suppose $i=i'$ and $b\le\sigma_i\le b(1+e)$. Then $\Delta=0$ and $\tau^2=2\sigma_i^2\le 2b^2(1+e)^2$. Given the training data and these labels, acceptance by the observable screen depends only on the screening coordinates. The signal therefore retains its centered Gaussian law after acceptance. Summing~\eqref{ten:circle} over an orthonormal basis of $H_n$ and applying Markov's inequality bounds the conditional probability that the tensor test fires at any fixed grid scale $S$ by
+\[
+ 4Mn!\,(8\tau^2/S^2)^n\le4M(C/B_0^2)^n .
+\]
+The second inequality uses $S\ge B_0 b\sqrt n$ and $n!\le n^n$. Once $A$ is fixed, choose $B_0$ to make the bound at most $\exp(-2n)$. For the same target label, Gaussian norm concentration bounds the probability that the norm test fires by $\exp(-n)$, and Lemma~\ref{band:screening} bounds the probability that the observable screen rejects the pair.
+
+Now let $i\ne i'$ and suppose the mass of the pair under the ideal mask is at least $\varrho$. Both scales are at least $b(1-C_l e)$. Good rotation and the separation hypothesis give $\|\Delta\|\ge2S_0$ after the universal separation constant is chosen relative to $B_0$. If $\|\Delta\|$ exceeds the largest grid scale, it is at least $32b(\sqrt p+\sqrt n)$. Since $\tau^2\le2b^2(1+C_u e)^2$, Gaussian norm concentration and the triangle inequality show that the norm test fires except with probability at most $\exp(-n)$.
+
+In the remaining case choose a matched $S$, set $w=z/S$, and put $D=(I-\Pi_{H_n})u^{\otimes n}$. By~\eqref{ten:capture} and~\eqref{ten:moment}, using the real-coordinate noise variance $\tau^2/S^2$ for $w$,
+\[
+ \mathbb E|\langle D,w^{\otimes n}\rangle|^2
+ \le 200^{-n}\|u\|^{4n}\exp(Cn/B_0^2).
+\]
+Thus $|\langle D,w^{\otimes n}\rangle|\le2^{-n-1}\|u\|^{2n}$ except with probability at most $4(4/200)^n\exp(Cn/B_0^2)$. Also $\operatorname{Re}\langle u,w\rangle$ is a real Gaussian of mean $\|u\|^2$ and variance $\tau^2\|u\|^2/S^2$. With probability at least $1-\exp(-cB_0^2 n)$, it is at least $\|u\|^2/2$. On the intersection, $\langle u^{\otimes n},w^{\otimes n}\rangle=\langle u,w\rangle^n$ gives
+\[
+ \|u\|^n\|\Phi_n(w)\|
+ \ge |\langle\Pi_{H_n}u^{\otimes n},w^{\otimes n}\rangle|
+ \ge 2^{-n-1}\|u\|^{2n}.
+\]
+As $\|u\|\ge1$, the tensor test in~\eqref{ten:test} fires. The band analysis bounds the probability that a surviving panel pair has training mass below $\varrho$. A union bound over at most $JM_0^2$ panel pairs and all grid scales therefore gives the following simultaneous conclusion with the prescribed probability. Every near edge in every phase joins two observations of the same label, and all observations of each current target label form a clique.
+
+
+\section{From pair tests to one center per component}
+\label{sec:centers}
+At each nominal scale $b$, form a graph on its fresh $M_0$ observations and join every pair declared near. Removed observations may be treated as isolated vertices. On the simultaneous event of Section~\ref{ten:sec}, the distinct-label bound gives purity of every edge, and the equal-label bound gives a clique for every label $i$ with $b\le\sigma_i\le b(1+e)$. A label outside this interval may occupy several connected components. Each is pure, and coverage of that label follows in a phase targeting its own scale. The union bounds apply to pairs sharing a vertex.
+
+Set $h_*=p+\lceil\log(100sJ)\rceil$. Save each connected component of size at least $h_*$. For such a component $U$ of projected observations $Y$, save its sample mean $c_U$ and the scale
+\[
+ h_U=\frac{\|Y_*-c_U\|}{\sqrt p},
+\]
+where $Y_*$ is the first member of $U$ in sampling order. Every saved component is pure. Since $M_0\ge C s h_*$ up to an absolute adjustment of $C$, a binomial lower-tail bound for each label shows that its target phase contains at least $h_*$ members with joint failure probability at most $0.01$ over the phases.
+
+\begin{lemma}[Accuracy for adaptively selected groups]\label{lem:adaptive}
+With probability at least $0.98$ over all high-dimensional phase panels, every pure group saved for label $i$ satisfies
+\[
+  \|c_U-\nu_i\|\le C_f\sigma_i\sqrt n,
+  \qquad |h_U/\sigma_i-1|\le C_f e .
+\]
+The constant $C_f$ is independent of $A$, $X_0$ and the means.
+\end{lemma}
+\begin{proof}
+Condition on the projection, rotation, phase schedule and the latent labels of a fresh panel. The positions in a fixed subset of $h$ observations of label $i$ have Gaussian average $N(\nu_i,\sigma_i^2 I_p/h)$. There are at most $\binom{M_0}{h}$ candidate subsets of size $h$. Hence, with joint failure at most $0.01$, every such subset for every $h\ge h_*$, label and phase obeys
+\[
+ \frac{\|c_U-\nu_i\|}{\sigma_i}
+ \le \sqrt{p/h}
+  +\sqrt{\frac{2}{h}\left(\log\binom{M_0}{h}
+                         +\log(100kJM_0)\right)}.
+\]
+The inequality $\log\binom{M_0}{h}\le h\log(\mathrm e M_0/h)$ and $\log(kJM_0)=O(n)$ give the first assertion. Uniformly in the choice of $Y_*$, another Gaussian norm bound gives, simultaneously for every individual point in these panels,
+\[
+ \big|\|Y-\nu_i\|/\sigma_i-\sqrt p\big|\le C\sqrt n
+\]
+except with probability $0.01$. The reverse triangle inequality now gives
+$|h_U/\sigma_i-1|\le C\sqrt{n/p}\le C_f e$, as $e=\sqrt{An/p}$ and $A\ge1$. The uniform bounds apply to the data-dependent subsets and their selected members. The argument can be applied conditionally on each earlier phase history and summed over the predetermined number of panels.
+\end{proof}
+
+The lemma supplies exactly the center and scale accuracy assumed by the next phase's filters. The first phase has no saved centers. Induction therefore gives coverage of every label and purity of every saved group, subject to the failure bounds collected below. To remove duplicates, put an edge between two saved pairs $(c,h)$ and $(c',h')$ if
+\[
+ \|c-c'\|\le C_m (h\vee h')\sqrt n .
+\]
+Choose $C_m>4C_f$ and $X_0$ large enough that $C_f e<1/4$. Then estimates for the same label form a clique. For estimates associated with distinct labels, the triangle inequality and the projected version of~\eqref{eq:separation} exclude an edge after increasing $C_{\rm sep}$. Keep the first representative in each connected component. On the good event exactly $k$ representatives remain.
+
+\section{Generating auxiliary randomness from mixture samples}
+\label{sec:strict-rng}
+
+We implement the independent standard normals used in the construction by
+fair bits and fresh calls to the mixture sample oracle. The scalar approximation is in total
+variation. Hence it applies to comparisons and to adaptive stages of the
+algorithm without any continuity assumption on their subsequent computations.
+
+\begin{lemma}[Simulation in total variation]\label{lem:normaltape}
+Given an upper bound $Q\ge1$ on the number of auxiliary scalar normal draws
+and an error allowance $0<\delta<1/10$, the sample oracle, fair bits, field operations,
+comparisons and square roots suffice to simulate the $Q$ draws at joint total
+variation error at most $\delta$. The simulator has a deterministic operation
+and sample cap polynomial in $d,k,R,Q,1/\delta$, uniformly over all mean
+locations and absolute scales.
+\end{lemma}
+
+\begin{proof}
+Let $D=X_1-X'_1$ be the difference of the first coordinates of two fresh
+independent mixture samples. Conditional on labels $i,j$, it has law
+$N(\mu_{i,1}-\mu_{j,1},\sigma_i^2+\sigma_j^2)$. Its density $f$ satisfies
+\[
+ \|f\|_\infty\le C/\sigma_{\min},\qquad
+ \int_{\mathbb R}|f'(v)|\,dv\le C/\sigma_{\min},
+\]
+by the corresponding bounds for each Gaussian density and convexity. Its law
+is symmetric. A pair has identical labels with probability
+$\sum_i\pi_i^2\ge1/k$. Conditional on any such labels,
+$\Pr(|D|\le 3\sigma_{\max})\ge c$ for a universal $c>0$.
+
+First construct a common scale pilot, independently of every later call.
+For one pilot trial take $m=\lceil C_1 k\rceil$ independent differences and
+let $\ell_0$ be the minimum of their absolute values. For a sufficiently large
+fixed $C_1$, the chance that all exceed $3\sigma_{\max}$ is at most
+$(1-c/k)^m<1/20$. Also the chance that some difference is less than
+$\sigma_{\min}/(C_2 k)$ is at most $2m C/(C_2k)<1/20$ for large fixed $C_2$.
+Thus, with probability at least $9/10$,
+\[
+ \sigma_{\min}/(C_2 k)\le\ell_0\le3\sigma_{\max}.
+\]
+Take the median $\ell$ of an odd number $O(1+\log(1/\delta))$ of independent
+trials. A binomial tail bound gives the same two inequalities with failure
+probability at most $\delta/4$. An implementation may use an odd count of
+order $1/\delta$ instead. Put $T=3 C_2 k R\ell$ and use a fixed default if
+$T=0$. Conditional on a good pilot,
+\[
+ T\ge3\sigma_{\max},\qquad T/\sigma_{\min}\le9 C_2 kR^2,
+ \qquad p_T:=\Pr(|D|\le T)\ge c/k .
+\]
+In the rest of the proof condition on this fixed pilot.
+
+Let $0<\eta\le1/10$ be an internal scalar error. Fix $w=\eta$, and define
+$J=wD/T$ conditional on $|D|\le T$. Its ideal density is
+\[
+ g(y)=\frac{T}{w p_T}f(Ty/w)\mathbf{1}_{[-w,w]}(y).
+\]
+This integrates to one. When $g$ is extended by zero, its total variation as
+a function on the line, including both endpoint jumps, satisfies
+\[
+ \operatorname{Var}(g)
+ \le\frac{T}{w p_T}\left(f(-T)+f(T)+\int_{-T}^{T}|f'(v)|\,dv\right)
+ \le \frac{V_0}{w},\qquad V_0=C_3 k^2 R^2
+\]
+for a universal $C_3$. Draw $J$ by testing fresh differences until one passes
+$|D|\le T$. Cap the attempts at $\lceil C_4 k/\eta\rceil$ and return zero on
+failure. Conditional on the good pilot the failure probability is at most
+$(1-c/k)^{\lceil C_4 k/\eta\rceil}\le\eta$. Consequently the capped draw is
+within $\eta$ in total variation of the ideal $J$.
+
+Use independent fair bits for the signs $\varepsilon_a\in\{-1,1\}$. Set $S_N=N^{-1/2}\sum_{a=1}^N\varepsilon_a$ for $N$ independent signs and let
+$Z$ denote an independent standard normal in the analysis. The Berry--Esseen inequality~\cite{Berry,Esseen} gives
+$\sup_x|F_{S_N}(x)-\Phi(x)|\le C_5/\sqrt N$. Take an independent ideal $J$.
+The densities of $S_N+J$ and $Z+J$ are the respective convolutions with $g$.
+For each translate $u\mapsto g(x-u)$, integration by parts against the
+difference of the two distribution functions bounds the difference of the
+convolution densities, almost everywhere, by
+$C_5\operatorname{Var}(g)/\sqrt N$. To see this, take a right-continuous
+version of the translate and integrate its signed derivative measure against
+the difference of the left limits of the distribution functions. The
+distribution functions have the same uniform bound on their left limits.
+The endpoint convention can change the density only on a null set.
+
+For $H=1/\eta$, integration over $[-H,H]$ thus gives an $L^1$ discrepancy at
+most $2HC_5V_0/(w\sqrt N)$. Both tail masses are $O(H^{-2})$ by the second
+moment bound $\mathbb E(S_N+J)^2,\mathbb E(Z+J)^2\le 2+2w^2$. Also
+\[
+ d_{\rm TV}(Z+J,Z)
+ \le \tfrac12\mathbb E|J|\int_{\mathbb R}|\phi'(z)|\,dz\le C_6w ,
+\]
+where $\phi$ is the standard normal density. With
+$N\ge C_7 V_0^2\eta^{-6}$ the implemented $S_N+J$, including its capped
+jitter draw, is within $C_8\eta$ of $N(0,1)$ for an absolute $C_8$.
+
+Take $\eta=\delta/(4(C_8+1)Q)$. Given the pilot, use disjoint fresh samples for
+the $Q$ outputs, which makes their conditional law a product. On every good
+pilot this law is within $Q C_8\eta$ of the standard normal product. Adding
+the bad-pilot probability gives error at most $\delta$. This argument also
+applies when the algorithm consumes an adaptive prefix of the outputs:
+pre-generate $Q$ entries independently of the observations used by the learner
+and apply data processing to the downstream learner. The simulation samples are private to the generator; the learner receives the resulting real entries and separate undisturbed mixture observations. For the median pilot use an odd trial count, for example one plus the next power of two above its required lower bound. For the other batches, round up to the next power of two by doubling with comparisons. The caps
+bound every random bit, fresh sample call, scalar arithmetic operation,
+and coordinate access by the claimed polynomial.
+\end{proof}
+
+\paragraph{Application to the initialization.}
+Let $Q$ be a fixed polynomial upper bound on the number of scalar Gaussian entries consumed by the reference initializer, including its power sketch, rotation and circular Gaussian perturbations. Section~\ref{sec:cost} derives such a bound from the public parameters alone. Apply Lemma~\ref{lem:normaltape} with $\delta=1/100$ before drawing the ordinary initialization batches. For a fixed target, the auxiliary array is independent of these batches. Appending those batches to both experiments and applying the same initializer changes the probability of any output event by at most $1/100$. This comparison transfers the entire analysis of the masks and eigenspaces, including their data-dependent decisions. It does not require a continuity estimate for any individual comparison. The extra draws made by the simulator are used only to generate the auxiliary array.
+
+
+\section{Initialization in the original space}
+\label{sec:em}
+Both dimension branches give $k$ centers. Lift projected centers back to the fitted affine plane when necessary. With a single matching of centers to true labels and a universal $C_*$, their full-dimensional errors satisfy
+\begin{equation}
+ \|c_i-\mu_i\|\le C_*\sigma_i\sqrt n,\qquad
+ \|c_i-\mu_i\|\le \tfrac1{16}\|\mu_i-\mu_j\| \quad(j\ne i).
+ \label{eq:rough}
+\end{equation}
+The first inequality includes the projection residual $0.01\sigma_{\min}$. The second follows from the first by increasing the universal separation constant. 
+
+Draw a fresh pilot of $N_{\rm init}=\lceil C s(p+\log(100k))\rceil$ original observations. Assign each to its nearest lifted center. For a point from label $i$ to be assigned to $j$, its projection onto the line through $c_i,c_j$ must exceed the midpoint threshold. In standard normal units this threshold is at least
+\[
+ \frac{\|\mu_i-c_j\|^2-\|\mu_i-c_i\|^2}{2\sigma_i\|c_j-c_i\|}
+ \ \ge\ \frac{\|\mu_i-c_j\|-\|\mu_i-c_i\|}{2\sigma_i}
+ \ \ge\ \frac{7\|\mu_i-\mu_j\|}{16\sigma_i}.
+\]
+The last inequality uses~\eqref{eq:rough} for both centers. Conditional on the centers, the probability of any wrong comparison is at most $N_{\rm init}k\exp[-c C_{\rm sep}^2\log(sR)]$. Here $p\le k\le s$ makes the prefactor independent of the ambient dimension. Choose $C_{\rm sep}$ so this probability is at most $0.01$.
+
+Write $m_i$ for the size of an assigned group and $\bar X_i$ for its original sample mean. Let $\Pi_{\rm aff}$ denote orthogonal projection onto the fitted affine plane, including translation by its origin. Define starting parameters by
+\[
+ \pi_i^{(0)}=m_i/N_{\rm init},\qquad
+ \mu_i^{(0)}=\Pi_{\rm aff}(\bar X_i),\qquad
+ v_i^{(0)}=\frac{1}{d(m_i-1)}\sum_{X\text{ in group }i}\|X-\bar X_i\|^2 .
+\]
+Compute the variance in the original $d$ coordinates. Analyze these estimators first with the true labels. Conditional on those labels, the projected group mean has error in the plane distributed as $\sigma_i\chi_p/\sqrt{m_i}$, and the original scatter obeys
+\[
+ \frac{d(m_i-1)v_i^{(0)}}{\sigma_i^2}\sim\chi^2_{d(m_i-1)}.
+\]
+The count lower bound $m_i\ge C'(p+\log(100k))$ holds simultaneously with probability at least $0.99$ by the binomial tail bound. Increasing the pilot constant, binomial and chi-square concentration, together with the projection residual, yield jointly, except on an event of probability at most $0.03$,
+\[
+  \|\mu_i^{(0)}-\mu_i\|\le0.1\sigma_i,\qquad
+  |\pi_i^{(0)}/\pi_i-1|\le\tfrac14,\qquad
+  |v_i^{(0)}/\sigma_i^2-1|\le\tfrac1{4\sqrt d}
+  \quad(i\in[k]).
+\]
+Intersect with the event of correct assignment. This use of a union bound preserves the labeled Gaussian calculation, since it never conditions that calculation on successful clustering.
+
+\paragraph{Comparison with the population initialization conditions.}
+The mean initialization required by the population result~\cite[Theorem~1, (3)]{KC} is
+\[
+ \frac{\|\mu_i^{(0)}-\mu_i\|}{\sigma_i}
+ \le \frac1{16}\min_{j\ne i}
+         \frac{\|\mu_i-\mu_j\|}{\sigma_i\vee\sigma_j}.
+\]
+It follows from the preceding $0.1$ bound and~\eqref{eq:separation}. The weight and variance estimates provide condition (4) of that theorem. For condition (2), put $\rho_\pi=\max_i\pi_i/\min_i\pi_i$ and $\rho_\sigma=\sigma_{\max}/\sigma_{\min}$. Since $k\le s$, $\rho_\pi\le s$, and $\rho_\sigma\le R$, we have $\log(k\rho_\pi\rho_\sigma)\le2\log(sR)$. Thus the universal constant in~\eqref{eq:separation} supplies the required separation.
+
+\section{Local refinement using arithmetic and square roots}\label{sec:strict-em}
+
+For a Gaussian mixture, the E-step of exact EM~\cite{DLR} uses an exponential. This section gives a bounded arithmetic approximation for which a fresh-sample EM step retains its contraction. The approximation must control weighted first and second moments even when a distant component has an arbitrarily large mean.
+
+Write $(\pi_i,\mu_i,\sigma_i)$ for the true parameters, indexed for analysis by the permutation identified by the initializer. For estimates $(a_i,m_i,h_i)$, where $h_i$ is the estimated standard deviation, define
+\[
+ D=\max_i\max\left\{
+ \frac{|a_i-\pi_i|}{\pi_i},\,
+ \frac{\|m_i-\mu_i\|}{\sigma_i},\,
+ \sqrt d\,\frac{|h_i^2-\sigma_i^2|}{\sigma_i^2}
+ \right\}.
+\]
+The final pilot in Section~\ref{sec:em} gives $D_0\le 1/4$ after increasing its absolute sample-size constant.
+
+\paragraph{Population contraction.}
+For any fixed valid input with $D\le1/2$, let $D_{\rm pop}^+$ denote the error of the population EM update, which uses expectations of the exact responsibilities under the true mixture. Proposition~\ref{prop:pop} proves $D_{\rm pop}^+\le\gamma D$ with $\gamma=1/4$ under~\eqref{eq:separation}. We use the error metric of Kwon and Caramanis~\cite[(9)]{KC} for all three updated parameters.
+
+\paragraph{A perturbation estimate for the centered M-step.}
+For a component write $z=(X-m_i)/h_i$. The three sufficient statistics are the averages $A,B,C$ of $w_i,w_i z,w_i\|z\|^2$, using either population expectations or a batch. The corresponding weight, mean and variance are
+\begin{equation}\label{strict-em:centered}
+ A,\qquad m_i+h_i B/A,\qquad
+ (h_i^2/d)\big(C/A-\|B/A\|^2\big).
+\end{equation}
+The variance identity follows by expanding the squared distance about the updated mean. Suppose the input and this reference output both have error at most $1/2$. For another triple $A',B',C'$ with moment errors at most $\xi\le1/(40s)$, the changes in each normalized output coordinate in $D$ are at most $200s\sqrt d\,\xi$.
+
+Indeed, $A\ge1/(2s)$ gives $A'\ge1/(4s)$. The input and reference means lie within $\sigma_i/2$ of the true mean, and both variances lie between $\sigma_i^2/2$ and $3\sigma_i^2/2$. Equation~\eqref{strict-em:centered} gives $\|B/A\|\le\sqrt2$ and $C/A\le3d+2$. Since $B'/A'-B/A=((B'-B)-(A'-A)B/A)/A'$, the change in the mean ratio has norm at most $4s(1+\sqrt2)\xi\le10s\xi$. The same identity bounds the change of the second-moment ratio by $4s(3d+3)\xi\le24sd\xi$. The difference of squared mean-ratio norms is at most $(2\sqrt2+10s\xi)10s\xi\le31s\xi$. The relative weight error increases by at most $s\xi$, the normalized mean by at most $\sqrt{3/2}\,10s\xi$, and the normalized variance by at most $(3/(2\sqrt d))(24sd+31s)\xi$. Each is at most the claimed bound.
+
+\paragraph{A fresh-batch estimate.}
+Fix a rational $q$ with $\gamma<q<1$. Choose
+\[
+ \alpha=\frac1{8td},\qquad
+ \beta=\frac{(1-q)\alpha}{4},\qquad
+ \tau=\frac{\beta}{200s(d+1)},\qquad \eta=\tau .
+\]
+Use $T=C_T(1+\lceil\log_2(1/\alpha)\rceil)$ iterations, where the fixed positive integer $C_T$ satisfies $q^{C_T}\le1/2$. Define a public batch size by
+\[
+ L_0=4+4s+4dR,\qquad V=2L_0^2+32d(d+2),\qquad
+ N=\left\lceil300kTV/\tau^2\right\rceil .
+\]
+It can be rounded up to the next power of two. We prove that, except on events of total probability at most $0.01$, at every iteration starting in the basin the exact update on the fresh batch satisfies
+\begin{equation}\label{strict-em:one-step}
+ D_{\rm ex}^{+}\le\gamma D+\beta .
+\end{equation}
+
+Condition on any fixed history in the basin. For a fresh observation with planted label $J$, let $G=(X-\mu_J)/\sigma_J$, $z_i=(X-m_i)/h_i$ and $u_i=\|z_i\|^2/2$. Conditional on $J$, $G$ is standard Gaussian. The bounds $a_J\ge1/(2s)$, $a_i\le1$, $h_J/h_i\le\sqrt3 R$ and $u_J\le(\|G\|+1/2)^2\le2\|G\|^2+1/2$ follow from the basin. Comparing the $i$th unnormalized Gaussian score to the planted score in its denominator gives
+\[
+ w_i\le\min\{1,\exp(H_0-u_i)\},\qquad H_0=\log(2s)+d\log(2R)+u_J.
+\]
+If $u_i\le H_0$, then $w_i u_i\le H_0$. If $u_i=H_0+v$ with $v>0$, then $w_i u_i\le(H_0+v)e^{-v}\le H_0+1$. Consequently $w_i$, $w_i z_i$ and $w_i\|z_i\|^2$ each have absolute value or norm at most $3+2H_0\le L_0+4\|G\|^2$. Using $\mathbb E\|G\|^4=d(d+2)$ gives second moments at most $V$, uniformly over components and locations.
+
+For any of these scalar or vector statistics $Y$, independence and centering give $\mathbb E\|\overline Y-\mathbb EY\|^2\le V/N$. Markov's inequality and a union bound over the $3k$ statistics bound the probability of any moment error above $\tau$ by $3kV/(N\tau^2)\le0.01/T$. The population output has error at most $\gamma D\le1/2$, so \eqref{strict-em:centered} and its perturbation estimate apply with $\xi=\tau$. The normalized error between the exact batch output and the population output is at most $200s\sqrt d\,\tau\le\beta$, proving~\eqref{strict-em:one-step}. Summing the conditional failure probabilities through the first exit from the basin gives the stated total.
+
+\paragraph{Approximating the scores.}
+At a given iteration put $h_*=\min_i h_i$. For each fresh observation $X$, the normalized responsibilities of the exact update from the current input are $w_i=q_i/Z$, where
+\[
+ z_i=(X-m_i)/h_i,\qquad u_i=\|z_i\|^2/2,\qquad
+ q_i=a_i(h_*/h_i)^d\exp(-u_i),\qquad Z=\sum_i q_i.
+\]
+Take the deterministic integer $W^2=1000dNT$. With probability at least $0.999$, all $NT$ observations are within $W$ true standard deviations in Euclidean norm of their own planted mean. This follows from the squared Gaussian norm's expectation $d$ and a union bound. We intersect this event with the one-step success events without conditioning the statistical estimates on it. On this event, whenever $D\le1/2$, the planted component has $a_i\ge1/(2s)$, $h_i/h_*\le 2R$ and $u_i\le(W+1)^2$. Thus for each observation
+\begin{equation}\label{strict-em:den}
+ Z\ge (2s)^{-1}(2R)^{-d}\exp(-(W+1)^2)\ge 2^{-P},
+ \qquad P=16(W^2+2+dR+s).
+\end{equation}
+This deliberately coarse integer bound has polynomial magnitude in the public inputs.
+
+Put $\delta=\eta 2^{-2P}/(16k)$. Choose the least integer $H\ge4$ such that $100\,2^{-H}\le\delta$, by successive halving, and set $M=2^H$. Define the positive rational approximation
+\[
+ r_H(u)=(1+u/M)^{-M},\qquad
+ \widetilde q_i=a_i(h_*/h_i)^d r_H(u_i).
+\]
+Compute $r_H(u)$ using one reciprocal and $H$ successive squarings. We claim
+\[
+ \sup_{u\ge0}(1+2u)|r_H(u)-\exp(-u)|\le 100/M .
+\]
+To verify this bound put $x=u/M$, $a=(1+x)^{-1}$ and $b=e^{-x}$. The inequalities $e^x\ge1+x$ and $e^{-x}\ge1-x$ give $0\le a-b\le x^2a$. Factoring the difference of powers now gives $0\le a^M-b^M\le M(a-b)a^{M-1}\le (u^2/M)a^M$. Since $M$ is divisible by four, Bernoulli's inequality gives $(1+x)^{M/4}\ge1+u/4$. Finally $(1+2u)u^2\le100(1+u/4)^4$ for $u\ge0$, by expanding the right side and comparing coefficients. Multiplication yields the claimed uniform bound. In particular
+\[
+ (1+\|z_i\|^2)|q_i-\widetilde q_i|\le\delta .
+\]
+Let $\widetilde Z=\sum_i\widetilde q_i$ and normalize these nonnegative scores to $\widetilde w_i=\widetilde q_i/\widetilde Z$. On the event above, $|Z-\widetilde Z|\le k\delta$ and $\widetilde Z\ge Z/2$. Also $(1+2u_i)q_i\le2$ for every $i$. Subtract the two normalized scores to obtain
+\begin{equation}\label{strict-em:weighted}
+ (1+\|z_i\|^2)|w_i-\widetilde w_i|
+ \le 2\delta/Z+4k\delta/Z^2\le\eta .
+\end{equation}
+The second term controls the effect of the normalization on a component with an arbitrarily distant center.
+
+\paragraph{The arithmetic update.}
+Use the approximate responsibilities $\widetilde w_i$ in the three batch averages of~\eqref{strict-em:centered}. Equation~\eqref{strict-em:weighted} implies errors at most $\eta$ in each sufficient statistic, since $1$, $\|z_i\|$ and $\|z_i\|^2$ are all bounded by $1+\|z_i\|^2$. At an input in the basin, a successful exact batch step has $D_{\rm ex}^+\le\gamma/2+\beta\le1/2$. The perturbation estimate therefore applies with $\xi=\eta$ and the exact batch update as reference. Each normalized coordinate changes by at most $200s\sqrt d\,\eta$. The computed weights sum to one exactly because the responsibilities do so for each observation.
+
+Combining this perturbation bound with \eqref{strict-em:one-step} gives
+\[
+ D^+\le qD+(1-q)\alpha/2.
+\]
+Starting at $D_0\le1/4$, the iterates remain in the basin, where their variances are strictly positive. Iteration gives $D_T\le q^T/4+\alpha/2\le\alpha$. Thus the relative weight and normalized mean errors are at most $1/t$, and the relative standard-deviation error is bounded by $\alpha/\sqrt d\le1/(td)$ using $|\sqrt y-1|\le|y-1|$ for $y\ge0$. All new failure allowances in the refinement total less than $0.02$.
+
+All numeric schedules use rational constants and integer loops. Computing $2^{-2P}$ takes at most $2P$ halvings, and $H=O(P+\log(k/\eta))$. Each rational score evaluation therefore uses polynomially many arithmetic operations on every history. If a denominator vanishes, an estimated variance is nonpositive, or an input to the update is invalid, the program returns its designated valid default mixture. Actual distances, empirical variances, and the magnitudes of the centers do not determine any loop bound.
+
+
+\section{Uniform constants, success probability and operation count}
+\label{sec:cost}
+The choice of constants must accommodate two different kinds of union bound. Testing uses polynomially many panel pairs, while training uses many more raw pairs. The exponentially small probability of an erroneous scale mask must cover the latter count. We give the order of the choices explicitly.
+
+\paragraph{Ranks and training sizes.}
+Fix the absolute constants in Gaussian concentration, panel sizes and the band filters; then fix $C_0$ large enough to cover the logarithms of $JM_0^2$ and the number of tested dyadic scales in panel tail bounds. These counts have polynomial majorants in $sR$ independent of $A\ge1$, since $p\le k$ and $1/e\le\sqrt p$. Choose $X_0$ large enough for all band slack and $C_\rho x^{-1/2}\le x^{-1/4}$, and choose $C_L$ large enough for the Hermite tail estimate. These choices are independent of $A$.
+
+For $L=\lceil C_Ln/\log x\rceil$, the tensor rank cap $M$ satisfies
+\begin{equation}
+ \log M\le C_M n(1+\log A),\qquad x\ge X_0 .
+ \label{eq:rankcost}
+\end{equation}
+Indeed, $2r\le p=Anx$ and $\binom{2r+L}{L}\le [\mathrm e(1+2r/L)]^L$. When $C_L n/\log x\ge1$, inserting $L\asymp n/\log x$ bounds its logarithm by a constant times
+$(n/\log x)\log[\mathrm e(1+C A x\log x)]$. This gives~\eqref{eq:rankcost}. When $C_L n/\log x<1$, $L=1$ and $\log p\le\log k=O(n)$ also suffices.
+
+Allocate the sum of the covariance-estimation failure probabilities over every batch and level to be at most $0.01$. Their number has a fixed polynomial bound in $sR$. Since $\log(1/\varrho)=O(n)$, the clipping radius, the inverse threshold and the batch sizes in the tensor construction are each at most $\exp[C n(1+\log A)]$. The operations on the compact arrays, the number of phase masks, and the prescribed Jacobi iteration counts have bounds of the same form. In particular the total number of raw pairs to which the analysis-only variance exclusion is applied, counting every panel pair as well, is at most
+\[
+             \exp[C_N n(1+\log A)]
+\]
+for an absolute $C_N$ independent of $A,B_0,C_{\rm sep}$. This is a count within the reduced-space initialization. Costs of accessing the original $d$ coordinates do not multiply the number of opportunities for a bad pair to pass.
+
+\paragraph{Choice of the remaining constants.}
+Choose $A$ so large that the factor $\exp(-cAn)$ in the mask error dominates the preceding count, including all fixed polynomial prefactors. For example, choose $cA>10 C_N(1+\log A)$ after enlarging $C_N$ to absorb these factors. The exceptional coupling probability over the whole search is then at most $0.01$. Fix $B_0$ large enough that $M(C/B_0^2)^n\le\exp(-2n)$ uniformly, using~\eqref{eq:rankcost}. Increasing $B_0$ only reduces the number of dyadic scales. The low-dimensional cutoff $p<AX_0 n$ now has a fixed multiplier. Finally take $C_{\rm sep}$ large enough for that branch, signal separation in the other branch, merging, pilot classification and the local EM theorem. None of these choices depends on the five input parameters.
+
+\paragraph{Worst-case caps and failure accounting.}
+Compute $\lceil\log_2(sR)\rceil$ by doubling. In the tensor branch compute $h_x=\lfloor\log_2 x\rfloor\ge1$ the same way and take $L$ to be the least positive integer with $Lh_x\ge C_L n$; increasing the fixed $C_L$ absorbs the base change. The binomial rank bound is computed by its product recurrence. Geometric grids have predetermined length bounds because their endpoint ratios depend only on the input bounds. Other logarithms in batch budgets can be replaced by upper bounds from doubling, and integer batch sizes can be rounded up to the next power of two, with the odd median-pilot count set as in Section~\ref{sec:strict-rng}. The reference rotation uses Gram--Schmidt; the implemented program supplies the entries using Section~\ref{sec:strict-rng}. All fixed slack factors can be enlarged to integers, and fixed small tolerances can be decreased to positive dyadic rationals. Powers with integer exponents, including half-integer exponents handled by square roots, have arithmetic implementations. No input-dependent real constant is placed in the code. Rank checks, matrix reductions, storage of panels and writing the $k$ outputs all have deterministic polynomial caps. A failed size or rank check, a zero denominator or variance, or a wrong count of final groups triggers a fixed valid output, for example $k$ equally weighted copies of $N(0,I_d)$.
+
+Allocate $0.04$ to the reference affine fit, $0.13$ to its coarse centers conditional on that fit, $0.01$ to the transfer of their success event in Lemma~\ref{lem:normaltape}, $0.06$ to the final pilot and $0.03$ to refinement. In the large-$p$ branch the coarse-center allowance covers the rotation and scale bracket, mask coupling, rare panel pairs, training accuracy, pair-test errors, binomial counts, and the simultaneous mean and radius bounds for saved groups. Each of these families can be given error at most $0.01$ (or $0.02$ for a combined pair of events) by the indicated absolute constants. The low-dimensional branch uses its own smaller collection of concentration events. Summation conditional on preceding good histories suffices even though the saved centers are adaptive. Total failure is below $1/3$.
+
+With $A$ fixed, $\exp[C n(1+\log A)]$ is a fixed polynomial in $sR$. Adding the costs of the projection, the low-dimensional branch, the pilot in $d$ dimensions, the simulation of $Q$ auxiliary normals, and the strict arithmetic updates of Section~\ref{sec:strict-em} gives one polynomial majorant in $d,k,s,R,t$. Since $sR\le (s+R)^2$, a bound of the form in Theorem~\ref{thm:main} follows for every execution. This completes the proof.\hfill$\square$
+
+\appendix
+\section{Population EM contraction from Gaussian affinity}\label{app:population}
+
+Kwon and Caramanis proved local population convergence for spherical mixtures with unequal weights and variances~\cite[Theorem~1 and Appendix~E]{KC}. We give an independent proof of the one-step bound needed in Section~\ref{sec:strict-em}.
+
+\begin{proposition}\label{prop:pop}
+Under~\eqref{eq:separation} with a sufficiently large universal $C_{\rm sep}$, every valid input with $D\le1/2$ has population update $D_{\rm pop}^+\le D/4$.
+\end{proposition}
+\begin{proof}
+Write $g_i^*$ for the true Gaussian density and $p=\sum_i\pi_i g_i^*$ for the density of the true mixture $P$. Use $v_i$ for a candidate variance and $a_i,m_i$ for the candidate weight and mean. Here $t\in[0,1]$ denotes the interpolation parameter.
+
+\paragraph{A change of measure uniform in dimension.}
+Interpolate the weights, means and \emph{variances} linearly from the truth at $t=0$ to the candidate at $t=1$. At time $t$ write $h_i=\sqrt{v_i(t)}$, $g_i=N(m_i(t),h_i^2I)$, $q=\sum_i a_i(t)g_i$, and $Q(dx)=q(x)\,dx$. All interpolates are in the basin. For one matched component set $e=h_i^2/\sigma_i^2-1$ and $b=(m_i(t)-\mu_i)/\sigma_i$, so $|e|\le1/(2\sqrt d)$ and $\|b\|\le1/2$. With $r=1/3$, a Gaussian integral gives
+
+\[
+\int (g_i^*/g_i)^{1+r}g_i
+=\left[\frac{(1+e)^{1+r}}{1+(1+r)e}\right]^{d/2}
+\exp\left(\frac{r(1+r)\|b\|^2}{2[1+(1+r)e]}\right).
+\]
+
+To check the identity, change variables to $y=(x-\mu_i)/\sigma_i$. The exponent in the integral is $-(1+r)\|y\|^2/2+r\|y-b\|^2/[2(1+e)]$ and its quadratic coefficient in absolute value is $[1+(1+r)e]/[2(1+e)]$. Completing the square gives the display. The denominator $1+(1+r)e$ is at least $1/3$. The log of the bracket, $(1+r)\log(1+e)-\log(1+(1+r)e)$, and its first derivative vanish at zero. Its second derivative is absolutely bounded on $[-1/2,1/2]$. Since $de^2\le1/4$, the display is bounded by a universal constant.
+
+With $w_i=a_i(t)g_i/q$, the density ratio $p/q$ equals $\sum_i w_i(\pi_i/a_i(t))(g_i^*/g_i)$. Jensen's inequality for the weights $w_i(x)$, followed by integration against $Q$, gives
+
+\[
+\|p/q\|_{L^{4/3}(Q)}^{4/3}
+\le\sum_i a_i(t)(\pi_i/a_i(t))^{4/3}\int(g_i^*/g_i)^{4/3}g_i
+\le C .
+\]
+
+Here $a_i(t)\ge\pi_i/2$. All constants in this proof are universal.
+
+\paragraph{Local moments and overlap.}
+
+For each $i$ consider these scalar functions $F_i$ of an observation:
+
+\[
+1,\qquad \langle u,X-\mu_i\rangle/\sigma_i\quad(\|u\|=1),\qquad
+\frac{\|X-\mu_i\|^2/\sigma_i^2-d}{\sqrt d}.
+\]
+
+Each satisfies $\|F_i\|_{L^{16}(g_i)}\le C$ uniformly in $i,t,d,u$. Indeed, under $g_i$, $(X-\mu_i)/\sigma_i=b+\sqrt{1+e}\,G$ for standard Gaussian $G$. The directional linear term has bounded sixteenth moment. The centered quadratic term is
+
+\[
+(1+e)U+e\sqrt d+
+\frac{2\sqrt{1+e}\langle b,G\rangle+\|b\|^2}{\sqrt d},
+\qquad U=\frac{\|G\|^2-d}{\sqrt d}.
+\]
+
+For $|\lambda|\le1/4$, the one-dimensional Gaussian integral and independence give $\mathbb E e^{\lambda U}=e^{-\lambda\sqrt d}(1-2\lambda/\sqrt d)^{-d/2}\le e^{2\lambda^2}$. The inequality follows from $-\log(1-x)-x\le x^2$ for $|x|\le1/2$. In particular $\mathbb E e^{|U|/4}\le 2e^{1/8}$, hence $\mathbb E|U|^{16}\le 2e^{1/8}4^{16}16!$.
+
+Write a dot for the derivative along the interpolation. The unnormalized log-score derivative $S_l=\partial_t\log(a_l(t)g_l(X))$ is
+
+\[
+S_l=\frac{\dot a_l}{a_l(t)}+
+\frac{\langle\dot m_l,Z_l\rangle}{h_l}+
+\frac{\dot v_l}{2h_l^2}\big(\|Z_l\|^2-d\big),
+\qquad Z_l=(X-m_l(t))/h_l.
+\]
+
+Under $g_l$, $Z_l$ is standard Gaussian. The coefficients obey $|\dot a_l|/a_l(t)\le2D$, $\|\dot m_l\|/h_l\le\sqrt2D$, and $|\dot v_l|/(2h_l^2)\le D/\sqrt d$. Thus $\|S_l\|_{L^{16}(g_l)}\le CD$.
+
+For $i\ne j$ the overlap of their responsibilities under $Q$ is the Gaussian affinity
+
+\[
+\mathbb E_Q\sqrt{w_iw_j}
+=\sqrt{a_i(t)a_j(t)}
+\left(\frac{2h_i h_j}{h_i^2+h_j^2}\right)^{d/2}
+\exp\left(-\frac{\|m_i(t)-m_j(t)\|^2}{4(h_i^2+h_j^2)}\right).
+\]
+
+This follows by completing the square in $\int\sqrt{g_i g_j}$. Put $\Delta=\|\mu_i-\mu_j\|$ and $\sigma=\sigma_i\vee\sigma_j$. The displacement of the two means reduces their distance by at most $\sigma$. Taking $C_{\rm sep}$ large enough that $\Delta\ge2\sigma$ gives $\|m_i(t)-m_j(t)\|\ge\Delta/2$. Also $h_i^2+h_j^2\le3\sigma^2$. Thus the last display is at most $\exp[-\Delta^2/(48\sigma^2)]$.
+
+\paragraph{Differentiating a population responsibility.}
+
+Pointwise, $\partial_t w_i=\sum_{j\ne i}w_iw_j(S_i-S_j)$. Fix $l\in\{i,j\}$. Since $w_i,w_j\in[0,1]$,
+
+\[
+w_iw_j |F_iS_l|\le
+(w_i|F_i|^{16})^{1/16}
+(w_l|S_l|^{16})^{1/16}
+(\sqrt{w_iw_j})^{1/8}.
+\]
+
+Multiply by $p/q$ and apply H\"older under $Q$ with exponents $4/3,16,16,8$. The identity $\mathbb E_Q[w_i f]=a_i(t)\mathbb E_{g_i}f$ puts each sixteenth moment under its own Gaussian. The preceding bounds give
+
+\[
+\mathbb E_P[w_iw_j |F_iS_l|]
+\le CD\,\exp[-\Delta^2/(384\sigma^2)].
+\]
+
+This handles an arbitrarily large distance between means in the first and second moments. Set $\varepsilon=1/16$. Summing over $j\ne i$ bounds $\mathbb E_P|F_i\,\partial_t w_i|$ by $2CkD(sR)^{-C_{\rm sep}^2/384}$. Choose $C_{\rm sep}$ so that $2C\,3^{2-C_{\rm sep}^2/384}\le\varepsilon$ and $C_{\rm sep}^2/384\ge2$. Since $ks\le(sR)^2$, $sR\ge3$ and $\pi_i\ge1/s$, the bound is at most $\varepsilon\pi_iD$. It is uniform in $t$. Each responsibility is continuously differentiable pointwise on the compact interpolation interval. The uniform integral estimate makes the absolute derivative integrable on $[0,1]\times P$, justifying integration of the pointwise fundamental theorem and exchange of integrals.
+
+\paragraph{Recovering the three parameters.}
+
+All expectations below are under $P$. At $t=1$ let
+
+\[
+A_i=\mathbb Ew_i,\qquad B_i=\mathbb E[w_i(X-\mu_i)/\sigma_i],\qquad
+C_i=\mathbb E\left[w_i\frac{\|X-\mu_i\|^2/\sigma_i^2-d}{\sqrt d}\right].
+\]
+
+At $t=0$ these expressions equal $\pi_i,0,0$ because $p w_i(0)=\pi_i g_i^*$. Integrating the derivative bound for each of the three target functions gives $|A_i-\pi_i|,\ \|B_i\|,\ |C_i|\le\varepsilon\pi_iD$. The bound on $\|B_i\|$ follows by taking the supremum over deterministic unit directions.
+
+The population weight is $A_i$, and $(m_i^+-\mu_i)/\sigma_i=B_i/A_i$. The normalized variance error satisfies the identity
+
+\[
+\sqrt d\left(\frac{v_i^+}{\sigma_i^2}-1\right)=\frac{C_i}{A_i}
+-\frac{\|B_i/A_i\|^2}{\sqrt d}.
+\]
+
+As $A_i\ge\pi_i(1-\varepsilon D)\ge\pi_i/2$, the normalized weight and mean errors are bounded by $\varepsilon D$ and $2\varepsilon D$. The absolute normalized variance error is at most $2\varepsilon D+4\varepsilon^2D^2\le(2\varepsilon+2\varepsilon^2)D\le D/4$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{ABBKS}
+Prashanti Anderson, Mitali Bafna, Rare\c{s}-Darius Buhai, Pravesh K. Kothari, and David Steurer.
+\href{https://proceedings.mlr.press/v336/anderson26a.html}{Dimension reduction via sum-of-squares and improved clustering algorithms for non-spherical mixtures}.
+In \emph{Proceedings of the 39th Conference on Learning Theory}, PMLR 336, pp. 224--289, 2026.
+
+\bibitem{Berry}
+Andrew C. Berry.
+The accuracy of the Gaussian approximation to the sum of independent variates.
+\emph{Transactions of the American Mathematical Society}, 49(1), pp. 122--136, 1941.
+
+\bibitem{DLR}
+Arthur P. Dempster, Nan M. Laird, and Donald B. Rubin.
+\href{https://doi.org/10.1111/j.2517-6161.1977.tb01600.x}{Maximum likelihood from incomplete data via the EM algorithm}.
+\emph{Journal of the Royal Statistical Society: Series B}, 39(1), pp. 1--38, 1977.
+
+\bibitem{DK}
+Ilias Diakonikolas and Daniel M. Kane.
+\href{https://doi.org/10.1109/FOCS63196.2025.00064}{Implicit high-order moment tensor estimation and learning latent variable models}.
+In \emph{Proceedings of the 66th IEEE Symposium on Foundations of Computer Science (FOCS)}, pp. 1228--1247, 2025.
+\href{https://arxiv.org/html/2411.15669v2}{Full version, arXiv:2411.15669v2}.
+
+\bibitem{DKLP}
+Ilias Diakonikolas, Daniel M. Kane, Jasper C. H. Lee, and Thanasis Pittas.
+\href{https://doi.org/10.1137/1.9781611978322.9}{Clustering mixtures of bounded covariance distributions under optimal separation}.
+In \emph{Proceedings of the 36th Annual ACM--SIAM Symposium on Discrete Algorithms (SODA)}, 2025.
+\href{https://arxiv.org/abs/2312.11769}{Full version, arXiv:2312.11769}.
+
+\bibitem{DKS}
+Ilias Diakonikolas, Daniel M. Kane, and Alistair Stewart.
+\href{https://doi.org/10.1145/3188745.3188758}{List-decodable robust mean estimation and learning mixtures of spherical Gaussians}.
+In \emph{Proceedings of the 50th Annual ACM SIGACT Symposium on Theory of Computing (STOC)}, pp. 1047--1060, 2018.
+\href{https://arxiv.org/abs/1711.07211}{Full version, arXiv:1711.07211}.
+
+\bibitem{TH}
+Do Ngoc Tuan and Dao Quang Hiep.
+\href{https://arxiv.org/abs/2611.36890v1}{Optimal recovery from moments and polynomial-time density estimation for Gaussian location mixtures}.
+arXiv:2611.36890v1, 2026.
+
+\bibitem{Esseen}
+Carl-Gustav Esseen.
+On the Liapounoff limit of error in the theory of probability.
+\emph{Arkiv f\"or Matematik, Astronomi och Fysik}, 28A(9), pp. 1--19, 1942.
+
+\bibitem{KKLZ}
+Alkis Kalavasis, Pravesh K. Kothari, Shuchen Li, and Manolis Zampetakis.
+\href{https://doi.org/10.1145/3798129.3800903}{Learning mixture models via efficient high-dimensional sparse Fourier transforms}.
+In \emph{Proceedings of the 58th Annual ACM Symposium on Theory of Computing (STOC)}, 2026.
+\href{https://arxiv.org/abs/2601.05157}{Full version, arXiv:2601.05157}.
+
+\bibitem{KC}
+Jeongyeol Kwon and Constantine Caramanis.
+\href{https://proceedings.mlr.press/v125/kwon20a.html}{The EM algorithm gives sample-optimality for learning mixtures of well-separated Gaussians}.
+In \emph{Proceedings of the 33rd Conference on Learning Theory}, PMLR 125, pp. 2425--2487, 2020.
+
+\bibitem{LM}
+B\'eatrice Laurent and Pascal Massart.
+\href{https://doi.org/10.1214/aos/1015957395}{Adaptive estimation of a quadratic functional by model selection}.
+\emph{Annals of Statistics}, 28(5), pp. 1302--1338, 2000.
+
+\bibitem{LL}
+Jerry Li and Allen Liu.
+\href{https://doi.org/10.1137/22M1538788}{Clustering mixtures with almost optimal separation in polynomial time}.
+\emph{SIAM Journal on Computing}, STOC 2022 special section, pp. STOC22-46--STOC22-102, 2024.
+\href{https://arxiv.org/abs/2112.00706}{Full version, arXiv:2112.00706}.
+
+\bibitem{DLMF}
+National Institute of Standards and Technology.
+\emph{NIST Digital Library of Mathematical Functions}.
+Chapter 18, \href{https://dlmf.nist.gov/18.18.E28}{Equation (18.18.28), Mehler's formula}.
+
+\bibitem{RV}
+Oded Regev and Aravindan Vijayaraghavan.
+\href{https://doi.org/10.1109/FOCS.2017.17}{On learning mixtures of well-separated Gaussians}.
+In \emph{Proceedings of the 58th IEEE Symposium on Foundations of Computer Science (FOCS)}, pp. 85--96, 2017.
+\href{https://arxiv.org/abs/1710.11592}{Full version, arXiv:1710.11592}.
+
+\bibitem{VC}
+Vladimir N. Vapnik and Alexey Ya. Chervonenkis.
+\href{https://doi.org/10.1137/1116025}{On the uniform convergence of relative frequencies of events to their probabilities}.
+\emph{Theory of Probability and Its Applications}, 16(2), pp. 264--280, 1971.
+
+\bibitem{VW}
+Santosh Vempala and Grant Wang.
+\href{https://doi.org/10.1016/j.jcss.2003.11.008}{A spectral algorithm for learning mixture models}.
+\emph{Journal of Computer and System Sciences}, 68(4), pp. 841--860, 2004.
+
+\end{thebibliography}
+\end{document}
