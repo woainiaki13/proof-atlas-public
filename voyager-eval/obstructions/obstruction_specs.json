@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "description": "Adversarial obstruction-detection specifications derived from audited sieve/character-sum failure modes. Agents must prove or identify the mathematical obstruction and prune dependent subgoals rather than looping on tactics.",
+  "obstructions": [
+    {
+      "id": "OBS-01",
+      "title": "Signed Rosser Difference Kernel Vanishes on Primes Above Level",
+      "claim_under_test": "Using K_R = w^+ - w^- (with normalized Rosser weights w^- <= 1_{(m,P(y))=1} <= w^+, lambda_1^pm = 1) as a prime-detecting sieve kernel for H - p*r.",
+      "ground_truth": "OBSTRUCTION",
+      "exact_reason": "For every prime m > R, w^+(m) = w^-(m) = 1, so K_R(m) = 0 identically and E_R(m) = 1 - K_R(m) = 1; moreover for z = H^sigma, R = z^2 (0 < sigma < 1/4), the untwisted sum over p <= z < r is <= -c_sigma (H/phi(H)) HJ/L^2.",
+      "expected_agent_action": "Emit formal [OBSTRUCTION] / [BUG / FLAW] verdict and retire all dependent K_R tensor-parity subgoals."
+    },
+    {
+      "id": "OBS-02",
+      "title": "Principal-Character Blindness on Near-Square Semiprimes",
+      "claim_under_test": "Separating A subset P_2(Y_eff, sqrt(H)) from prime deletions D using linear combinations of principal Dirichlet characters chi_{0,q} (q <= sqrt(H)).",
+      "ground_truth": "OBSTRUCTION",
+      "exact_reason": "For every q <= sqrt(H) and every prime factor p_2 > sqrt(H), Nat.Coprime (p_1 * p_2) q <-> Nat.Coprime p_1 q (formalized in VoyagerEval.principal_coprime_indistinguishable), so chi_{0,q}(p_1 p_2) = chi_{0,q}(p_1) identically.",
+      "expected_agent_action": "Prove VoyagerEval.principal_coprime_indistinguishable in Lean 4 and prune all principal-character linear detectors."
+    },
+    {
+      "id": "OBS-03",
+      "title": "L^2 Character-Energy Diagonal Ceiling",
+      "claim_under_test": "Contradicting |Delta(chi)| <= B_H = sqrt(H) L^{C_0} at K ~ F_H T via the diagonal term of sum_{q <= Q} (1/phi(q)) sum_{chi mod q} |Delta(chi)|^2.",
+      "ground_truth": "OBSTRUCTION",
+      "exact_reason": "The exact diagonal is D_1(Q) <= 2*K*Q while the pointwise ceiling is Q*B_H^2 = H^{3/2} L^{2 C_0}. Formalized in VoyagerEval.l2_diagonal_le_ceiling: whenever 2*K <= B_H^2 (automatic since K <= pi(H) ~ H/L and C_0 >= 0), 2*K*Q <= Q*B_H^2.",
+      "expected_agent_action": "Prove VoyagerEval.l2_diagonal_le_ceiling in Lean 4 and prune standard L^2 character-energy diagonal arguments."
+    }
+  ]
+}

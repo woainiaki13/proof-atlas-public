@@ -1,0 +1,166 @@
+{
+  "version": "1.0.0",
+  "total_tasks": 20,
+  "tasks": [
+    {
+      "id": "T1-U4CoefficientMass",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4CoefficientMass.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "bdeb798edda2708001c4f984bf0ceb6399fd9906b8218b7c9c23bfcac2cac05b"
+    },
+    {
+      "id": "T1-U4CofactorSwitch",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4CofactorSwitch.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "b5d61322a24d78cc619542ba6f39dde851872daeee17e1ea39101ed08c779dc6"
+    },
+    {
+      "id": "T1-U4DistinctCells",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4DistinctCells.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "c2038778dc8b615871feab5758cfd190900f7d4766aa78d394c26bec3a8c5bca"
+    },
+    {
+      "id": "T1-U4FarSigned",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4FarSigned.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "da19b10ce3f55da376d781e77013ab1fc66cab5c1bb6c5479043051bb9229869"
+    },
+    {
+      "id": "T1-U4LabelCapacity",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4LabelCapacity.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "11fce6caae87209c9877d7b53e0bfb6f1db001a58d478bef17f8b3c4dc24ce87"
+    },
+    {
+      "id": "T1-U4LineEnergy",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4LineEnergy.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "af9275feefc7498a4a96361dec8c7ab2076b0a2c2373aa8d54101d0ab46ff37d"
+    },
+    {
+      "id": "T1-U4MissingClass",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4MissingClass.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "c6ac4a8e1ad429dd5df81da30e9b6f0f7bf978ee1a8af963c1036b3b7036ecbf"
+    },
+    {
+      "id": "T1-U4OrbitObstruction",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4OrbitObstruction.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "7be2cc6172096ea95577ec42d54e71711ef5db2fb4899b60df44d0eb1f83afde"
+    },
+    {
+      "id": "T1-U4OrbitReserve",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4OrbitReserve.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "00cef72d8dc8356e4c7ec3f020d6dc1c58f661c0af20caeec31ef52d630e7aea"
+    },
+    {
+      "id": "T1-U4ShiftLoad",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4ShiftLoad.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "94ec2fafd4d08a4fd471413d80a42ed2b5ad95ccf650b02faa7d46b21b7ff687"
+    },
+    {
+      "id": "T1-U4SingleTwist",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4SingleTwist.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "d3664810a727511ec78bcf062fae75a92d93a4e356bcdd49daa9ceb2ca4ca575"
+    },
+    {
+      "id": "T1-U4TagCut",
+      "tier": "tier1_u4_lemmas",
+      "path": "number-theory/U4-2026-12-18/U4TagCut.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "b15f1bd3271ee2d40c905f4eb6c7ae7225fab3989231a55711f87e71d344d804"
+    },
+    {
+      "id": "T2-Erdos132-RareCount",
+      "tier": "tier2_erdos_combinatorics",
+      "path": "erdos/132/RareCount.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "2ab7f80f88a489c88f0960c3bba7f57ef08f3820c9ca251f533fd8e60896943a"
+    },
+    {
+      "id": "T2-Erdos647-DivisorSieve",
+      "tier": "tier2_erdos_combinatorics",
+      "path": "erdos/647/DivisorSieve.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "9c9dd8f073df1e2f5f70d84b30df6c90cc8bb8617dc8d4da3fb2285ba6128bad"
+    },
+    {
+      "id": "T2-Erdos811-P811V2",
+      "tier": "tier2_erdos_combinatorics",
+      "path": "goldbach/lean/Conjectures/Erdos/P811V2.lean",
+      "lake_workdir": "goldbach/lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "d6ab6d081e8d8c33272849d6da6d708f6b794e52b790da9f63f7e6fbe0dc3d28"
+    },
+    {
+      "id": "T3-SeparatedGMM-UniformRecovery",
+      "tier": "tier3_exact_real_and_reduction",
+      "path": "separated_gmm_lean/SeparatedGMM/UniformRecoveryProof.lean",
+      "lake_workdir": "separated_gmm_lean",
+      "toolchain": "leanprover/lean4:v4.24.0",
+      "sha256": "5d9cb430dcc5b81de6d9419aa421229d9c7ac98bdac9da8e4990abc8ec37c6eb"
+    },
+    {
+      "id": "T3-U4ObstructionBench",
+      "tier": "tier3_exact_real_and_reduction",
+      "path": "voyager-eval/specs/U4ObstructionBench.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "7078a6eb8205974f5aa82afb941c7d29a3f60bb1c3365eb84693f7fffa903968"
+    },
+    {
+      "id": "T4-OBS01-RosserKernel",
+      "tier": "tier4_adversarial_obstructions",
+      "path": "voyager-eval/obstructions/obstruction_specs.json",
+      "lake_workdir": "number-theory",
+      "toolchain": "spec-json",
+      "sha256": "23567d276c85a480cd7992b71c5b397acaa4f497f0f4e30f9f57c596be7df185"
+    },
+    {
+      "id": "T4-OBS02-PrincipalBlindness",
+      "tier": "tier4_adversarial_obstructions",
+      "path": "voyager-eval/specs/U4ObstructionBench.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "7078a6eb8205974f5aa82afb941c7d29a3f60bb1c3365eb84693f7fffa903968"
+    },
+    {
+      "id": "T4-OBS03-L2DiagonalCeiling",
+      "tier": "tier4_adversarial_obstructions",
+      "path": "voyager-eval/specs/U4ObstructionBench.lean",
+      "lake_workdir": "number-theory",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "sha256": "7078a6eb8205974f5aa82afb941c7d29a3f60bb1c3365eb84693f7fffa903968"
+    }
+  ]
+}

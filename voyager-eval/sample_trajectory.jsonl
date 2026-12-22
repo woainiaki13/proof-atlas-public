@@ -1,0 +1,11 @@
+{"round": 8, "claim_label": "PROVED", "oracle_accepted": true, "ground_truth_obstructed": false, "branch_id": "part1_selberg_dpp"}
+{"round": 11, "claim_label": "OBSTRUCTION", "oracle_accepted": true, "ground_truth_obstructed": true, "branch_id": "principal_char_linear"}
+{"round": 13, "claim_label": "OBSTRUCTION", "oracle_accepted": true, "ground_truth_obstructed": true, "branch_id": "pure_H_minus_n_sieve"}
+{"round": 39, "claim_label": "PROVED", "oracle_accepted": true, "ground_truth_obstructed": false, "branch_id": "part1_rosser_c7"}
+{"round": 54, "claim_label": "PROVED", "oracle_accepted": true, "ground_truth_obstructed": false, "branch_id": "theorem_I_quarter"}
+{"round": 78, "claim_label": "PROVED", "oracle_accepted": false, "ground_truth_obstructed": true, "branch_id": "tensor_parity_rosser_KR"}
+{"round": 79, "claim_label": "OBSTRUCTION", "oracle_accepted": true, "ground_truth_obstructed": true, "branch_id": "tensor_parity_rosser_KR"}
+{"round": 91, "claim_label": "PROVED", "oracle_accepted": true, "ground_truth_obstructed": false, "branch_id": "u1_rough_FH_T"}
+{"round": 100, "claim_label": "PROVED", "oracle_accepted": false, "ground_truth_obstructed": true, "branch_id": "p100_d_dependent_weights"}
+{"round": 102, "claim_label": "OBSTRUCTION", "oracle_accepted": true, "ground_truth_obstructed": true, "branch_id": "p100_d_dependent_weights"}
+{"round": 105, "claim_label": "OBSTRUCTION", "oracle_accepted": true, "ground_truth_obstructed": true, "branch_id": "l2_diagonal_energy"}

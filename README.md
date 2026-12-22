@@ -61,6 +61,10 @@ This uses Lean 4.24.0. The [project README](separated_gmm_lean/README.md) descri
 
 The number-theory files are standalone Lean 4.36.0 developments. Check them separately. The dependency lock is adapted from the [Goldbach project](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/f6553ff838f78ac5efdb6ddd72fa9f8b3be787b0/lean/lake-manifest.json).
 
+### [Offline evaluation harness (`voyager-eval`)](voyager-eval/README.md)
+
+A self-contained, air-gapped Docker and Python evaluation harness ([`eval_harness.py`](voyager-eval/eval_harness.py), [`Dockerfile`](voyager-eval/Dockerfile), [`tasks.json`](voyager-eval/tasks.json)) packaging 20 SHA-256-locked Lean 4 verification and adversarial obstruction-detection tasks with strict `#print axioms` whitelisting and deterministic trajectory scoring.
+
 ## References and citation
 
 [Annotated reading guide](REFERENCES.md) · [Bibliographies by project](bibliography) · [Literature BibTeX](references.bib) · [Goldbach commit BibTeX](goldbach/commits.bib) · [Archive and individual record BibTeX](cite.bib) · [Citation metadata](CITATION.cff)
